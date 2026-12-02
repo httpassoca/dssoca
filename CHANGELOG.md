@@ -8,6 +8,12 @@ may include breaking changes (flagged **BREAKING**).
 
 ## [Unreleased]
 
+## [0.22.0] — Hover cards — 2026-12-02
+
+`Popover` can now be a hover card, keeps itself inside the viewport, and `TierList` tiles that
+hold images drag with the mouse again. Nothing is removed; press-mode `Popover` behaves as before
+apart from the new collision avoidance.
+
 ### Added
 
 - **`Popover`** hover mode (`DS-0206`): `openOn="hover"` makes it a hover card. Hovering the
@@ -894,7 +900,8 @@ Docs-site only (the published library is unchanged from `0.8.0`).
   component set (`DS-0002`), toast notifications (`DS-0003`), and empty/error-state affordances
   (`DS-0004`).
 
-[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/httpassoca/dssoca/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/httpassoca/dssoca/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/httpassoca/dssoca/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/httpassoca/dssoca/compare/v0.18.0...v0.19.0
