@@ -8,12 +8,23 @@
  * closed panel is `inert`. Emits `ss:openchange` on the root with `{ open, reason }`. A panel
  * with neither `aria-label` nor `aria-labelledby` gets `aria-labelledby` pointing at its
  * trigger on first open (an id is minted if needed).
+ *
+ * Hover mode (DS-0206): `data-open-on="hover"` on the root makes it a hover card — a mouse
+ * resting on the trigger or panel, or focus on the trigger, peeks it open without moving focus;
+ * leaving closes it after a grace period; a touch tap peeks it. A press on the trigger emits
+ * `ss:activate` on the root when the root carries `data-ss-activate`, and toggles otherwise.
+ * (No collision avoidance on this path, as with Tooltip.)
  */
 import { on, emit, all, setAttrs } from './delegate.js'
 import { FOCUSABLE_SELECTOR } from '../core/behaviors/focusable.js'
 import {
+  POPOVER_HOVER_CLOSE_DELAY,
+  POPOVER_HOVER_OPEN_DELAY,
   popoverClose,
+  popoverFocusIn,
   popoverFocusOut,
+  popoverHoverEnter,
+  popoverHoverLeave,
   popoverKey,
   popoverOpen,
   popoverOutsidePress,
@@ -21,6 +32,7 @@ import {
   popoverTriggerAttrs,
   popoverTriggerPress,
   type PopoverAction,
+  type PopoverOpenOn,
   type PopoverState,
 } from '../core/popover.js'
 
@@ -74,11 +86,28 @@ export function focusPopoverPanel(panel: HTMLElement): void {
   attempt()
 }
 
+const openOnOf = (root: HTMLElement): PopoverOpenOn =>
+  root.dataset.openOn === 'hover' ? 'hover' : 'press'
+
+// A trigger getting focus back from Escape must not re-peek its card.
+let quietFocus = false
+
+const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>()
+function clearTimer(root: HTMLElement): void {
+  clearTimeout(timers.get(root))
+  timers.delete(root)
+}
+
 /** Apply a core action to the DOM. */
 function run(p: Parts, action: PopoverAction | null): void {
   if (!action) return
   const { root, trigger, panel } = p
-  const open = action.type === 'open'
+  clearTimer(root)
+  if (action.type === 'activate') {
+    emit(root, 'ss:activate', {})
+    return
+  }
+  const open = action.type === 'open' || action.type === 'peek'
   if (open) ensureName(trigger, panel)
   setAttrs(trigger, popoverTriggerAttrs(open))
   setAttrs(panel, popoverPanelAttrs())
@@ -87,8 +116,10 @@ function run(p: Parts, action: PopoverAction | null): void {
   emit(root, 'ss:openchange', { open, reason: action.reason })
   if (action.type === 'open') {
     queueMicrotask(() => focusPopoverPanel(panel))
-  } else if (action.returnFocus) {
+  } else if (action.type === 'close' && action.returnFocus) {
+    quietFocus = true
     trigger.focus()
+    quietFocus = false
   }
 }
 
@@ -110,9 +141,56 @@ function openPopovers(): Parts[] {
 }
 
 export function installPopover(): void {
+  // The pointer type of the press that becomes the next click ('' = keyboard).
+  let pressType = ''
+  document.addEventListener('pointerdown', (e) => (pressType = e.pointerType), true)
+
   on('click', TRIGGER, (trigger) => {
     const p = parts(trigger)
-    if (p) run(p, popoverTriggerPress(read(p)))
+    if (!p) return
+    const action = popoverTriggerPress(read(p), {
+      openOn: openOnOf(p.root),
+      pointerType: pressType,
+      hasAction: p.root.hasAttribute('data-ss-activate'),
+    })
+    pressType = ''
+    run(p, action)
+  })
+
+  // Hover mode: pointerover/out stand in for enter/leave (they bubble, so delegation
+  // works); moves between the trigger and the panel stay inside the root and are ignored.
+  const HOVER_ROOT = '.ss-popover[data-open-on="hover"]'
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return
+    const root = (e.target as Element | null)?.closest<HTMLElement>(HOVER_ROOT)
+    if (!root || root.contains(e.relatedTarget as Node | null)) return
+    const p = parts(root)
+    if (!p) return
+    clearTimer(root)
+    if (read(p).open) return
+    timers.set(
+      root,
+      setTimeout(() => run(p, popoverHoverEnter(read(p))), POPOVER_HOVER_OPEN_DELAY),
+    )
+  })
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType !== 'mouse') return
+    const root = (e.target as Element | null)?.closest<HTMLElement>(HOVER_ROOT)
+    if (!root || root.contains(e.relatedTarget as Node | null)) return
+    const p = parts(root)
+    if (!p) return
+    clearTimer(root)
+    timers.set(
+      root,
+      setTimeout(() => run(p, popoverHoverLeave(read(p))), POPOVER_HOVER_CLOSE_DELAY),
+    )
+  })
+  document.addEventListener('focusin', (e) => {
+    if (quietFocus) return
+    const t = e.target as Element | null
+    if (!t?.matches(TRIGGER)) return
+    const p = parts(t)
+    if (p) run(p, popoverFocusIn(read(p), openOnOf(p.root)))
   })
 
   on('keydown', '.ss-popover', (root, e) => {

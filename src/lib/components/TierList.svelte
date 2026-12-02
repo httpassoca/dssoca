@@ -388,6 +388,7 @@
             onkeydown={(e) => onTileKeydown(e, item)}
             onblur={() => onTileBlur(item)}
             onpointerdown={(e) => onPointerDown(e, item)}
+            ondragstart={(e) => e.preventDefault()}
             onclick={() => onTileClick(item)}
           >
             {@render tileBody(item)}
@@ -546,7 +547,9 @@
         border-color: var(--ss-line-strong);
       }
     }
-    // Tile media (posters, avatars) fills the frame edge to edge.
+    // Tile media (posters, avatars) fills the frame edge to edge. It is kept out of
+    // hit-testing and native drag: an <img> under the pointer starts the browser's own
+    // image drag, which fires `pointercancel` and kills the tile's pointer drag (DS-0207).
     .tile :global(img),
     .tile :global(svg),
     .tile :global(video) {
@@ -554,6 +557,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
     }
 
     .name {

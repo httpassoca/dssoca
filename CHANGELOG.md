@@ -6,6 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until `1.0.0`, minor versions
 may include breaking changes (flagged **BREAKING**).
 
+## [0.22.0] — Hover cards — 2026-12-02
+
+`Popover` can now be a hover card, keeps itself inside the viewport, and `TierList` tiles that
+hold images drag with the mouse again. Nothing is removed; press-mode `Popover` behaves as before
+apart from the new collision avoidance.
+
+### Added
+
+- **`Popover`** hover mode (`DS-0206`): `openOn="hover"` makes it a hover card. Hovering the
+  trigger (after a short intent delay) or focusing it shows the panel without moving focus, the
+  pointer can cross onto the panel over an invisible bridge, and leaving both closes it after a
+  grace period. A touch tap shows it. A press runs the new `onactivate`, e.g. to open a details
+  view. New `onOpenChange` reasons: `hover`, `focus`, `leave`. Plain HTML: `data-open-on="hover"`,
+  plus `data-ss-activate` and an `ss:activate` event. Hover mode keeps the open/close animation.
+- **`Popover`** `avoidCollisions` (default `true`): when the panel opens it flips `side` / `align`
+  toward the room and shifts along the inline axis, so it never overhangs the viewport.
+
+### Fixed
+
+- **`TierList`** (`DS-0207`): dragging a tile that holds an image now works with the mouse. The
+  `<img>` started the browser's native image drag, which fired `pointercancel` and aborted the
+  tile's pointer drag. Tiles cancel `dragstart`, and tile media is kept out of hit-testing. Same
+  fix in `vanilla.js`.
+
 ## [0.21.0] — Behaviour core — 2026-11-25
 
 Behaviour now lives in one framework-free core that both the Svelte components and `vanilla.js`
@@ -874,7 +898,8 @@ Docs-site only (the published library is unchanged from `0.8.0`).
   component set (`DS-0002`), toast notifications (`DS-0003`), and empty/error-state affordances
   (`DS-0004`).
 
-[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/httpassoca/dssoca/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/httpassoca/dssoca/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/httpassoca/dssoca/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/httpassoca/dssoca/compare/v0.18.0...v0.19.0

@@ -96,3 +96,17 @@ describe('vanilla — TierList RTL (DS-0189)', () => {
     pointer('pointerup', 980, 60)
   })
 })
+
+describe('vanilla — TierList native drag (DS-0207)', () => {
+  it('cancels dragstart on a tile, so tile media cannot hijack the pointer drag', () => {
+    document.body.innerHTML = svelteHtml(TierList, {
+      items: [{ id: 'a', label: 'Alpha' }],
+      placements: { S: ['a'] },
+      label: 'Games',
+    })
+    mount(document.body)
+    const ev = new Event('dragstart', { bubbles: true, cancelable: true })
+    document.querySelector('.tile')!.dispatchEvent(ev)
+    expect(ev.defaultPrevented).toBe(true)
+  })
+})

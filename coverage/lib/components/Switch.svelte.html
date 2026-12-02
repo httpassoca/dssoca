@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>29/29</span>
+                <span class='fraction'>27/27</span>
             </div>
         
             
@@ -39,14 +39,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>5/5</span>
+                <span class='fraction'>8/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>18/18</span>
             </div>
         
             
@@ -263,7 +263,22 @@
 <a name='L198'></a><a href='#L198'>198</a>
 <a name='L199'></a><a href='#L199'>199</a>
 <a name='L200'></a><a href='#L200'>200</a>
-<a name='L201'></a><a href='#L201'>201</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -318,6 +333,8 @@
 <span class="cline-any cline-yes">58x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-yes">8x</span>
@@ -326,23 +343,22 @@
 <span class="cline-any cline-yes">58x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -352,11 +368,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -473,6 +485,12 @@
   // `label` (clicking it toggles too), size-token density.
   // ─────────────────────────────────────────────────────────────────────────
   import { resolveComponentSize, type Size } from '../config.js'
+  import {
+    switchToggle,
+    switchTrackAttrs,
+    type SwitchChangeDetails,
+    type SwitchReason,
+  } from '../core/switch.js'
 &nbsp;
   interface Props {
     /** On/off state (bindable). */
@@ -494,8 +512,11 @@
     size?: Size
     /** Id of an element that further describes the switch (→ aria-describedby). */
     describedby?: string
-    /** Fired after `checked` flips, with the new value. */
-    onchange?: (checked: boolean) =&gt; void
+    /**
+     * Fired after `checked` flips, with the new value and what flipped it
+     * (`details.reason`: track · label).
+     */
+    onchange?: (checked: boolean, details: SwitchChangeDetails) =&gt; void
   }
 &nbsp;
   let {
@@ -517,10 +538,12 @@
   const buttonId = $derived(id ?? uid)
   const labelId = $derived(`${buttonId}-label`)
 &nbsp;
-  function toggle() {
-    if (disabled) return
-    checked = !checked
-    onchange?.(checked)
+  // The decision lives in `core/switch.ts` (shared with vanilla/switch.ts).
+  function toggle(reason: SwitchReason) {
+    const next = switchToggle({ checked, disabled })
+    if (next === null) return
+    checked = next
+    onchange?.(next, { reason })
   }
 &nbsp;
   const sizeAttr = $derived(resolveComponentSize('Switch', size))
@@ -534,15 +557,14 @@
   &lt;button
     id={buttonId}
     type="button"
-    role="switch"
+    {...switchTrackAttrs(checked)}
     class="track"
     class:on={checked}
-    aria-checked={checked}
     aria-labelledby={label != null ? labelId : <span class="branch-1 cbranch-no" title="branch not covered" >undefined}</span>
     aria-describedby={describedby}
     data-name={name}
     {disabled}
-    onclick={toggle}
+    onclick={() =&gt; toggle('track')}
   &gt;
     &lt;span class="thumb" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
@@ -552,7 +574,7 @@
       id={labelId}
       class="label"
       class:sr-only={labelHidden}
-      onclick={toggle}
+      onclick={() =&gt; toggle('label')}
       role="presentation"&gt;{label}&lt;/span
     &gt;
   {/if}
@@ -589,14 +611,16 @@
 &nbsp;
       .thumb {
         position: absolute;
-        top: var(--ss-switch-pad, 2px);
-        left: var(--ss-switch-pad, 2px);
+        // Logical insets so the thumb starts at the inline-start end and slides
+        // toward inline-end — mirrors automatically under `dir="rtl"`.
+        inset-block-start: var(--ss-switch-pad, 2px);
+        inset-inline-start: var(--ss-switch-pad, 2px);
         // Square thumb sized to the track height minus padding/border.
         width: var(--ss-switch-thumb, 1rem);
         height: var(--ss-switch-thumb, 1rem);
         border-radius: 0;
         background: var(--ss-fg);
-        transition: transform var(--ss-dur-fast) var(--ss-ease);
+        transition: inset-inline-start var(--ss-dur-fast) var(--ss-ease);
       }
 &nbsp;
       &amp;.on {
@@ -605,13 +629,9 @@
 &nbsp;
         .thumb {
           background: var(--ss-bg);
-          // Slide to the far end: track width − thumb − padding on both sides − borders.
-          transform: translateX(
-            calc(
-              var(--ss-switch-w, 2.25rem) - var(--ss-switch-thumb, 1rem) -
-                (2 * var(--ss-switch-pad, 2px)) - 2px
-            )
-          );
+          // Slide to the inline-end: the containing block is the track's padding
+          // box, so 100% − thumb − padding parks it flush with the far end.
+          inset-inline-start: calc(100% - var(--ss-switch-thumb, 1rem) - var(--ss-switch-pad, 2px));
         }
       }
 &nbsp;
@@ -619,10 +639,8 @@
         border-color: var(--ss-line-strong);
       }
 &nbsp;
-      &amp;:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 2px var(--ss-primary-soft);
-      }
+      // No :focus-visible override: the global base ring (2px solid
+      // --ss-primary, offset 2px — _base.scss) is the visible focus cue.
 &nbsp;
       &amp;:disabled {
         cursor: not-allowed;
@@ -670,7 +688,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-04T16:15:43.757Z
+                at 2026-12-02T02:50:09.841Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

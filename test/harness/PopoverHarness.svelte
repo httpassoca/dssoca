@@ -1,6 +1,6 @@
 <script lang="ts">
   import Popover from '$lib/components/Popover.svelte'
-  import type { PopoverOpenChangeDetails } from '$lib/core/popover.js'
+  import type { PopoverOpenChangeDetails, PopoverOpenOn } from '$lib/core/popover.js'
   import type { Size } from '$lib/config.js'
 
   interface Props {
@@ -13,6 +13,8 @@
     trigger?: string
     /** Render focusable content in the panel (two buttons); otherwise plain text. */
     focusable?: boolean
+    openOn?: PopoverOpenOn
+    onactivate?: (e: MouseEvent) => void
   }
   let {
     open = $bindable(false),
@@ -23,11 +25,13 @@
     size,
     trigger: triggerText = 'Filters',
     focusable = true,
+    openOn,
+    onactivate,
   }: Props = $props()
 </script>
 
 <button type="button" data-testid="before">before</button>
-<Popover bind:open {onOpenChange} {side} {align} {label} {size}>
+<Popover bind:open {onOpenChange} {side} {align} {label} {size} {openOn} {onactivate}>
   {#snippet trigger()}{triggerText}{/snippet}
   {#if focusable}
     <button type="button" data-testid="first">first</button>
