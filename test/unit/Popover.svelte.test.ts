@@ -198,6 +198,112 @@ describe('Popover', () => {
     })
   })
 
+  describe('hover mode (DS-0206)', () => {
+    const enter = (el: Element, pointerType = 'mouse') =>
+      fireEvent.pointerEnter(el, { pointerType })
+    const leave = (el: Element, pointerType = 'mouse') =>
+      fireEvent.pointerLeave(el, { pointerType })
+
+    it('stamps data-open-on and leaves press mode as the default', () => {
+      const a = render(PopoverHarness)
+      expect(root(a.container)).toHaveAttribute('data-open-on', 'press')
+      a.unmount()
+      const b = render(PopoverHarness, { openOn: 'hover' })
+      expect(root(b.container)).toHaveAttribute('data-open-on', 'hover')
+    })
+
+    it('a mouse hover peeks it open after the delay, without moving focus', async () => {
+      vi.useFakeTimers()
+      try {
+        const onOpenChange = vi.fn()
+        const { container } = render(PopoverHarness, { openOn: 'hover', onOpenChange })
+        await enter(root(container))
+        expect(trigger(container)).toHaveAttribute('aria-expanded', 'false')
+        await vi.advanceTimersByTimeAsync(150)
+        expect(trigger(container)).toHaveAttribute('aria-expanded', 'true')
+        expect(onOpenChange).toHaveBeenCalledWith(true, { reason: 'hover' })
+        expect(document.activeElement).toBe(document.body)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('leaving closes after the grace period; coming back in time keeps it open', async () => {
+      vi.useFakeTimers()
+      try {
+        const onOpenChange = vi.fn()
+        const { container } = render(PopoverHarness, { openOn: 'hover', onOpenChange })
+        await enter(root(container))
+        await vi.advanceTimersByTimeAsync(150)
+        await leave(root(container))
+        await vi.advanceTimersByTimeAsync(50)
+        await enter(root(container))
+        await vi.advanceTimersByTimeAsync(300)
+        expect(trigger(container)).toHaveAttribute('aria-expanded', 'true')
+        await leave(root(container))
+        await vi.advanceTimersByTimeAsync(200)
+        expect(trigger(container)).toHaveAttribute('aria-expanded', 'false')
+        expect(onOpenChange).toHaveBeenLastCalledWith(false, { reason: 'leave' })
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('ignores touch hover (a tap handles touch)', async () => {
+      vi.useFakeTimers()
+      try {
+        const { container } = render(PopoverHarness, { openOn: 'hover' })
+        await enter(root(container), 'touch')
+        await vi.advanceTimersByTimeAsync(300)
+        expect(trigger(container)).toHaveAttribute('aria-expanded', 'false')
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('focus on the trigger peeks it open and keeps focus on the trigger', async () => {
+      const { container } = render(PopoverHarness, { openOn: 'hover' })
+      trigger(container).focus()
+      await tick()
+      expect(trigger(container)).toHaveAttribute('aria-expanded', 'true')
+      expect(document.activeElement).toBe(trigger(container))
+    })
+
+    it('a press runs onactivate instead of toggling', async () => {
+      const onactivate = vi.fn()
+      const { container } = render(PopoverHarness, { openOn: 'hover', onactivate })
+      await fireEvent.pointerDown(trigger(container), { pointerType: 'mouse' })
+      await fireEvent.click(trigger(container))
+      await tick()
+      expect(onactivate).toHaveBeenCalledOnce()
+      expect(trigger(container)).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('a touch tap peeks the card first, the second tap activates', async () => {
+      const onactivate = vi.fn()
+      const { container } = render(PopoverHarness, { openOn: 'hover', onactivate })
+      await fireEvent.pointerDown(trigger(container), { pointerType: 'touch' })
+      await fireEvent.click(trigger(container))
+      await tick()
+      expect(trigger(container)).toHaveAttribute('aria-expanded', 'true')
+      expect(onactivate).not.toHaveBeenCalled()
+      await fireEvent.pointerDown(trigger(container), { pointerType: 'touch' })
+      await fireEvent.click(trigger(container))
+      expect(onactivate).toHaveBeenCalledOnce()
+    })
+
+    it('Escape from inside the panel returns focus without re-peeking the card', async () => {
+      const { container } = render(PopoverHarness, { openOn: 'hover' })
+      trigger(container).focus()
+      await tick()
+      byId(container, 'first').focus()
+      await fireEvent.keyDown(byId(container, 'first'), { key: 'Escape' })
+      await tick()
+      expect(trigger(container)).toHaveAttribute('aria-expanded', 'false')
+      expect(document.activeElement).toBe(trigger(container))
+    })
+  })
+
   describe('a11y (axe)', () => {
     it('closed', async () => {
       const { container } = render(PopoverHarness)

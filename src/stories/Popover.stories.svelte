@@ -37,6 +37,11 @@
         description:
           'Accessible label for the panel (role="dialog"); falls back to the trigger text.',
       },
+      openOn: {
+        control: { type: 'inline-radio' },
+        options: ['press', 'hover'],
+        description: 'What opens the panel: a press (default) or hover / focus (a hover card).',
+      },
       onOpenChange: {
         action: 'onOpenChange',
         description: 'Fired when the popover opens or closes itself, with { reason }.',
@@ -61,6 +66,7 @@
       align={args.align as 'start' | 'end'}
       size={args.size as 'sm' | 'md' | 'lg' | undefined}
       label={args.label as string}
+      openOn={args.openOn as 'press' | 'hover' | undefined}
       onOpenChange={args.onOpenChange as (open: boolean) => void}
     >
       {#snippet trigger()}{args.label}{/snippet}
@@ -81,3 +87,6 @@
 
 <!-- Explicit token size override, independent of the global size axis -->
 <Story name="Small" args={{ open: true, size: 'sm' }} />
+
+<!-- Hover card (DS-0206): hover or focus the trigger; the pointer can cross onto the panel. -->
+<Story name="Hover card" args={{ openOn: 'hover', label: 'Hover me' }} />

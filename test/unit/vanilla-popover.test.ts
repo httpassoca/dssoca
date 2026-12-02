@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
 import { render } from '@testing-library/svelte'
 import { createRawSnippet, type Component } from 'svelte'
 import { axe } from 'vitest-axe'
@@ -153,5 +153,57 @@ describe('vanilla — Popover on the shared core (DS-0197)', () => {
     await tick()
     expect(b.panel.hasAttribute('aria-labelledby')).toBe(false)
     expect(b.panel).toHaveAccessibleName('Log filters')
+  })
+})
+
+describe('vanilla — Popover hover mode (DS-0206)', () => {
+  const pointer = (
+    type: string,
+    el: Element,
+    relatedTarget: Element | null,
+    pointerType = 'mouse',
+  ) => {
+    const e = new MouseEvent(type, { bubbles: true, relatedTarget })
+    Object.defineProperty(e, 'pointerType', { value: pointerType })
+    el.dispatchEvent(e)
+  }
+
+  it('a mouse hover peeks it open after the delay without moving focus; leaving closes it', () => {
+    vi.useFakeTimers()
+    try {
+      const { trigger, seen } = setup({ openOn: 'hover' })
+      expect(q('.ss-popover').dataset.openOn).toBe('hover')
+      pointer('pointerover', trigger, q('#before'))
+      vi.advanceTimersByTime(150)
+      expect(trigger.getAttribute('aria-expanded')).toBe('true')
+      expect(document.activeElement).toBe(document.body)
+      // Moving from the trigger onto the panel stays inside: still open.
+      pointer('pointerout', trigger, q('.panel'))
+      vi.advanceTimersByTime(300)
+      expect(trigger.getAttribute('aria-expanded')).toBe('true')
+      pointer('pointerout', q('.panel'), q('#after'))
+      vi.advanceTimersByTime(200)
+      expect(trigger.getAttribute('aria-expanded')).toBe('false')
+      expect(seen).toEqual([
+        [true, 'hover'],
+        [false, 'leave'],
+      ])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('focus on the trigger peeks it; a press emits ss:activate when the root opts in', () => {
+    const { trigger, seen } = setup({ openOn: 'hover' })
+    trigger.focus()
+    expect(seen).toEqual([[true, 'focus']])
+    expect(document.activeElement).toBe(trigger)
+    const root = q('.ss-popover')
+    root.setAttribute('data-ss-activate', '')
+    let activated = 0
+    root.addEventListener('ss:activate', () => activated++)
+    click(trigger)
+    expect(activated).toBe(1)
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
   })
 })

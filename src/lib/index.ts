@@ -125,7 +125,7 @@ export type { TabsReason, TabsActivation, TabsChangeDetails } from './core/tabs.
 
 // Popover (DS-0197): non-modal floating panel anchored to a trigger.
 export { default as Popover } from './components/Popover.svelte'
-export type { PopoverReason, PopoverOpenChangeDetails } from './core/popover.js'
+export type { PopoverReason, PopoverOpenChangeDetails, PopoverOpenOn } from './core/popover.js'
 
 // Keyboard-shortcuts feature (DS-0135): registry core + display chip.
 export { default as Kbd } from './components/Kbd.svelte'

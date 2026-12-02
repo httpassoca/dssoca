@@ -262,6 +262,13 @@ describe('TierList — keyboard sorting', () => {
 })
 
 describe('TierList — pointer drag', () => {
+  it('cancels a native drag, so an <img> in a tile cannot hijack the pointer drag (DS-0207)', () => {
+    const { container } = render(TierListHarness)
+    const ev = new Event('dragstart', { bubbles: true, cancelable: true })
+    container.querySelector('.tile')!.dispatchEvent(ev)
+    expect(ev.defaultPrevented).toBe(true)
+  })
+
   /** Lay the zones out as one row each (y = 0, 200, 400 …), tiles 100px wide, and make
    *  `elementsFromPoint` return the zone under the pointer, since jsdom has no layout. */
   function layout(container: HTMLElement) {
