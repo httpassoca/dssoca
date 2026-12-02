@@ -184,7 +184,81 @@
 <a name='L119'></a><a href='#L119'>119</a>
 <a name='L120'></a><a href='#L120'>120</a>
 <a name='L121'></a><a href='#L121'>121</a>
-<a name='L122'></a><a href='#L122'>122</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -360,12 +434,14 @@ export { default as EmptyState } from './components/EmptyState.svelte'
 // single, complete public surface for that component, so the per-component
 // implementation PRs (DS-0050…0055) need not edit this barrel.
 export { default as Menu, type MenuItem } from './components/Menu.svelte'
+export type { MenuReason, MenuOpenChangeDetails } from './core/menu.js'
 export { default as Accordion, type AccordionItem } from './components/Accordion.svelte'
 export { default as Link } from './components/Link.svelte'
 export {
   default as SegmentedControl,
   type SegmentOption,
 } from './components/SegmentedControl.svelte'
+export type { SegmentedReason, SegmentedChangeDetails } from './core/segmented.js'
 export { default as BottomNav, type BottomNavItem } from './components/BottomNav.svelte'
 export { default as Image, type ImageSource } from './components/Image.svelte'
 &nbsp;
@@ -377,25 +453,60 @@ export { default as Spinner } from './components/Spinner.svelte'
 export { SPINNER_VARIANTS, type SpinnerFrames } from './spinner-frames.js'
 &nbsp;
 // geossoca component gaps (DS-0090).
-export { default as Chart, type ChartSeries, type ChartPoint } from './components/Chart.svelte'
+export {
+  default as Chart,
+  type ChartSeries,
+  type ChartPoint,
+  CHART_DASH_CYCLE,
+} from './components/Chart.svelte'
 export { default as Table, type TableColumn, type TableSort } from './components/Table.svelte'
 export { default as Select } from './components/Select.svelte'
 export type { SelectOption, SelectOptGroup } from './components/Select.svelte'
 export { default as Modal } from './components/Modal.svelte'
+export type { ModalReason, ModalCloseDetails } from './core/modal.js'
 export { default as DateField } from './components/DateField.svelte'
 export { default as FileDrop } from './components/FileDrop.svelte'
+export type { FileDropReason, FileDropChangeDetails } from './core/file-drop.js'
 export { default as NumberField } from './components/NumberField.svelte'
 export { default as Tooltip } from './components/Tooltip.svelte'
 export { default as Avatar } from './components/Avatar.svelte'
 export { default as Pagination } from './components/Pagination.svelte'
+export type { PaginationReason, PaginationChangeDetails } from './core/pagination.js'
 export { default as Switch } from './components/Switch.svelte'
+export type { SwitchReason, SwitchChangeDetails } from './core/switch.js'
 export { default as SearchPalette, type SearchPaletteItem } from './components/SearchPalette.svelte'
+export type { SearchPaletteReason, SearchPaletteOpenDetails } from './core/search-palette.js'
 &nbsp;
 // geossoca stats-dashboard charts (DS-0102).
 export { default as ScatterPlot, type ScatterPoint } from './components/ScatterPlot.svelte'
 export { default as BoxPlot, type BoxGroup } from './components/BoxPlot.svelte'
 export { default as BumpChart, type BumpSeries } from './components/BumpChart.svelte'
 export { default as Heatmap } from './components/Heatmap.svelte'
+&nbsp;
+// TierList (DS-0159): ranked rows + tray with pointer and keyboard sorting.
+export { default as TierList } from './components/TierList.svelte'
+export {
+  DEFAULT_TIERS as TIERLIST_DEFAULT_TIERS,
+  type TierListTier,
+  type TierListItem,
+  type TierListPlacements,
+  type TierListChangeDetails,
+  type TierListChangeReason,
+} from './core/tierlist.js'
+&nbsp;
+// Checkbox (DS-0197): native checkbox with a mixed state.
+export { default as Checkbox } from './components/Checkbox.svelte'
+&nbsp;
+// RadioGroup (DS-0197): native radios in a named radiogroup.
+export { default as RadioGroup, type RadioOption } from './components/RadioGroup.svelte'
+&nbsp;
+// Tabs (DS-0197): WAI-ARIA tablist + panels.
+export { default as Tabs, type TabItem } from './components/Tabs.svelte'
+export type { TabsReason, TabsActivation, TabsChangeDetails } from './core/tabs.js'
+&nbsp;
+// Popover (DS-0197): non-modal floating panel anchored to a trigger.
+export { default as Popover } from './components/Popover.svelte'
+export type { PopoverReason, PopoverOpenChangeDetails, PopoverOpenOn } from './core/popover.js'
 &nbsp;
 // Keyboard-shortcuts feature (DS-0135): registry core + display chip.
 export { default as Kbd } from './components/Kbd.svelte'
@@ -433,7 +544,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-04T16:15:43.757Z
+                at 2026-12-02T02:50:09.841Z
             </div>
         <script src="../prettify.js"></script>
         <script>

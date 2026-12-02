@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">98.27% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>53/53</span>
+                <span class='fraction'>57/58</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">90.47% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>17/17</span>
+                <span class='fraction'>19/21</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>31/31</span>
+                <span class='fraction'>34/34</span>
             </div>
         
             
@@ -327,7 +327,22 @@
 <a name='L262'></a><a href='#L262'>262</a>
 <a name='L263'></a><a href='#L263'>263</a>
 <a name='L264'></a><a href='#L264'>264</a>
-<a name='L265'></a><a href='#L265'>265</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -409,10 +424,14 @@
 <span class="cline-any cline-yes">37x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">37x</span>
 <span class="cline-any cline-yes">40x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">37x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -591,10 +610,20 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;script lang="ts"&gt;
   import type { Snippet } from 'svelte'
   import type { HTMLInputAttributes, FullAutoFill } from 'svelte/elements'
   import { resolveComponentSize, type Size } from '../config.js'
+  import { inputClear, inputShowClear } from '../core/input.js'
 &nbsp;
   interface Props {
     label?: string
@@ -673,12 +702,16 @@
   const resolvedSize = $derived(resolveComponentSize('Input', size))
 &nbsp;
   // The .ss-field wrapper carries the border/focus ring; show the clear button only when useful.
-  const showClear = $derived(clearable &amp;&amp; !!value &amp;&amp; !readonly &amp;&amp; !disabled)
+  // Both decisions come from core/input.ts, shared with vanilla.js.
+  const clearState = $derived({ value: value ? String(value) : '', readonly, disabled })
+  const showClear = $derived(clearable &amp;&amp; inputShowClear(clearState))
 &nbsp;
   let inputEl = $state&lt;HTMLInputElement&gt;()
   function clear() {
-    value = ''
-    inputEl?.focus()
+    const result = inputClear(clearState)
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (!result) <span class="cstat-no" title="statement not covered" >return</span>
+    value = result.value
+    <span class="missing-if-branch" title="else path not taken" >E</span>if (result.focusInput) inputEl?.focus()
   }
 &lt;/script&gt;
 &nbsp;
@@ -741,7 +774,7 @@
       // hair-space between label text and the required marker (DS-0068).
       .req {
         color: var(--ss-red);
-        margin-left: 2px;
+        margin-inline-start: 2px;
       }
     }
 &nbsp;
@@ -793,6 +826,10 @@
       align-items: center;
       justify-content: center;
       flex: none;
+      // WCAG 2.5.8 target floor: the hit area is 24×24 (--ss-s-6) with the glyph
+      // centred; the glyph itself stays at the input's font size (DS-0166).
+      min-inline-size: var(--ss-s-6);
+      min-block-size: var(--ss-s-6);
       font-family: var(--ss-font-body);
       font-size: var(--ss-input-font);
       line-height: 1;
@@ -806,10 +843,15 @@
       &amp;:hover {
         color: var(--ss-fg);
       }
+      // vanilla.js hides the button with the `hidden` attribute (Svelte drops it entirely);
+      // an author `display` beats the UA `[hidden]` rule, so restate it (DS-0150).
+      &amp;[hidden] {
+        display: none;
+      }
+      // The base solid --ss-primary outline (_base.scss) is the focus ring; only
+      // brighten the glyph here (DS-0166 — the old translucent halo was ~1.5:1).
       &amp;:focus-visible {
-        outline: none;
         color: var(--ss-fg);
-        box-shadow: 0 0 0 2px var(--ss-primary-soft);
       }
     }
 &nbsp;
@@ -862,7 +904,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-04T16:15:43.757Z
+                at 2026-12-02T02:50:09.841Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
