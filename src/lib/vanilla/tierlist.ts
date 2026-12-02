@@ -295,6 +295,10 @@ export function installTierlist(): void {
     }, 0)
   })
 
+  // A native drag (an <img> inside the tile) would fire pointercancel and kill the
+  // pointer drag — the tile moves by pointer events only (DS-0207).
+  on('dragstart', TILE, (_tile, e) => e.preventDefault())
+
   on('pointerdown', TILE, (tile, e) => {
     const root = rootOf(tile)
     if (!root) return

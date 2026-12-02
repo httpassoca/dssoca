@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until `1.0.0`, minor versions
 may include breaking changes (flagged **BREAKING**).
 
+## [Unreleased]
+
+### Added
+
+- **`Popover`** hover mode (`DS-0206`): `openOn="hover"` makes it a hover card. Hovering the
+  trigger (after a short intent delay) or focusing it shows the panel without moving focus, the
+  pointer can cross onto the panel over an invisible bridge, and leaving both closes it after a
+  grace period. A touch tap shows it. A press runs the new `onactivate`, e.g. to open a details
+  view. New `onOpenChange` reasons: `hover`, `focus`, `leave`. Plain HTML: `data-open-on="hover"`,
+  plus `data-ss-activate` and an `ss:activate` event. Hover mode keeps the open/close animation.
+- **`Popover`** `avoidCollisions` (default `true`): when the panel opens it flips `side` / `align`
+  toward the room and shifts along the inline axis, so it never overhangs the viewport.
+
+### Fixed
+
+- **`TierList`** (`DS-0207`): dragging a tile that holds an image now works with the mouse. The
+  `<img>` started the browser's native image drag, which fired `pointercancel` and aborted the
+  tile's pointer drag. Tiles cancel `dragstart`, and tile media is kept out of hit-testing. Same
+  fix in `vanilla.js`.
+
 ## [0.21.0] — Behaviour core — 2026-11-25
 
 Behaviour now lives in one framework-free core that both the Svelte components and `vanilla.js`

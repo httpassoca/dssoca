@@ -43,7 +43,24 @@ export const popover: ComponentDoc = {
     {
       name: 'onOpenChange',
       type: '(open: boolean, details: { reason: PopoverReason }) => void',
-      desc: "Fired when the popover opens or closes itself, with the new state and why. `details.reason` is one of `'trigger'` (trigger press), `'escape'`, `'outside'` (pointer down outside) or `'tab'` (focus tabbed out). Not fired when the parent changes a bound `open`.",
+      desc: "Fired when the popover opens or closes itself, with the new state and why. `details.reason` is one of `'trigger'` (trigger press), `'escape'`, `'outside'` (pointer down outside) or `'tab'` (focus tabbed out); hover mode adds `'hover'`, `'focus'` and `'leave'`. Not fired when the parent changes a bound `open`.",
+    },
+    {
+      name: 'openOn',
+      type: "'press' | 'hover'",
+      default: "'press'",
+      desc: "What opens the panel. `'press'`: the trigger toggles it and opening moves focus in. `'hover'`: a hover card. A mouse resting on the trigger (after a short delay) or keyboard focus on it shows the panel without moving focus; the pointer can cross onto the panel, and leaving both closes it after a grace period. A touch tap shows it.",
+    },
+    {
+      name: 'onactivate',
+      type: '(e: MouseEvent) => void',
+      desc: "Hover mode only: the trigger's own action, run on a press (click, Enter / Space, or a second tap on touch), e.g. open a details view. Without it, a press toggles the card.",
+    },
+    {
+      name: 'avoidCollisions',
+      type: 'boolean',
+      default: 'true',
+      desc: 'Keep the panel inside the viewport: when the preferred `side` / `align` has no room it flips to the other one, then shifts along the inline axis. `false` pins the placement.',
     },
     {
       name: 'side',
@@ -75,5 +92,5 @@ export const popover: ComponentDoc = {
     SIZE_PROP,
   ],
   notes:
-    'The trigger is a `<button>` with aria-haspopup="dialog" + aria-expanded/aria-controls; the panel is a non-modal role="dialog" (no aria-modal, no focus trap, no scroll lock), named by `label`, else by the trigger through aria-labelledby. Opening moves focus into the panel: its first focusable element, or the panel itself when it holds none (a popover rendered already open does not grab focus). Escape closes and returns focus to the trigger; an outside pointerdown closes without pulling focus back; tabbing out of the popover closes it and lets focus go on. Moving between the trigger and the panel, or switching windows, keeps it open. While closed the panel is `inert` and `visibility: hidden`, so its content leaves the tab order and the accessibility tree. Placement is CSS-only and does not flip at the viewport edge: pick `side` / `align` for where the trigger sits. RTL-aware: `align` uses logical insets. Plain HTML: vanilla.js adds aria-labelledby → trigger to an unnamed panel on first open. For a list of actions use Menu; for a blocking surface use Modal. WCAG 2.2 AA.',
+    'The trigger is a `<button>` with aria-haspopup="dialog" + aria-expanded/aria-controls; the panel is a non-modal role="dialog" (no aria-modal, no focus trap, no scroll lock), named by `label`, else by the trigger through aria-labelledby. Opening moves focus into the panel: its first focusable element, or the panel itself when it holds none (a popover rendered already open does not grab focus). Escape closes and returns focus to the trigger; an outside pointerdown closes without pulling focus back; tabbing out of the popover closes it and lets focus go on. Moving between the trigger and the panel, or switching windows, keeps it open. While closed the panel is `inert` and `visibility: hidden`, so its content leaves the tab order and the accessibility tree. Placement starts from `side` / `align` and, with `avoidCollisions` (default), flips and shifts to stay inside the viewport when the panel opens. Hover mode (`openOn="hover"`) turns it into a hover card: hover or focus peeks it open without moving focus (Tab from the trigger then enters the panel), an invisible bridge covers the gap so the pointer can reach the panel, Escape closes it and returns focus without re-opening it, and a press runs `onactivate`. Plain HTML: `data-open-on="hover"` on the root; with `data-ss-activate` a press emits `ss:activate` (no collision avoidance on this path). RTL-aware: `align` uses logical insets. Plain HTML: vanilla.js adds aria-labelledby → trigger to an unnamed panel on first open. For a list of actions use Menu; for a blocking surface use Modal. WCAG 2.2 AA.',
 }

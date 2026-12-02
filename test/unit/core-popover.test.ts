@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import {
+  popoverFocusIn,
+  popoverHoverEnter,
+  popoverHoverLeave,
   popoverClose,
   popoverFocusOut,
   popoverKey,
@@ -94,5 +97,58 @@ describe('core/behaviors/focusable', () => {
       <div tabindex="-1"></div><div tabindex="0" id="d"></div>`
     const ids = Array.from(host.querySelectorAll(FOCUSABLE_SELECTOR)).map((e) => e.id)
     expect(ids).toEqual(['a', 'b', 'i', 's', 't', 'd'])
+  })
+})
+
+describe('core/popover — hover mode (DS-0206)', () => {
+  const hover = { openOn: 'hover' } as const
+
+  it('hover and focus peek it open without moving focus; leaving closes without pulling focus', () => {
+    expect(popoverHoverEnter(CLOSED)).toEqual({ type: 'peek', reason: 'hover' })
+    expect(popoverHoverEnter(OPEN)).toBeNull()
+    expect(popoverHoverLeave(OPEN)).toEqual({ type: 'close', returnFocus: false, reason: 'leave' })
+    expect(popoverHoverLeave(CLOSED)).toBeNull()
+    expect(popoverFocusIn(CLOSED, 'hover')).toEqual({ type: 'peek', reason: 'focus' })
+  })
+
+  it('press mode ignores trigger focus and keeps toggling on press', () => {
+    expect(popoverFocusIn(CLOSED)).toBeNull()
+    expect(popoverFocusIn(CLOSED, 'press')).toBeNull()
+    expect(popoverTriggerPress(CLOSED, { openOn: 'press', hasAction: true })).toEqual({
+      type: 'open',
+      reason: 'trigger',
+    })
+  })
+
+  it('a press activates the trigger when it has an action, else toggles without moving focus', () => {
+    expect(
+      popoverTriggerPress(CLOSED, { ...hover, pointerType: 'mouse', hasAction: true }),
+    ).toEqual({
+      type: 'activate',
+    })
+    expect(popoverTriggerPress(OPEN, { ...hover, pointerType: '', hasAction: true })).toEqual({
+      type: 'activate',
+    })
+    expect(popoverTriggerPress(CLOSED, { ...hover, pointerType: 'mouse' })).toEqual({
+      type: 'peek',
+      reason: 'trigger',
+    })
+    expect(popoverTriggerPress(OPEN, { ...hover, pointerType: 'mouse' })).toEqual({
+      type: 'close',
+      returnFocus: false,
+      reason: 'trigger',
+    })
+  })
+
+  it('a touch or pen tap on a closed card peeks it; the next tap activates', () => {
+    for (const pointerType of ['touch', 'pen']) {
+      expect(popoverTriggerPress(CLOSED, { ...hover, pointerType, hasAction: true })).toEqual({
+        type: 'peek',
+        reason: 'trigger',
+      })
+      expect(popoverTriggerPress(OPEN, { ...hover, pointerType, hasAction: true })).toEqual({
+        type: 'activate',
+      })
+    }
   })
 })
