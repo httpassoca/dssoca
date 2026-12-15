@@ -1,0 +1,103 @@
+# Jellyfin
+
+[jellyssoca](https://github.com/httpassoca/jellyssoca) is a dssoca theme for
+[Jellyfin](https://jellyfin.org), the self-hosted media server. It shows what the system looks
+like when it is not a dashboard: a living-room app where the posters carry the colour and dssoca
+keeps to the frame.
+
+The rules it follows are the same ones every dssoca surface follows: signal green on near-black,
+square corners, Electrolize for titles and JetBrains Mono for everything else. Green marks only
+focus, selection, progress and the one primary action (Play).
+
+<figure class="shot">
+  <img src="/jellyfin/home.webp" alt="Jellyfin home in the dssoca theme: a hero for the film in progress with a green resume button, then the Continue watching row" width="1440" height="900" loading="lazy" />
+  <figcaption>Home: the film you were watching, with resume progress, then your rows.</figcaption>
+</figure>
+
+## Two layers
+
+- **Theme**: one `theme.css` pasted into Jellyfin's *Dashboard → Branding → Custom CSS*. It
+  recolours and squares off the stock web client, so it reaches every client built on it:
+  browsers, Jellyfin Media Player, the Android and iOS apps, and the LG and Samsung TV apps.
+- **Shell**: a script that replaces Jellyfin's header, drawer, home screen and library pages with
+  real dssoca components ([Topbar](/components/topbar), [BottomNav](/components/bottom-nav),
+  [Button](/components/button), [SegmentedControl](/components/segmented-control),
+  [Select](/components/select), [Kbd](/components/kbd),
+  [EmptyState](/components/empty-state)), loaded from the package's `tokens.css`, `vanilla.css`
+  and `vanilla.js`. It is the [Plain HTML & CSS](/vanilla) path running inside someone else's
+  app.
+
+<div class="pair">
+  <figure class="shot">
+    <img src="/jellyfin/library.webp" alt="Films library: a SegmentedControl for sort and filter and a Select for genre above a poster grid" width="1440" height="900" loading="lazy" />
+    <figcaption>Library: sort, show and genre controls over the grid.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/jellyfin/details.webp" alt="Title page for Metropolis: logo, metadata, a green resume button and square icon actions over the backdrop" width="1440" height="900" loading="lazy" />
+    <figcaption>Title page: one green action, the rest stay quiet.</figcaption>
+  </figure>
+</div>
+
+## On the TV
+
+The TV layout is driven by the D-pad: rows scroll as strips, each row remembers its focused
+card, and focus is the base dssoca ring, a 2px `--ss-primary` outline, scaled up for the
+couch.
+
+<figure class="shot">
+  <img src="/jellyfin/tv.webp" alt="TV layout at 1920 by 1080: hero for the focused film, rows of posters, the focused card outlined in green" width="1920" height="1080" loading="lazy" />
+  <figcaption>TV: the hero follows the focused card.</figcaption>
+</figure>
+
+## On the phone
+
+On a phone the top bar gives way to a [BottomNav](/components/bottom-nav), and the stock sign-in
+page picks up the same tokens through the theme alone.
+
+<div class="pair phones">
+  <figure class="shot">
+    <img src="/jellyfin/mobile.webp" alt="Phone layout: hero, Continue watching row and a bottom navigation with home, films, series and search" width="780" height="1688" loading="lazy" />
+    <figcaption>Phone: bottom navigation.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="/jellyfin/login.webp" alt="Jellyfin sign-in page with the passoca mark, square inputs and a green Sign In button" width="780" height="1688" loading="lazy" />
+    <figcaption>Sign in: theme only, no shell.</figcaption>
+  </figure>
+</div>
+
+## Install
+
+Install steps, the loader and icon scripts and the screenshot tooling are in the
+[jellyssoca README](https://github.com/httpassoca/jellyssoca#install). The screenshots on this
+page come from a throwaway Jellyfin with public-domain and Blender open films; the posters and
+artwork are from TMDB.
+
+<style>
+  .shot {
+    margin: var(--ss-s-5) 0;
+  }
+  .shot img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--ss-line);
+  }
+  .shot figcaption {
+    margin-block-start: var(--ss-s-2);
+    color: var(--ss-fg-muted);
+    font-size: var(--ss-size-sm);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ss-s-4);
+  }
+  .pair .shot {
+    margin: 0;
+  }
+  .pair.phones {
+    grid-template-columns: repeat(2, 1fr);
+    max-inline-size: 30rem;
+    margin-block: var(--ss-s-5);
+  }
+</style>
