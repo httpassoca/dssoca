@@ -204,6 +204,21 @@ export const NAV: NavGroup[] = [
         ],
       },
       {
+        label: 'Jellyfin',
+        href: '/jellyfin',
+        icon: 'film',
+        keywords: [
+          'jellyssoca',
+          'media server',
+          'theme',
+          'custom css',
+          'tv',
+          'screenshots',
+          'showcase',
+          'streaming',
+        ],
+      },
+      {
         label: 'Color theory',
         href: '/color-theory',
         icon: 'note',
