@@ -181,6 +181,10 @@
   .rl-stats {
     grid-template-columns: 1fr 1fr;
   }
+  /* Two columns, three tiles: the last one takes the full row instead of sitting orphaned. */
+  .rl-stats > :last-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 520px) {
   .rl-mobile-nav {
@@ -191,6 +195,9 @@
   }
   .rl-footer {
     margin-bottom: var(--ss-s-16);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ss-s-1);
   }
 }
 

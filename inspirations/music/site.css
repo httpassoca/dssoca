@@ -449,9 +449,22 @@ body {
   .music-title {
     font-size: var(--ss-size-h1);
   }
+  .music-main > .ss-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ss-s-1);
+  }
 }
 
 /* The playlist menu hangs off an icon-only trigger; give its panel a readable width. */
 .music-actions .ss-menu {
   --ss-menu-min-w: calc(var(--ss-s-16) * 3.5);
+}
+
+/* On a phone the trigger sits mid-row; a narrower panel keeps it inside the viewport
+   (the closed panel still takes up scroll width, so an overhang scrolls the page sideways). */
+@media (max-width: 520px) {
+  .music-actions .ss-menu {
+    --ss-menu-min-w: calc(var(--ss-s-16) * 3);
+  }
 }
