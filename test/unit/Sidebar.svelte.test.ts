@@ -15,6 +15,30 @@ describe('Sidebar — fills its container height', () => {
   })
 })
 
+describe('Sidebar — polish (unslop pass)', () => {
+  const source = readFileSync(resolve(process.cwd(), 'src/lib/components/Sidebar.svelte'), 'utf8')
+  const code = source.replace(/\/\/[^\n]*/g, '')
+
+  it('names the transitioned properties instead of `transition: all`', () => {
+    expect(code).not.toMatch(/transition:\s*all\b/)
+  })
+
+  it('draws the disclosure caret with the shared Icon chevron (no CSS-border triangle)', () => {
+    const { container } = render(Sidebar, {
+      groups: [
+        {
+          section: 's',
+          items: [{ id: 'media', label: 'Media', children: [{ id: 'm', label: 'Movies' }] }],
+        },
+      ],
+    })
+    const caret = container.querySelector('.item.disclosure .caret')!
+    expect(caret).toHaveAttribute('aria-hidden', 'true')
+    expect(caret.querySelector('svg.ss-icon')).not.toBeNull()
+    expect(code).not.toMatch(/border-top:\s*3px solid transparent/)
+  })
+})
+
 describe('Sidebar — a closed disclosure is really hidden', () => {
   // jsdom applies no scoped styles, so lock the rule at source: `.sublist` sets
   // `display: flex`, which outranks the UA's `[hidden] { display: none }`. Without
@@ -488,6 +512,7 @@ describe('Sidebar — Front-End Checklist fixes (DS-0181)', () => {
     expect(style).not.toMatch(/(margin|padding|border)-(left|right)\b/)
     expect(style).not.toMatch(/text-align:\s*(left|right)/)
     expect(style).toMatch(/border-inline-end:\s*1px solid var\(--ss-line\)/)
-    expect(style).toMatch(/\.open:dir\(rtl\)/)
+    // The closed caret points inline-end: it turns the other way under RTL.
+    expect(style).toMatch(/\.caret\s*\{[\s\S]*?&:dir\(rtl\)\s*\{\s*transform:\s*rotate\(90deg\)/)
   })
 })
