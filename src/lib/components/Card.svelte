@@ -57,6 +57,8 @@
   // The new-tab hint gets its own id: `aria-labelledby` replaces the link's content, so naming
   // the overlay by the title alone would silently drop "(opens in a new tab)".
   const newTabId = `${titleId}-nt`
+  // Leading space so the referenced text reads "<title> (opens in a new tab)".
+  const NEW_TAB_HINT = ' (opens in a new tab)'
 
   const isTitleSnippet = $derived(typeof title === 'function')
   const interactive = $derived(Boolean(href || onclick))
@@ -114,7 +116,7 @@
     >
       <span class="sr-only"
         >{typeof title === 'string' ? title : 'Open'}{#if external}<span id={newTabId}
-            >{' '}(opens in a new tab)</span
+            >{NEW_TAB_HINT}</span
           >{/if}</span
       >
     </a>

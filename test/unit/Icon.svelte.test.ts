@@ -214,7 +214,8 @@ describe('Icon', () => {
       // not set `transform`, or the later rule silently drops the earlier one (and the spin).
       const src = readFileSync(resolve(process.cwd(), 'src/lib/components/Icon.svelte'), 'utf8')
       const style = src.slice(src.indexOf('<style'))
-      const rule = (sel: string) => style.slice(style.indexOf(sel), style.indexOf('}', style.indexOf(sel)))
+      const rule = (sel: string) =>
+        style.slice(style.indexOf(sel), style.indexOf('}', style.indexOf(sel)))
       expect(rule(".ss-icon[data-rotate='90']")).toContain('rotate: 90deg')
       expect(rule('.ss-icon.flip-h')).toContain('scale: -1 1')
       expect(rule('.ss-icon.flip-v')).toContain('scale: 1 -1')

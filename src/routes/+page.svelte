@@ -29,7 +29,13 @@
   })
 
   const tones = ['brand', 'neutral', 'positive', 'caution', 'critical', 'info'] as const
-  const people = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Edsger Dijkstra', 'Barbara Liskov']
+  const people = [
+    'Ada Lovelace',
+    'Grace Hopper',
+    'Alan Turing',
+    'Edsger Dijkstra',
+    'Barbara Liskov',
+  ]
   const icons: IconName[] = ['grid', 'activity', 'database', 'logs', 'terminal', 'settings', 'user']
   const checkedAt = new Date(Date.now() - 42_000)
 </script>
