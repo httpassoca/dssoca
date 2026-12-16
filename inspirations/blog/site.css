@@ -138,7 +138,7 @@
 .blog-prose blockquote {
   margin: 0 0 var(--ss-s-4);
   padding: var(--ss-s-2) var(--ss-s-4);
-  border-left: 3px solid var(--ss-primary);
+  border-inline-start: 3px solid var(--ss-primary);
   background: color-mix(in oklab, var(--ss-primary) 8%, transparent);
   font-family: var(--ss-font-subhead);
 }
@@ -147,9 +147,12 @@
 }
 .blog-prose ul {
   margin: 0 0 var(--ss-s-4);
-  padding-left: var(--ss-s-5);
+  padding-inline-start: var(--ss-s-5);
 }
 .blog-prose li {
+  /* Match the paragraphs: theme.css sizes <p> but leaves list items at the root size. */
+  font-size: var(--ss-size-body);
+  line-height: calc(var(--ss-size-body) * var(--ss-leading));
   margin-bottom: var(--ss-s-1);
 }
 .blog-figure {
@@ -240,4 +243,12 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }
