@@ -14,7 +14,7 @@
 
 .ll-skip {
   position: absolute;
-  left: var(--ss-s-4);
+  inset-inline-start: var(--ss-s-4);
   top: calc(-1 * var(--ss-s-16));
   z-index: 100;
   padding: var(--ss-s-2) var(--ss-s-4);
@@ -289,6 +289,12 @@
   margin: 0;
   overflow-x: auto;
 }
+/* The block is the surface: no inline-code chip behind every wrapped line. */
+.ll-code code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
 
 /* ---- pricing --------------------------------------------------------------------------- */
 
@@ -502,4 +508,12 @@
   .ll-keys-hint {
     display: none;
   }
+}
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }

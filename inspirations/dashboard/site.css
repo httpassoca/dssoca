@@ -101,3 +101,11 @@ html[data-size-variant='lg'] .ops-app .ss-metrics {
     gap: var(--ss-gap-sm);
   }
 }
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
