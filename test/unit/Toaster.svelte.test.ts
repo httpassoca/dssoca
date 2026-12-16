@@ -264,4 +264,11 @@ describe('Toaster — dismiss target size (DS-0179)', () => {
     expect(x).toContain('min-inline-size: var(--ss-s-6)')
     expect(x).toContain('min-block-size: var(--ss-s-6)')
   })
+
+  it('gives the action button a ≥24px block size too', () => {
+    const src = readFileSync('src/lib/components/Toaster.svelte', 'utf8')
+    const start = src.indexOf('    .action {')
+    const action = src.slice(start, src.indexOf('&:hover', start))
+    expect(action).toContain('min-block-size: var(--ss-s-6)')
+  })
 })

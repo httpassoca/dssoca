@@ -211,7 +211,7 @@
 
     .item {
       & + .item {
-        border-top: 1px solid var(--ss-line);
+        border-block-start: 1px solid var(--ss-line);
       }
     }
 
@@ -254,8 +254,13 @@
         flex: 1 1 auto;
         min-width: 0;
       }
+      // The hint may shrink and wrap so it never crushes the title on a narrow screen;
+      // the title keeps the larger share (it grows, the hint does not).
       .hint {
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        min-width: 0;
+        text-align: end;
+        overflow-wrap: anywhere;
         color: var(--ss-fg-faint);
         font-size: var(--ss-ui-sm);
       }
