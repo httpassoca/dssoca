@@ -409,7 +409,7 @@
     .lightbox-caption {
       margin: 0;
       // The scrim is dark in BOTH themes, so the caption is always the lightest slot (light theme's
-      // --ss-fg-shine is near-black: 2.3:1 on the scrim; bright-white is ≥8:1 in both themes).
+      // --ss-fg-shine is near-black: 2.3:1 on the scrim; bright-white is ≥7.6:1 in both themes).
       color: var(--ss-bright-white);
       font-size: var(--ss-ui-md);
       text-align: center;

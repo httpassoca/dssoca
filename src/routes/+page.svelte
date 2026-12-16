@@ -115,7 +115,7 @@
           {/each}
         </div>
       </Card>
-      <Card title="Empty state">
+      <Card>
         <EmptyState
           compact
           headingLevel={3}
