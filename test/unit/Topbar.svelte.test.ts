@@ -587,3 +587,21 @@ describe('Topbar — RTL (DS-0182)', () => {
     )
   })
 })
+
+describe('Topbar — narrow screens and motion (unslop pass)', () => {
+  const src = readFileSync('src/lib/components/Topbar.svelte', 'utf8')
+  const style = src.slice(src.indexOf('<style')).replace(/\/\/[^\n]*/g, '')
+
+  it('names transitioned properties instead of `transition: all`', () => {
+    expect(style).not.toMatch(/transition:\s*all\b/)
+  })
+
+  it('lets the user control shrink so the right-hand chrome never overflows the bar', () => {
+    expect(style).toMatch(/\.user-btn,\s*\.user-slot\s*\{\s*flex:\s*0 1 auto;\s*min-width:\s*0;/)
+  })
+
+  it('hides the read-only clock with the tab strip below the 520px breakpoint', () => {
+    const narrow = style.slice(style.indexOf('@media (max-width: $bp-tabs-collapse)'))
+    expect(narrow).toMatch(/\.clock\s*\{\s*display:\s*none;/)
+  })
+})
