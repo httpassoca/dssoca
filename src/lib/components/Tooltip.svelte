@@ -135,9 +135,9 @@
   // --- collision avoidance ---------------------------------------------------
   // Manual measurement (what Floating UI's `flip` + `shift` do internally) rather
   // than a dependency or CSS anchor positioning: zero deps, every browser, and
-  // exercisable in jsdom. The closed tip already has layout (its `display: block`
-  // beats the UA `[hidden]` rule; hiding is visibility/opacity), so it can be
-  // measured before it is revealed.
+  // exercisable in jsdom. A closed tip is `display: none` (so it never adds scrollable
+  // overflow); the measuring effect runs once `open` has removed `hidden`, while the tip
+  // is laid out but still transparent, so it is measured before it is seen.
 
   type Rect = { top: number; right: number; bottom: number; left: number }
 
@@ -304,8 +304,10 @@
     // Keep on a single line until it grows; cap so long text wraps sensibly.
     width: max-content;
     max-width: var(--ss-tooltip-max-w, 240px);
-    padding: var(--ss-tooltip-py, 4px) var(--ss-tooltip-px, 8px);
-    font: 500 var(--ss-ui-xs) var(--ss-font-mono);
+    // Size-stepped defaults so the tip rescales with the size axis; the text reads
+    // --ss-ui-sm (secondary chrome text) — --ss-ui-xs is 9.5px at sm, too small for a sentence.
+    padding: var(--ss-tooltip-py, var(--ss-s-1)) var(--ss-tooltip-px, var(--ss-gap-sm));
+    font: 500 var(--ss-ui-sm) var(--ss-font-mono);
     color: var(--ss-fg);
     background: var(--ss-bg-elev);
     border: 1px solid var(--ss-line);
@@ -332,9 +334,20 @@
       position: absolute;
     }
 
+    // A closed tip takes no layout: `display: block` above beats the UA `[hidden]` rule,
+    // and a hidden-but-laid-out absolute tip still counts toward the page's scrollable
+    // overflow (a `left` tip near the edge widened the page under RTL). Collision
+    // measurement runs after `hidden` is removed, so it still sees a laid-out box.
+    &[hidden] {
+      display: none;
+    }
+
     &.open {
       opacity: 1;
       visibility: visible;
+      // Fade in from display:none (a transition does not run on the first rendered frame;
+      // an animation does). --ss-dur is 0ms under reduced motion.
+      animation: ss-tooltip-in var(--ss-dur) var(--ss-ease);
       // Hoverable while open (WCAG 1.4.13): the tip is inside the wrapper, so the
       // pointer resting on it keeps the tooltip open.
       pointer-events: auto;
@@ -410,10 +423,17 @@
     right: 100%;
   }
 
-  // Respect reduced motion: drop the transition/scale, just toggle visibility.
+  @keyframes ss-tooltip-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  // Respect reduced motion: drop the transition/scale/fade, just toggle visibility.
   @media (prefers-reduced-motion: reduce) {
     .tip,
     .tip.open {
+      animation: none;
       transition: none;
       transform: none;
     }
