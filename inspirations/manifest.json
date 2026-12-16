@@ -3,7 +3,7 @@
     "slug": "dashboard",
     "title": "Ops console",
     "kind": "dashboard",
-    "blurb": "Metrics, charts, a deploy table and a live-looking log stream inside the app shell.",
+    "blurb": "Nimbus Ops: latency, service health, a deploy table and a live log tail for one production region.",
     "components": ["Topbar", "Sidebar", "MetricTile", "Chart", "Table", "LogStream"]
   },
   {
@@ -17,28 +17,28 @@
     "slug": "dating",
     "title": "Swipe profiles",
     "kind": "dating app",
-    "blurb": "A phone-shaped card stack with like / skip actions, keyboard hints and a match dialog.",
+    "blurb": "Spark: a phone-sized profile deck with prompts, shared interests, arrow-key swiping and a match dialog.",
     "components": ["Card", "Badge", "Button", "Modal", "BottomNav", "Kbd"]
   },
   {
     "slug": "chat",
     "title": "Team chat",
     "kind": "messaging",
-    "blurb": "Server rail, channel sidebar, grouped messages, reactions and an autosizing composer.",
+    "blurb": "Relay: a studio workspace with channels, grouped messages, reactions, a member list and an autosizing composer.",
     "components": ["Sidebar", "Avatar", "Input", "Textarea", "Menu", "EmptyState"]
   },
   {
     "slug": "landing",
     "title": "Product landing",
     "kind": "marketing site",
-    "blurb": "Hero, feature grid, a product shot built from real components, pricing tiers and a FAQ.",
+    "blurb": "Ledgerline, an audit-log API: a hero with a live product shot, features, pricing tiers and a FAQ.",
     "components": ["Heading", "Container", "Card", "Accordion", "SegmentedControl", "Button"]
   },
   {
     "slug": "blog",
     "title": "Personal blog",
     "kind": "publishing",
-    "blurb": "A narrow reading column with post list, prose, code blocks, tags and pagination.",
+    "blurb": "Notes by Mara Quill: a narrow reading column of backend posts with code, a figure, tags and pagination.",
     "components": ["Heading", "Link", "Badge", "Pagination", "Kbd", "Input"]
   },
   {
@@ -59,14 +59,14 @@
     "slug": "mail",
     "title": "Mail client",
     "kind": "productivity",
-    "blurb": "Folders, a triage list with keyboard hints, a reading pane, compose dialog and search palette.",
+    "blurb": "Lettera: folders, a keyboard-driven triage list, a reading pane, a compose dialog and a search palette.",
     "components": ["Sidebar", "Kbd", "Menu", "Modal", "SearchPalette", "Textarea"]
   },
   {
     "slug": "board",
     "title": "Project board",
     "kind": "kanban",
-    "blurb": "Columns of issue cards with priorities, assignees, an issue dialog and a show-done switch.",
+    "blurb": "Trellis: one sprint of issue cards with priorities, assignees, an issue dialog and a show-done switch.",
     "components": ["Card", "Badge", "Avatar", "Modal", "Switch", "DateField"]
   },
   {
