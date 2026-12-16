@@ -63,7 +63,7 @@ export const icon: ComponentDoc = {
       desc: 'Spin the glyph (e.g. a loader). Honours prefers-reduced-motion.',
     },
     { name: 'rotate', type: '0 | 90 | 180 | 270', default: '0', desc: 'Quarter-turn rotation.' },
-    { name: 'flip', type: "'horizontal' | 'vertical'", desc: 'Mirror the glyph.' },
+    { name: 'flip', type: "'horizontal' | 'vertical'", desc: 'Mirror the glyph. Composes with `rotate` and `spin`.' },
     {
       name: 'variant',
       type: "'outline' | 'solid'",
