@@ -39,8 +39,8 @@
       &::before {
         content: '';
         position: absolute;
-        left: -2%;
-        right: -6%;
+        inset-inline-start: -2%;
+        inset-inline-end: -6%;
         top: 70%;
         height: 22%;
         background: var(--ss-primary);

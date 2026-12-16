@@ -84,8 +84,10 @@
     &.accent .txt::before {
       content: '';
       position: absolute;
-      left: -2%;
-      right: -8%;
+      // Logical insets: the bar overhangs the END of the text, so under dir="rtl" it extends
+      // left instead of running off the start edge.
+      inset-inline-start: -2%;
+      inset-inline-end: -8%;
       top: 70%;
       height: 20%;
       background: var(--ss-primary);
