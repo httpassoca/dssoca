@@ -2,6 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render } from '@testing-library/svelte'
 import Icon, { PATHS, registerIcon, type IconName } from '$lib/components/Icon.svelte'
 import { sanitizeIconMarkup } from '$lib/icons'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 describe('Icon', () => {
   it('renders an svg with a 0 0 24 24 viewBox and currentColor stroke', () => {
@@ -205,6 +207,25 @@ describe('Icon', () => {
       expect(h.container.querySelector('svg')).toHaveClass('flip-h')
       const v = render(Icon, { name: 'arrow', flip: 'vertical' })
       expect(v.container.querySelector('svg')).toHaveClass('flip-v')
+    })
+
+    it('rotate and flip compose (individual rotate/scale, not competing transforms)', () => {
+      // jsdom cannot compute transforms, so pin the stylesheet: the data-rotate / flip rules must
+      // not set `transform`, or the later rule silently drops the earlier one (and the spin).
+      const src = readFileSync(resolve(process.cwd(), 'src/lib/components/Icon.svelte'), 'utf8')
+      const style = src.slice(src.indexOf('<style'))
+      const rule = (sel: string) =>
+        style.slice(style.indexOf(sel), style.indexOf('}', style.indexOf(sel)))
+      expect(rule(".ss-icon[data-rotate='90']")).toContain('rotate: 90deg')
+      expect(rule('.ss-icon.flip-h')).toContain('scale: -1 1')
+      expect(rule('.ss-icon.flip-v')).toContain('scale: 1 -1')
+      for (const sel of [".ss-icon[data-rotate='90']", '.ss-icon.flip-h', '.ss-icon.flip-v']) {
+        expect(rule(sel)).not.toContain('transform')
+      }
+      const both = render(Icon, { name: 'arrow', rotate: 90, flip: 'horizontal' })
+      const svg = both.container.querySelector('svg')
+      expect(svg).toHaveAttribute('data-rotate', '90')
+      expect(svg).toHaveClass('flip-h')
     })
   })
 

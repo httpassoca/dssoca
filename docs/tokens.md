@@ -108,7 +108,9 @@ Badge tone → slot mapping (DS-0119 tones): `brand`→blue, `neutral`→extreme
 neutral washes + `--ss-line`, `positive`→accent (matches `--ss-success`),
 `caution`→yellow, `critical`→red, `info`→cyan. Each `-fg` is a text slot the
 generator AA-solved; on light, `positive-fg`/`critical-fg` use the deeper
-`-hover` mixes.
+`-hover` mixes and `brand-fg`/`info-fg` deepen their slot the same way
+(`color-mix(in oklab, var(--ss-blue|cyan) 85%, black)`): the bare slots sit at
+~4.5:1 on the bare bg and fell to ~4.0:1 on their own wash (now ≥5.5:1).
 
 ### Deprecated aliases (removed next minor)
 

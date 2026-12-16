@@ -96,7 +96,7 @@
 
     .ic {
       line-height: 1;
-      margin-bottom: var(--ss-s-1);
+      margin-block-end: var(--ss-s-1);
     }
     .ic.glyph {
       font-size: var(--ss-empty-glyph);
@@ -118,7 +118,7 @@
       line-height: var(--ss-leading);
     }
     .act {
-      margin-top: var(--ss-s-4);
+      margin-block-start: var(--ss-s-4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -126,7 +126,7 @@
       flex-wrap: wrap;
     }
     .foot {
-      margin-top: var(--ss-s-2);
+      margin-block-start: var(--ss-s-2);
       color: var(--ss-fg-faint);
       font-size: var(--ss-ui-sm);
     }
@@ -143,7 +143,7 @@
         font-size: var(--ss-empty-glyph-compact);
       }
       .act {
-        margin-top: var(--ss-s-3);
+        margin-block-start: var(--ss-s-3);
       }
     }
   }

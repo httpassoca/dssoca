@@ -108,9 +108,9 @@ ${chips}
               target="_blank"
               rel="noopener noreferrer"
               data-inspiration="${entry.slug}"
-              aria-labelledby="${id}"
+              aria-labelledby="${id} ${id}-nt"
             >
-              <span class="sr-only">${escapeHtml(entry.title)} (opens in a new tab)</span>
+              <span class="sr-only">${escapeHtml(entry.title)}<span id="${id}-nt"> (opens in a new tab)</span></span>
             </a>
           </div>
         </li>`

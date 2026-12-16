@@ -54,6 +54,11 @@
 
   // A stable id so the region can be labelled by its title for assistive tech.
   const titleId = $props.id()
+  // The new-tab hint gets its own id: `aria-labelledby` replaces the link's content, so naming
+  // the overlay by the title alone would silently drop "(opens in a new tab)".
+  const newTabId = `${titleId}-nt`
+  // Leading space so the referenced text reads "<title> (opens in a new tab)".
+  const NEW_TAB_HINT = ' (opens in a new tab)'
 
   const isTitleSnippet = $derived(typeof title === 'function')
   const interactive = $derived(Boolean(href || onclick))
@@ -107,10 +112,12 @@
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       {onclick}
-      aria-labelledby={title ? titleId : undefined}
+      aria-labelledby={title ? (external ? `${titleId} ${newTabId}` : titleId) : undefined}
     >
       <span class="sr-only"
-        >{typeof title === 'string' ? title : 'Open'}{external ? ' (opens in a new tab)' : ''}</span
+        >{typeof title === 'string' ? title : 'Open'}{#if external}<span id={newTabId}
+            >{NEW_TAB_HINT}</span
+          >{/if}</span
       >
     </a>
   {:else if onclick}
@@ -164,7 +171,7 @@
 
   .head {
     padding: var(--ss-panel-head-py) var(--ss-panel-head-px);
-    border-bottom: 1px solid var(--ss-line);
+    border-block-end: 1px solid var(--ss-line);
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -215,7 +222,7 @@
     position: relative;
     z-index: 1;
     padding: var(--ss-panel-head-py) var(--ss-panel-head-px);
-    border-top: 1px solid var(--ss-line);
+    border-block-start: 1px solid var(--ss-line);
     display: flex;
     align-items: center;
     justify-content: space-between;
