@@ -43,7 +43,7 @@ body {
   gap: var(--ss-s-2);
   padding: var(--ss-s-2) 0;
   background: var(--ss-bg-elev);
-  border-right: 1px solid var(--ss-line);
+  border-inline-end: 1px solid var(--ss-line);
   overflow-y: auto;
 }
 
@@ -79,7 +79,7 @@ body {
   margin: 0;
   padding: var(--ss-s-1);
   border: 0;
-  border-left: 2px solid transparent;
+  border-inline-start: 2px solid transparent;
   background: none;
   cursor: pointer;
   transition: border-color var(--ss-dur-fast) var(--ss-ease);
@@ -87,7 +87,7 @@ body {
 
 .relay-server:hover,
 .relay-server[aria-current='true'] {
-  border-left-color: var(--ss-primary);
+  border-inline-start-color: var(--ss-primary);
 }
 
 .relay-server:focus-visible {
@@ -111,11 +111,12 @@ body {
 .relay-ws {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--ss-s-2);
+  gap: var(--ss-s-1) var(--ss-s-2);
   padding: var(--ss-s-3) var(--ss-s-4);
   border-bottom: 1px solid var(--ss-line);
-  border-right: 1px solid var(--ss-line);
+  border-inline-end: 1px solid var(--ss-line);
 }
 
 .relay-ws-name {
@@ -151,7 +152,7 @@ body {
   gap: var(--ss-s-2);
   padding: var(--ss-s-2) var(--ss-s-3);
   border-top: 1px solid var(--ss-line);
-  border-right: 1px solid var(--ss-line);
+  border-inline-end: 1px solid var(--ss-line);
   background: var(--ss-bg-elev);
 }
 
@@ -208,8 +209,8 @@ body {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  padding-left: var(--ss-s-3);
-  border-left: 1px solid var(--ss-line);
+  padding-inline-start: var(--ss-s-3);
+  border-inline-start: 1px solid var(--ss-line);
   font-size: var(--ss-size-sm);
   color: var(--ss-fg-muted);
   overflow: hidden;
@@ -308,12 +309,18 @@ body {
   max-width: 72ch;
   overflow-x: auto;
 }
+/* The block is the surface: the inline-code chip must not repeat on every line inside it. */
+.relay-group-body pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
 
 .relay-sys {
   display: flex;
   align-items: center;
   gap: var(--ss-s-2);
-  padding-left: calc(var(--ss-avatar-size-md, 36px) + var(--ss-s-3));
+  padding-inline-start: calc(var(--ss-avatar-size-md, 36px) + var(--ss-s-3));
   font-size: var(--ss-size-sm);
   color: var(--ss-fg-muted);
 }
@@ -390,7 +397,7 @@ body {
   gap: var(--ss-s-5);
   min-height: 0;
   padding: var(--ss-s-4) var(--ss-s-3);
-  border-left: 1px solid var(--ss-line);
+  border-inline-start: 1px solid var(--ss-line);
   background: var(--ss-bg-elev);
   overflow-y: auto;
 }
@@ -497,7 +504,7 @@ body {
   }
 
   .relay-sys {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -529,4 +536,12 @@ body {
   .relay-hint {
     display: none;
   }
+}
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }
