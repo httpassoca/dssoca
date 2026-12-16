@@ -17,6 +17,19 @@ code[class*='language-'] {
   word-spacing: normal;
 }
 
+/*
+ * Light theme: the slot inks are tuned for --ss-bg (~4.5:1) and lose ~15% on
+ * the darker --ss-code-bg, so inside code blocks each ink is pulled a step
+ * toward --ss-fg until it clears 4.5:1 again. Still slot-derived, so a custom
+ * palette keeps recolouring the highlighting.
+ */
+[data-theme='light'] pre[class*='language-'] {
+  --ss-code-keyword: color-mix(in oklab, var(--ss-magenta) 72%, var(--ss-fg));
+  --ss-code-string: color-mix(in oklab, var(--ss-green) 72%, var(--ss-fg));
+  --ss-code-func: color-mix(in oklab, var(--ss-blue) 72%, var(--ss-fg));
+  --ss-code-number: color-mix(in oklab, var(--ss-yellow) 72%, var(--ss-fg));
+}
+
 .token.comment,
 .token.prolog,
 .token.doctype,
@@ -24,15 +37,14 @@ code[class*='language-'] {
   color: var(--ss-code-comment);
   font-style: italic;
 }
+/* Muted with a colour mix, not opacity, so the contrast is a known value. */
 .token.punctuation {
-  color: var(--ss-code-fg);
-  opacity: 0.7;
+  color: color-mix(in oklab, var(--ss-code-fg) 75%, var(--ss-code-bg));
 }
 .token.operator,
 .token.entity,
 .token.url {
-  color: var(--ss-code-fg);
-  opacity: 0.85;
+  color: color-mix(in oklab, var(--ss-code-fg) 85%, var(--ss-code-bg));
 }
 .token.keyword,
 .token.atrule,
@@ -66,7 +78,7 @@ code[class*='language-'] {
   color: var(--ss-code-number);
 }
 .token.namespace {
-  opacity: 0.7;
+  color: color-mix(in oklab, var(--ss-code-fg) 75%, var(--ss-code-bg));
 }
 .token.bold {
   font-weight: 600;
