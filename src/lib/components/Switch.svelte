@@ -124,7 +124,10 @@
       padding: var(--ss-switch-pad, 2px);
       // House rule: square track — zero radius, no pill.
       border-radius: 0;
-      border: 1px solid var(--ss-line);
+      // --ss-fg-faint, not --ss-line: the track's ends are what make the thumb's
+      // position (= the state) readable, so the edge needs ≥3:1 against the
+      // surface (WCAG 1.4.11) — same rule as Checkbox / RadioGroup's box edge.
+      border: 1px solid var(--ss-fg-faint);
       background: var(--ss-bg-elev);
       cursor: pointer;
       box-sizing: border-box;
@@ -159,7 +162,12 @@
       }
 
       &:not(:disabled):hover {
-        border-color: var(--ss-line-strong);
+        border-color: var(--ss-fg);
+      }
+
+      &.on:not(:disabled):hover {
+        border-color: var(--ss-primary-hover);
+        background: var(--ss-primary-hover);
       }
 
       // No :focus-visible override: the global base ring (2px solid
@@ -172,7 +180,8 @@
     }
 
     .label {
-      font: 500 var(--ss-control-font) / 1 var(--ss-font-body);
+      // 1.3 like Checkbox / RadioGroup: a wrapped label keeps readable leading.
+      font: 500 var(--ss-control-font) / 1.3 var(--ss-font-body);
       color: var(--ss-fg);
       cursor: pointer;
       user-select: none;
