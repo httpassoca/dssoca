@@ -56,9 +56,15 @@
   // Default sentiment preserves today's up=positive / down=negative.
   const sentiment = $derived<Trend>(trend ?? (dir === 'up' ? 'positive' : 'negative'))
 
+  // The tile draws the arrow from `dir`; a delta that brings its own (`'↑12%'`) would show two
+  // and be read as "increased ↑12%", so a leading arrow glyph is dropped.
+  const deltaText = $derived(delta?.replace(/^\s*[↑↓▲▼]\s*/, ''))
+
   // Worded delta description so colour/arrow isn't the only signal (WCAG 1.4.1).
   const deltaDescription = $derived(
-    [`${dir === 'up' ? 'increased' : 'decreased'} ${delta}`, deltaLabel].filter(Boolean).join(' '),
+    [`${dir === 'up' ? 'increased' : 'decreased'} ${deltaText}`, deltaLabel]
+      .filter(Boolean)
+      .join(' '),
   )
 </script>
 
@@ -83,7 +89,7 @@
     </div>
     {#if delta}
       <div class="delta {sentiment}" class:emphasis role="img" aria-label={deltaDescription}>
-        <span aria-hidden="true">{dir === 'up' ? '↑' : '↓'} {delta}</span>
+        <span aria-hidden="true">{dir === 'up' ? '↑' : '↓'} {deltaText}</span>
         {#if deltaLabel}<span class="period" aria-hidden="true">{deltaLabel}</span>{/if}
       </div>
     {/if}
