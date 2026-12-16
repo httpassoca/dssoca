@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { render, fireEvent } from '@testing-library/svelte'
 import { axe } from 'vitest-axe'
@@ -393,5 +394,19 @@ describe('Tooltip', () => {
       await fireEvent.focusIn(root(container))
       expect(await axe(container, axeOpts)).toHaveNoViolations()
     })
+  })
+})
+
+describe('Tooltip — styles (unslop pass)', () => {
+  const src = readFileSync('src/lib/components/Tooltip.svelte', 'utf8')
+  const style = src.slice(src.indexOf('<style'))
+
+  it('takes a closed tip out of layout so it never widens the page', () => {
+    expect(style).toMatch(/&\[hidden\]\s*\{\s*display:\s*none;?\s*\}/)
+  })
+
+  it('sets tip text at --ss-ui-sm (not the 9.5px-at-sm micro size) with size-stepped padding', () => {
+    expect(style).toMatch(/font:\s*500 var\(--ss-ui-sm\)/)
+    expect(style).not.toMatch(/--ss-tooltip-p[xy],\s*\d+px/)
   })
 })

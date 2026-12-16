@@ -353,6 +353,19 @@
     button.seg.right {
       border-inline-start: 1px solid var(--ss-line);
     }
+    // The user control is the one right-hand segment that may shrink, so a long user
+    // label (or a wide `userMenu`) gives way on a narrow screen instead of pushing the
+    // bar past the viewport. The built-in button clips its label; a `userMenu` slot is
+    // not clipped (its panel would be), it only stops reserving its full width.
+    .user-btn,
+    .user-slot {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .user-btn {
+      overflow: hidden;
+      white-space: nowrap;
+    }
 
     .logo {
       color: var(--ss-fg);
@@ -391,7 +404,10 @@
         border-block: 0;
         border-inline-start: 0;
         text-decoration: none;
-        transition: all var(--ss-dur-fast) var(--ss-ease);
+        transition:
+          color var(--ss-dur-fast) var(--ss-ease),
+          background var(--ss-dur-fast) var(--ss-ease),
+          box-shadow var(--ss-dur-fast) var(--ss-ease);
 
         &:hover {
           color: var(--ss-fg);
@@ -399,7 +415,7 @@
         }
         .n {
           color: var(--ss-fg-faint);
-          margin-inline-end: 6px;
+          margin-inline-end: var(--ss-gap-xs);
         }
         &.active {
           color: var(--ss-fg);
@@ -423,9 +439,9 @@
     .stat {
       font-variant-numeric: tabular-nums;
       // DS-0068: 4px = --ss-s-1. The remaining hardcoded px in this block
-      // (6px dot, 6px tab-number margin, 2px clock separators) have no
-      // matching --ss-s-*/--ss-gap-* value at md and stay literal rather
-      // than inventing new tokens.
+      // (6px dot, 2px clock separators) have no matching --ss-s-*/--ss-gap-*
+      // value at md and stay literal rather than inventing new tokens; the tab
+      // number's margin reads --ss-gap-xs (6px at md) so it rescales.
       .k {
         color: var(--ss-fg-faint);
         margin-inline-end: var(--ss-s-1);
@@ -439,7 +455,7 @@
       font-variant-numeric: tabular-nums;
       .sep {
         color: var(--ss-fg-faint);
-        margin: 0 2px;
+        margin-inline: 2px;
       }
     }
     // The ⌘K chip renders through <Kbd> (DS-0139); the wrapper only keeps the
@@ -473,6 +489,14 @@
     @media (max-width: $bp-tabs-collapse) {
       .ws {
         display: none;
+      }
+      // The clock is read-only chrome (phones show their own): it goes with the strip,
+      // so the brand, services, command and user controls fit a phone-width bar.
+      .clock {
+        display: none;
+      }
+      .seg {
+        padding-inline: var(--ss-gap-sm);
       }
     }
   }

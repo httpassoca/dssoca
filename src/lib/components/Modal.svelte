@@ -240,7 +240,8 @@
     overflow: hidden; // .body owns the scroll
 
     &::backdrop {
-      background: var(--ss-modal-backdrop, rgba(0, 0, 0, 0.62));
+      // Palette-derived scrim (no colour literal): the theme's black slot at 62%.
+      background: var(--ss-modal-backdrop, color-mix(in srgb, var(--ss-black) 62%, transparent));
     }
 
     // size axis → max-width only (chrome metrics stay constant).

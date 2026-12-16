@@ -356,15 +356,16 @@
       {:else}
         <ul id={listId} class="listbox" role="listbox" aria-label={ariaLabel}>
           {#each groups as group (group.label)}
-            <li
-              class="group"
-              role={group.label ? 'group' : 'presentation'}
-              aria-label={group.label ?? undefined}
-            >
+            <!-- `group` is not an allowed role on <li>: the item is presentational and the
+                 inner list carries the listbox group (named by the visible label). -->
+            <li class="group" role="presentation">
               {#if group.label}
                 <span class="group-label" aria-hidden="true">{group.label}</span>
               {/if}
-              <ul role="presentation">
+              <ul
+                role={group.label ? 'group' : 'presentation'}
+                aria-label={group.label ?? undefined}
+              >
                 {#each group.entries as { item: it, index } (it.id)}
                   <li role="presentation">
                     {#if it.href && !it.disabled}
@@ -440,7 +441,11 @@
     overflow: hidden; // .results owns the scroll
 
     &::backdrop {
-      background: var(--ss-search-palette-backdrop, rgba(0, 0, 0, 0.62));
+      // Palette-derived scrim (no colour literal), the same one as Modal.
+      background: var(
+        --ss-search-palette-backdrop,
+        color-mix(in srgb, var(--ss-black) 62%, transparent)
+      );
     }
 
     // size axis → panel width only (type + paddings stay constant).
@@ -462,8 +467,11 @@
     align-items: center;
     border-bottom: 1px solid var(--ss-line);
 
+    // The input drops its outline (it is always focused while open), so the bar draws the
+    // indicator: the hairline turns primary and a second inset pixel makes it a 2px line.
     &:focus-within {
       border-bottom-color: var(--ss-primary);
+      box-shadow: inset 0 -1px 0 var(--ss-primary);
     }
   }
 
@@ -584,7 +592,7 @@
 
   .hint {
     display: block;
-    margin-top: 2px;
+    margin-block-start: 2px;
     font-size: var(--ss-ui-sm);
     color: var(--ss-fg-muted);
     white-space: nowrap;
