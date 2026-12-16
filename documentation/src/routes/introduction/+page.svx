@@ -1,3 +1,12 @@
+---
+title: "Introduction"
+description: "What dssoca is: a token-driven Svelte 5 design system configured along two axes, theme and size."
+---
+
+<script>
+  import { COMPONENTS } from '$lib/docs.config'
+</script>
+
 # Introduction
 
 **dssoca** is a token-driven [Svelte 5](https://svelte.dev) design system: signal green on
@@ -32,7 +41,7 @@ resolve to.
 
 ## What's here
 
-The library ships **23 components** — from primitives like
+The library ships **{COMPONENTS.length} components** — from primitives like
 [Button](/components/button), [Badge](/components/badge), and [Input](/components/input) to
 app-shell pieces like [Topbar](/components/topbar), [Sidebar](/components/sidebar), and
 [LogStream](/components/log-stream). Browse them in the sidebar, or start with

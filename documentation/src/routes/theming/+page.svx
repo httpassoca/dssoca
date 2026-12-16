@@ -1,3 +1,8 @@
+---
+title: "Theming & config"
+description: "Set the dssoca theme and size axes statically or at runtime, and read the config manifest."
+---
+
 # Theming & config
 
 dssoca is configured along two orthogonal axes (see [Introduction](/introduction)). The palette itself — why it is built this way — is explained in [Color theory](/color-theory). This page covers
