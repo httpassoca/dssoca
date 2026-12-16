@@ -153,7 +153,9 @@
       align-items: center;
       justify-content: center;
       min-width: var(--ss-pagination-min, 2.25em);
-      font: 500 var(--ss-pagination-font, 0.875rem) / 1 var(--ss-font-mono);
+      // --ss-control-font steps with the size axis (12/14/16px), so `size` rescales the
+      // whole control (the em paddings below follow it).
+      font: 500 var(--ss-pagination-font, var(--ss-control-font)) / 1 var(--ss-font-mono);
       color: var(--ss-fg-muted);
       background: transparent;
       border: 0;
@@ -208,7 +210,7 @@
     }
 
     .nav-btn {
-      font-size: var(--ss-pagination-nav-font, 1rem);
+      font-size: var(--ss-pagination-nav-font, calc(var(--ss-control-font) + 2px));
     }
 
     .ellipsis {
@@ -220,6 +222,8 @@
       border-inline-start: 1px solid var(--ss-line);
       color: var(--ss-fg-muted);
       font-family: var(--ss-font-mono);
+      // Same em base as the page cells, so the gap cell matches their width at every size.
+      font-size: var(--ss-pagination-font, var(--ss-control-font));
       line-height: 1;
       user-select: none;
     }
