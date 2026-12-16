@@ -209,7 +209,9 @@
     background: var(--ss-bg-elev);
     color: var(--ss-fg);
     text-decoration: none;
-    transition: all var(--ss-dur-fast) var(--ss-ease);
+    transition:
+      background-color var(--ss-dur-fast) var(--ss-ease),
+      border-color var(--ss-dur-fast) var(--ss-ease);
 
     .head {
       // gap-sm (DS-0068): md = the former 10px; rescales with the size axis.
@@ -251,7 +253,7 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--ss-gap-sm);
-      margin-top: 2px;
+      margin-block-start: 2px;
     }
     .foot-meta {
       display: flex;
@@ -329,7 +331,7 @@
   .sk-name {
     width: 120px;
     height: var(--ss-ui-lg);
-    margin-bottom: var(--ss-s-1);
+    margin-block-end: var(--ss-s-1);
   }
   .sk-host {
     width: 90px;
