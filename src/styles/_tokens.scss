@@ -191,6 +191,12 @@
   /* code — barely off the page bg (a dark console block is too loud inline
      on a light page; LogStream still reads as a distinct surface) */
   --ss-code-bg: color-mix(in oklab, var(--ss-bg) 92%, var(--ss-black));
+  /* the bare slots are AA-solved on the page bg, not on the darker code
+     surface (~3.8:1 there); deepen them like the badge tones (~5.3:1) */
+  --ss-code-string: color-mix(in oklab, var(--ss-green) 85%, black);
+  --ss-code-number: color-mix(in oklab, var(--ss-yellow) 85%, black);
+  --ss-code-keyword: color-mix(in oklab, var(--ss-magenta) 85%, black);
+  --ss-code-func: color-mix(in oklab, var(--ss-blue) 85%, black);
 
   /* badge tones — deeper washes so the fills read on the light page; the
      washed surface sits between bg and bg-elev, both of which every -fg slot

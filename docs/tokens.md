@@ -94,10 +94,10 @@ Derivations shown for dark; light overrides only where the recipe differs
 | `--ss-success(-soft)`  | `var(--ss-accent)` / `var(--ss-primary-soft)`                    | no                       |
 | `--ss-code-bg`         | `color-mix(in oklab, var(--ss-bg) 65%, var(--ss-black))`         | bg 92% + black           |
 | `--ss-code-fg`         | `var(--ss-fg)`                                                   | no                       |
-| `--ss-code-string`     | `var(--ss-green)`                                                | no                       |
-| `--ss-code-number`     | `var(--ss-yellow)`                                               | no                       |
-| `--ss-code-keyword`    | `var(--ss-magenta)`                                              | no                       |
-| `--ss-code-func`       | `var(--ss-blue)`                                                 | no                       |
+| `--ss-code-string`     | `var(--ss-green)`                                                | green 85% + black        |
+| `--ss-code-number`     | `var(--ss-yellow)`                                               | yellow 85% + black       |
+| `--ss-code-keyword`    | `var(--ss-magenta)`                                              | magenta 85% + black      |
+| `--ss-code-func`       | `var(--ss-blue)`                                                 | blue 85% + black         |
 | `--ss-code-comment`    | `var(--ss-bright-black)`                                         | no                       |
 | `--ss-log-*`           | aliases of the code/status tokens (unchanged)                    | no                       |
 | `--ss-selection-bg/fg` | `var(--ss-accent)` / `var(--ss-fg-on-primary)`                   | no                       |
