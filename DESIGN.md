@@ -221,3 +221,14 @@ so you can compare combinations live. It boots in `sm/dark` because it models th
 - **Coordinated inner sizes.** Resolve size once at the root, pass it explicitly
   to nested `Icon`/`Spinner`, and step spacing with `--ss-*` / `--ss-<name>-*`
   tokens (see _Coordinated inner sizes_).
+- **Focus cues survive forced colours.** A focus cue drawn with `box-shadow` or
+  `border-color` also carries `outline: 2px solid transparent`; Windows High
+  Contrast drops shadows and repaints the transparent outline.
+- **Text on tints is re-checked.** The root slots are AA-solved against the bare
+  page only. Text that sits on its own wash or on `--ss-code-bg` (badges, log
+  levels, syntax) is deepened per theme until it clears 4.5:1 there.
+- **Charts: one measure, one hue.** The palette is for distinct series only;
+  chart text uses text tokens, never the series colour, and hover never changes
+  a mark's size or apparent value.
+- **Counts follow the label.** A badge count is announced after the visible
+  label as visually hidden text, never in an `aria-label` that reorders it.
