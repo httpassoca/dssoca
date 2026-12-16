@@ -10,7 +10,7 @@ export const dateField: ComponentDoc = {
   },
   tagline: 'Styled native date input.',
   description:
-    'A styled wrapper around the native `<input type="date">`, sharing the field chrome of `Input`: label association, focus ring on the wrapper, hint/error messaging wired through `aria-describedby`, and invalid/disabled/readonly states. Bind an ISO `yyyy-mm-dd` string via `value` and constrain the range with `min`/`max`. The calendar picker glyph is tuned to read on the dark theme; zero border-radius.',
+    'A styled wrapper around the native `<input type="date">`, sharing the field chrome of `Input`: label association, focus ring on the wrapper, hint/error messaging wired through `aria-describedby`, and invalid/disabled/readonly states. Bind an ISO `yyyy-mm-dd` string via `value` and constrain the range with `min`/`max`. The calendar picker glyph follows the theme’s `color-scheme` (light on dark, dark on light) so it clears 3:1 in both themes; `--ss-datefield-indicator-filter` / `--ss-datefield-indicator-opacity` override it. Zero border-radius.',
   storyId: 'components-datefield--default',
   usage: `<script>
   import { DateField } from 'dssoca';
