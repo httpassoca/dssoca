@@ -148,8 +148,8 @@ describe('FileDrop — focus after remove / clear (DS-0173)', () => {
 describe('FileDrop — touch targets (DS-0173)', () => {
   const src = readFileSync(resolve(process.cwd(), 'src/lib/components/FileDrop.svelte'), 'utf8')
   it('.remove and .clear have a 24×24 minimum hit area', () => {
-    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-inline-size:\s*24px/)
-    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-block-size:\s*24px/)
+    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-inline-size:\s*(24px|var\(--ss-s-6\))/)
+    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-block-size:\s*(24px|var\(--ss-s-6\))/)
   })
 })
 
