@@ -298,7 +298,7 @@
     <!-- Toaster reads the global toast store and is position:fixed, so a live
          instance would be empty / escape the card; show a faithful static stand-in. -->
     <div class="toasts">
-      <div class="ft"><span class="ft-g ok">✓</span><span>saved!</span></div>
+      <div class="ft"><span class="ft-g ok">✓</span><span>saved</span></div>
       <div class="ft"><span class="ft-g info">i</span><span>3 services syncing…</span></div>
     </div>
   {:else if slug === 'chart'}
@@ -526,9 +526,7 @@
     align-items: center;
     justify-content: center;
     padding: var(--ss-s-4);
-    background:
-      linear-gradient(0deg, rgba(var(--ss-primary-rgb), 0.015), rgba(var(--ss-primary-rgb), 0.015)),
-      var(--ss-bg);
+    background: var(--ss-bg);
     border-bottom: 1px solid var(--ss-line);
 
     // Full-bleed chrome (sidebar/topbar/bottom-nav/log-stream) fills the stage.

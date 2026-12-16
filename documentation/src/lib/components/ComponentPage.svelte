@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { Badge } from 'dssoca'
   import type { ComponentDoc } from '$lib/docs.config'
+  import { renderInline } from '$lib/changelog'
   import StoryEmbed from './StoryEmbed.svelte'
   import CodeBlock from './CodeBlock.svelte'
   import PropsTable from './PropsTable.svelte'
@@ -13,11 +15,15 @@
   }: { doc: ComponentDoc; html: string; changelog: ComponentReleaseView[] } = $props()
 </script>
 
+<!-- The doc strings are developer-authored inline Markdown (`code`, **bold**,
+     links) from component-docs/*.ts; renderInline escapes everything else, so
+     the {@html} below only ever carries trusted, escaped markup. -->
+<!-- eslint-disable svelte/no-at-html-tags -->
 <article>
   <header>
     <h1>{doc.name}</h1>
-    <p class="tagline">{doc.tagline}</p>
-    <p class="desc">{doc.description}</p>
+    <p class="tagline">{@html renderInline(doc.tagline)}</p>
+    <p class="desc">{@html renderInline(doc.description)}</p>
   </header>
 
   <section>
@@ -29,7 +35,7 @@
     <h2>Usage</h2>
     <CodeBlock code={doc.usage} lang="svelte" />
     {#if doc.notes}
-      <p class="notes">{doc.notes}</p>
+      <p class="notes">{@html renderInline(doc.notes)}</p>
     {/if}
     {#if doc.guide}
       <p class="notes">Guide: <a href={doc.guide.href}>{doc.guide.label}</a>.</p>
@@ -40,9 +46,9 @@
     <h2>HTML</h2>
     <p class="notes">
       {#if doc.htmlExample.behaviour === 'js'}
-        <span class="ss-badge brand">interactive with vanilla.js</span>
+        <Badge tone="brand" size="sm">interactive with vanilla.js</Badge>
       {:else}
-        <span class="ss-badge neutral">CSS only — static markup</span>
+        <Badge tone="neutral" size="sm">CSS only, static markup</Badge>
       {/if}
       The exact markup the component renders, generated at build time. Use it with
       <code>dssoca/vanilla.css</code>{#if doc.htmlExample.behaviour === 'js'}
@@ -51,7 +57,7 @@
     </p>
     <CodeBlock code={html} lang="html" />
     {#if doc.htmlExample.note}
-      <p class="notes">{doc.htmlExample.note}</p>
+      <p class="notes">{@html renderInline(doc.htmlExample.note)}</p>
     {/if}
   </section>
 
@@ -104,11 +110,28 @@
     color: var(--ss-fg-shine);
     margin: 0;
   }
-  .notes .ss-badge {
-    margin-right: var(--ss-s-2);
+  .notes :global(.ss-badge) {
+    margin-inline-end: var(--ss-s-2);
   }
-  .notes code {
+  // Inline code from the rendered Markdown: the same chip as the prose pages.
+  header :global(code),
+  .notes :global(code) {
+    font-family: var(--ss-font-mono);
     font-size: 0.9em;
+    background: var(--ss-bg-elev);
+    border: 1px solid var(--ss-line);
+    padding: 0.1em 0.4em;
+    color: var(--ss-lime);
+    overflow-wrap: anywhere;
+  }
+  header :global(strong),
+  .notes :global(strong) {
+    color: var(--ss-fg-shine);
+    font-weight: 600;
+  }
+  .desc,
+  .notes {
+    max-inline-size: 80ch;
   }
   .notes {
     font-family: var(--ss-font-body);

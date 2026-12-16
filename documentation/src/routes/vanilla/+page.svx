@@ -1,3 +1,8 @@
+---
+title: "Plain HTML & CSS"
+description: "Use dssoca without Svelte: vanilla.css, vanilla.js and the markup contract."
+---
+
 # Plain HTML & CSS
 
 dssoca is a Svelte 5 library, but its look and most of its behaviour are available to **any HTML

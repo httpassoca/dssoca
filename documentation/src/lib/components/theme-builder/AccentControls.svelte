@@ -43,7 +43,7 @@
       />
     </label>
     <div class="hex">
-      <HexField value={accent} onCommit={(hex) => (accent = hex)} />
+      <HexField value={accent} ariaLabel="Accent hex" onCommit={(hex) => (accent = hex)} />
     </div>
     <div class="presets" role="group" aria-label="Theme presets">
       {#each PRESETS as preset (preset.name)}

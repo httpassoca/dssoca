@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { browser } from '$app/environment'
   import { page } from '$app/state'
-  import { goto } from '$app/navigation'
+  import { afterNavigate, goto } from '$app/navigation'
   import {
     Sidebar,
     Icon,
@@ -44,6 +44,15 @@
   // The landing route ('/') is a full-screen branded hero — render it WITHOUT the
   // docs shell (no top bar / sidebar). The palette + shortcuts below still work there.
   const isLanding = $derived(current === '/')
+
+  // Narrow screens: the nav collapses behind a disclosure button above the
+  // content (otherwise ~60 links stack before the page). Wide screens ignore
+  // `navOpen` — the CSS always shows the sidebar there. Any navigation closes it.
+  let navOpen = $state(false)
+  const currentLabel = $derived(
+    NAV.flatMap((g) => g.items).find((it) => it.href === current)?.label ?? 'Pages',
+  )
+  afterNavigate(() => (navOpen = false))
 
   function navigate(id: string) {
     // External items navigate through their own anchor (goto rejects absolute URLs).
@@ -172,7 +181,28 @@
 
     <div class="body">
       <nav class="nav" aria-label="Documentation">
-        <Sidebar active={current} {groups} onSelect={navigate} />
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded={navOpen}
+          aria-controls="docs-nav"
+          onclick={() => (navOpen = !navOpen)}
+        >
+          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-current">{currentLabel}</span>
+          <span class="nav-toggle-icon" class:open={navOpen}>
+            <Icon name="chevron" px={16} decorative />
+          </span>
+        </button>
+        <div id="docs-nav" class="nav-panel" class:open={navOpen}>
+          <Sidebar active={current} {groups} onSelect={navigate} />
+          <!-- Phones: the top bar has no room for the GitHub link, so it moves here. -->
+          <a class="panel-ext" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" px={16} decorative />
+            <span>GitHub</span>
+            <span class="sr">(opens in a new tab)</span>
+          </a>
+        </div>
       </nav>
       <main id="main" class="main" tabindex="-1">
         {@render children?.()}
@@ -194,18 +224,15 @@
 <Toaster />
 
 <style lang="scss">
-  // Docs-only polish: a plain, always-on transition so flipping the theme
-  // (data-theme) or size (data-size-variant) eases instead of snapping. Token
-  // values change → these properties recompute → they animate. No !important,
-  // so a component's own hover/focus transitions still win where they set one;
-  // this just covers the page surfaces (background, text, borders) and the
-  // size-driven box metrics.
+  // Docs-only polish: flipping the theme (data-theme) or size (data-size-variant)
+  // eases instead of snapping. Token values change → these properties
+  // recompute → they animate. No !important, so a component's own hover/focus
+  // transitions still win where they set one.
   //
-  // NOTE: deliberately NOT gated on prefers-reduced-motion. The design tokens
-  // collapse --ss-dur* to 0ms under "reduce motion", and a media query here did
-  // the same — which made this flip instant on machines with that OS setting.
-  // This is a mild ~250ms color/size crossfade (no large motion), so we keep it
-  // on for everyone; revisit if it needs to honour reduced-motion later.
+  // The colour crossfade stays on for everyone (a ~250ms fade, no movement —
+  // the tokens' zeroed --ss-dur-* under "reduce motion" would make it snap).
+  // The size-driven box metrics (padding, gap, font-size) move content around,
+  // so they only animate when the reader has not asked for reduced motion.
   :global(html),
   :global(html *),
   :global(html *::before),
@@ -216,10 +243,24 @@
       border-color 0.25s ease,
       outline-color 0.25s ease,
       fill 0.25s ease,
-      stroke 0.25s ease,
-      padding 0.25s ease,
-      gap 0.25s ease,
-      font-size 0.25s ease;
+      stroke 0.25s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html),
+    :global(html *),
+    :global(html *::before),
+    :global(html *::after) {
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        outline-color 0.25s ease,
+        fill 0.25s ease,
+        stroke 0.25s ease,
+        padding 0.25s ease,
+        gap 0.25s ease,
+        font-size 0.25s ease;
+    }
   }
 
   .docs {
@@ -236,6 +277,10 @@
     gap: var(--ss-s-2);
     text-decoration: none;
 
+    // Chrome, not a prose link: cancel theme.css's animated `a::before` underline.
+    &::before {
+      content: none;
+    }
     .logo {
       display: block;
     }
@@ -260,6 +305,8 @@
   }
   .ext {
     display: inline-flex;
+    justify-content: center;
+    min-inline-size: var(--ss-s-6);
     align-items: center;
     gap: var(--ss-s-2);
     min-block-size: var(--ss-s-6);
@@ -292,6 +339,12 @@
     height: calc(100vh - var(--ss-shell-top-h));
     overflow-y: auto;
   }
+  // The disclosure (and the panel's GitHub link) only exist on narrow screens
+  // (see the media queries below).
+  .nav-toggle,
+  .panel-ext {
+    display: none;
+  }
   .main {
     padding: var(--ss-main-py) var(--ss-main-px);
     min-width: 0;
@@ -302,8 +355,71 @@
       grid-template-columns: 1fr;
     }
     .nav {
-      position: static;
+      position: sticky;
+      top: var(--ss-shell-top-h);
+      z-index: 5;
       height: auto;
+      max-height: calc(100dvh - var(--ss-shell-top-h));
+      background: var(--ss-bg);
+      border-block-end: 1px solid var(--ss-line);
+    }
+    .nav-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--ss-s-3);
+      inline-size: 100%;
+      min-block-size: 44px;
+      padding: 0 var(--ss-main-px);
+      background: transparent;
+      border: 0;
+      color: var(--ss-fg);
+      font-family: var(--ss-font-mono);
+      font-size: var(--ss-ui-md);
+      text-align: start;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ss-hover);
+      }
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+    .nav-toggle-label {
+      color: var(--ss-fg-muted);
+    }
+    .nav-toggle-current {
+      flex: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ss-fg-shine);
+    }
+    .nav-toggle-icon {
+      display: inline-flex;
+      color: var(--ss-fg-muted);
+      transition: transform var(--ss-dur-fast) var(--ss-ease);
+
+      &.open {
+        transform: rotate(180deg);
+      }
+    }
+    // Closed = display:none, so the links leave the tab order and the a11y tree.
+    .nav-panel {
+      display: none;
+      max-height: calc(100dvh - var(--ss-shell-top-h) - 44px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-block-start: 1px solid var(--ss-line);
+
+      &.open {
+        display: block;
+      }
+      :global(.ss-side) {
+        inline-size: auto;
+        border-inline-end: 0;
+      }
     }
     // Narrow screens keep the glyph; the link stays named by the hidden label.
     .ext-label {
@@ -313,6 +429,37 @@
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+  @media (max-width: 480px) {
+    // The "docs" tag is decoration; drop it so the bar's controls fit.
+    .brand .tag {
+      display: none;
+    }
+    .tools {
+      gap: 0;
+    }
+    .ext {
+      display: none;
+    }
+    .panel-ext {
+      display: flex;
+      align-items: center;
+      gap: var(--ss-s-2);
+      min-block-size: 44px;
+      padding: 0 var(--ss-main-px);
+      border-block-start: 1px solid var(--ss-line);
+      font-family: var(--ss-font-mono);
+      font-size: var(--ss-ui-md);
+      color: var(--ss-fg-muted);
+      text-decoration: none;
+
+      &::before {
+        content: none;
+      }
+      &:hover {
+        color: var(--ss-primary);
+      }
     }
   }
 </style>

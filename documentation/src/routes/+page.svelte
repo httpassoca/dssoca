@@ -1,6 +1,6 @@
 <script lang="ts">
   import { browser } from '$app/environment'
-  import { Button, Icon } from 'dssoca'
+  import { Icon, Link } from 'dssoca'
   import { GITHUB_URL } from '$lib/search'
   import { COMPONENTS } from '$lib/docs.config'
   import Hub from '$lib/components/Hub.svelte'
@@ -11,7 +11,7 @@
 </svelte:head>
 
 <!-- Full-screen branded landing. The docs shell (top bar + sidebar) is hidden on
-     this route by +layout.svelte; data-theme is pinned dark for the gradient. -->
+     this route by +layout.svelte; data-theme is pinned dark for the scrim. -->
 <section class="landing" data-theme="dark">
   <!-- The live component "workstation" behind the hero (client-only). -->
   {#if browser}
@@ -42,9 +42,10 @@
       and {COMPONENTS.length} components, configured along two orthogonal axes.
     </p>
 
+    <!-- Real links (not a <button> inside an <a>): one primary action, one quiet secondary. -->
     <div class="cta">
-      <a href="/introduction"><Button variant="primary">Get started</Button></a>
-      <a href="/components"><Button variant="secondary">Browse components</Button></a>
+      <Link variant="button" href="/introduction">Get started</Link>
+      <Link href="/components">Browse components</Link>
     </div>
 
     <p class="repo">
@@ -59,9 +60,12 @@
 </section>
 
 <style lang="scss">
+  // At least one screen tall, and taller when the hero needs it (a short
+  // landscape phone, 200% zoom) — the page then scrolls instead of clipping.
   .landing {
-    position: fixed;
-    inset: 0;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -81,7 +85,11 @@
     z-index: 2; // over the dimmed field; under a hovered tile (z:5) and the hero
     pointer-events: none;
     // darkest at the centre (behind the hero), fading out to the edges
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.67) 0%, rgba(0, 0, 0, 0) 100%);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ss-bg) 67%, transparent) 0%,
+      transparent 100%
+    );
   }
 
   .hero {
@@ -101,23 +109,22 @@
       display: flex;
       align-items: center;
       gap: var(--ss-s-4);
-      margin-bottom: var(--ss-s-6);
+      margin-block-end: var(--ss-s-6);
     }
     .mark {
       flex: 0 0 auto;
       width: clamp(48px, 7vw, 76px);
       height: auto;
       color: var(--ss-primary);
-      filter: drop-shadow(0 0 22px rgba(var(--ss-primary-rgb), 0.45));
     }
     .wordmark {
       margin: 0;
       font-family: var(--ss-font-display);
       font-size: clamp(2.5rem, 7vw, var(--ss-size-display));
       letter-spacing: 0.12em;
-      padding-left: 0.12em; // balance the tracking on the trailing letter
+      padding-inline-start: 0.12em; // balance the tracking on the trailing letter
       color: var(--ss-fg-shine);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 18px color-mix(in srgb, var(--ss-bg) 60%, transparent);
     }
 
     .lede {
@@ -130,8 +137,8 @@
       margin: 0 0 var(--ss-s-8);
       // a dark halo so the text stays legible over a bright hovered tile
       text-shadow:
-        0 1px 12px rgba(0, 0, 0, 0.9),
-        0 0 4px rgba(0, 0, 0, 0.85);
+        0 1px 12px color-mix(in srgb, var(--ss-bg) 90%, transparent),
+        0 0 4px color-mix(in srgb, var(--ss-bg) 85%, transparent);
 
       code {
         font-family: var(--ss-font-mono);
@@ -145,14 +152,12 @@
 
     .cta {
       display: flex;
-      gap: var(--ss-s-3);
+      align-items: center;
+      gap: var(--ss-s-6);
       flex-wrap: wrap;
       justify-content: center;
+      font-size: var(--ss-ui-md); // the controls' size, not the lede's
       pointer-events: auto; // re-enable interaction for the actions only
-
-      a {
-        text-decoration: none;
-      }
     }
 
     // Quiet secondary links under the actions: the repository and the release notes.
@@ -195,9 +200,7 @@
   @media (max-width: 560px) {
     .hero .cta {
       flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-      max-width: 18rem;
+      gap: var(--ss-s-4);
     }
   }
 </style>

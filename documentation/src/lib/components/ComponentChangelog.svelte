@@ -114,6 +114,9 @@
       font-family: var(--ss-font-mono);
       font-size: 0.9em;
       color: var(--ss-lime);
+      background: var(--ss-bg-elev);
+      border: 1px solid var(--ss-line);
+      padding: 0.1em 0.4em;
       overflow-wrap: anywhere;
     }
     :global(strong) {

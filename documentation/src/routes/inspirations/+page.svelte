@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-  <title>Inspirations · dssoca</title>
+  <title>Inspirations — dssoca</title>
 </svelte:head>
 
 <section class="intro">

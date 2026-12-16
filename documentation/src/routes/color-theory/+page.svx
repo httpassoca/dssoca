@@ -1,3 +1,8 @@
+---
+title: "Color theory"
+description: "How one accent hue seeds the dssoca 16-slot terminal palette and every semantic color token."
+---
+
 # Color theory
 
 dssoca's palette is not a list of hand-picked hexes — it is one **relationship, applied
