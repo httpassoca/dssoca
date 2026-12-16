@@ -289,6 +289,15 @@
       --_lvl-w: var(--ss-log-lvl-w, 42px);
     }
 
+    // Level + source inks, pulled 20% toward the code fg: the raw slots sit at ~3.8:1 on the
+    // light theme's code surface (AA needs 4.5), and the pull keeps every one ≥4.7:1 there
+    // while dark (already ≥7:1) only gains.
+    --_info: color-mix(in oklab, var(--ss-log-info) 80%, var(--ss-code-fg));
+    --_warn: color-mix(in oklab, var(--ss-log-warn) 80%, var(--ss-code-fg));
+    --_err: color-mix(in oklab, var(--ss-log-err) 80%, var(--ss-code-fg));
+    --_ok: color-mix(in oklab, var(--ss-log-ok) 80%, var(--ss-code-fg));
+    --_svc: color-mix(in oklab, var(--ss-code-keyword) 80%, var(--ss-code-fg));
+
     font-family: var(--ss-font-mono);
     background: var(--ss-code-bg);
     color: var(--ss-code-fg);
@@ -315,12 +324,15 @@
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
     line-height: 1;
+    min-block-size: var(--ss-s-6); // ≥24px target at every size (sm chips were 19px)
     padding: var(--ss-chip-py) var(--ss-badge-px);
     border: 1px solid var(--ss-line);
     background: transparent;
     color: var(--ss-code-fg);
     cursor: pointer;
-    transition: all var(--ss-dur-fast) var(--ss-ease);
+    transition:
+      color var(--ss-dur-fast) var(--ss-ease),
+      border-color var(--ss-dur-fast) var(--ss-ease);
 
     &:hover {
       border-color: var(--ss-line-strong);
@@ -336,16 +348,16 @@
     }
 
     &.info[aria-pressed='true'] {
-      color: var(--ss-log-info);
+      color: var(--_info);
     }
     &.warn[aria-pressed='true'] {
-      color: var(--ss-log-warn);
+      color: var(--_warn);
     }
     &.err[aria-pressed='true'] {
-      color: var(--ss-log-err);
+      color: var(--_err);
     }
     &.ok[aria-pressed='true'] {
-      color: var(--ss-log-ok);
+      color: var(--_ok);
     }
   }
 
@@ -354,6 +366,7 @@
     min-width: 8ch;
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
+    min-block-size: var(--ss-s-6);
     padding: var(--ss-chip-py) var(--ss-gap-sm);
     border: 1px solid var(--ss-line);
     background: transparent;
@@ -401,20 +414,20 @@
       min-width: var(--_lvl-w);
       flex: none;
       &.info {
-        color: var(--ss-log-info);
+        color: var(--_info);
       }
       &.warn {
-        color: var(--ss-log-warn);
+        color: var(--_warn);
       }
       &.err {
-        color: var(--ss-log-err);
+        color: var(--_err);
       }
       &.ok {
-        color: var(--ss-log-ok);
+        color: var(--_ok);
       }
     }
     .svc {
-      color: var(--ss-code-keyword);
+      color: var(--_svc);
       flex: none;
     }
   }
@@ -469,8 +482,9 @@
 
   .jump {
     position: absolute;
-    right: var(--ss-gap);
-    bottom: var(--ss-gap);
+    inset-inline-end: var(--ss-gap);
+    inset-block-end: var(--ss-gap);
+    min-block-size: var(--ss-s-6);
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
     line-height: 1;

@@ -6,7 +6,7 @@
     y: number
     /** Optional magnitude → bubble area (sqrt-scaled radius). Omit for a fixed dot. */
     size?: number
-    /** Optional per-point colour; falls back to the cycling palette. */
+    /** Optional per-point colour; every point falls back to the accent. */
     color?: string
   }
 </script>
@@ -75,21 +75,24 @@
     size,
   }: Props = $props()
 
-  const PALETTE = CHART_PALETTE
-
-  const M = { top: 12, right: 16, bottom: 36, left: 48 }
+  const M_TOP = 12
+  const M_BOTTOM = 36
+  const M_RIGHT = 16
+  // Approximate advance of one mono glyph at the tick font size, in SVG user units.
+  const TICK_CHAR = 7
 
   const clean = $derived(
     (points ?? []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y)),
   )
   const isEmpty = $derived(clean.length === 0)
 
-  function colorFor(p: ScatterPoint, i: number): string {
-    return p.color ?? PALETTE[i % PALETTE.length]
+  // Every point is already named by its own label, so an index-cycled hue would only be noise:
+  // points share the accent unless the caller colours them (e.g. by a real category).
+  function colorFor(p: ScatterPoint): string {
+    return p.color ?? CHART_PALETTE[0]
   }
 
-  const innerW = $derived(Math.max(0, width - M.left - M.right))
-  const innerH = $derived(Math.max(0, height - M.top - M.bottom))
+  const innerH = $derived(Math.max(0, height - M_TOP - M_BOTTOM))
 
   const fmtX = $derived(xFormat ?? ((x: number) => String(x)))
   const fmtY = $derived(yFormat ?? ((y: number) => String(y)))
@@ -106,8 +109,21 @@
   const xDom = $derived(xDomain ?? paddedExtent(clean.map((p) => p.x)))
   const yDom = $derived(yDomain ?? paddedExtent(clean.map((p) => p.y)))
 
-  const xScaleObj = $derived(scaleLinear().domain(xDom).nice().range([0, innerW]))
   const yScaleObj = $derived(scaleLinear().domain(yDom).nice().range([innerH, 0]))
+  const yTicks = $derived(yScaleObj.ticks(5))
+
+  // The left gutter fits the widest tick label plus the rotated caption, so they never overlap.
+  const M = $derived({
+    top: M_TOP,
+    right: M_RIGHT,
+    bottom: M_BOTTOM,
+    left: Math.max(
+      48,
+      10 + Math.max(0, ...yTicks.map((t) => fmtY(t).length)) * TICK_CHAR + (yLabel ? 20 : 0),
+    ),
+  })
+  const innerW = $derived(Math.max(0, width - M.left - M.right))
+  const xScaleObj = $derived(scaleLinear().domain(xDom).nice().range([0, innerW]))
 
   // Bubble radius: sqrt scale (area-true) when any point carries a size, else fixed.
   const hasSizes = $derived(clean.some((p) => typeof p.size === 'number'))
@@ -121,18 +137,25 @@
   }
 
   const xTicks = $derived(xScaleObj.ticks(5))
-  const yTicks = $derived(yScaleObj.ticks(5))
 
   const marks = $derived(
-    clean.map((p, i) => ({
-      cx: xScaleObj(p.x),
-      cy: yScaleObj(p.y),
-      r: radiusFor(p),
-      color: colorFor(p, i),
-      label: p.label,
-      x: p.x,
-      y: p.y,
-    })),
+    clean.map((p) => {
+      const cx = xScaleObj(p.x)
+      const r = radiusFor(p)
+      // A label that would run past the right edge flips to the dot's left side.
+      const flip = cx + r + 4 + p.label.length * TICK_CHAR > innerW + M.right
+      return {
+        cx,
+        cy: yScaleObj(p.y),
+        r,
+        color: colorFor(p),
+        label: p.label,
+        x: p.x,
+        y: p.y,
+        labelX: flip ? cx - r - 4 : cx + r + 4,
+        labelAnchor: flip ? 'end' : 'start',
+      }
+    }),
   )
 
   const corners = $derived.by(() => {
@@ -269,8 +292,13 @@
               onmouseleave={hide}
             />
             {#if showLabels}
-              <text class="point-label" aria-hidden="true" x={m.cx + m.r + 4} y={m.cy} dy="0.32em"
-                >{m.label}</text
+              <text
+                class="point-label"
+                aria-hidden="true"
+                x={m.labelX}
+                y={m.cy}
+                dy="0.32em"
+                text-anchor={m.labelAnchor}>{m.label}</text
               >
             {/if}
           {/each}
@@ -389,8 +417,8 @@
     .quadrant {
       font-family: var(--ss-font-mono);
       font-size: var(--ss-ui-xs);
+      // Full fg-muted, no opacity: at 75% the captions fell under 4.5:1 (3.7:1 on light).
       fill: var(--ss-fg-muted);
-      opacity: 0.75;
     }
 
     .axis-label {

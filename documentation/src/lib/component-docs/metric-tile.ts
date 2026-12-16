@@ -26,7 +26,11 @@ export const metricTile: ComponentDoc = {
     { name: 'value', type: 'string | number', desc: 'Required. The metric value.' },
     { name: 'prefix', type: 'string', desc: 'Leading unit (e.g. $ / €); rendered faint.' },
     { name: 'suffix', type: 'string', desc: 'Trailing unit/suffix; rendered faint.' },
-    { name: 'delta', type: 'string', desc: 'Delta text (the arrow is added from `dir`).' },
+    {
+      name: 'delta',
+      type: 'string',
+      desc: 'Delta text (the arrow is added from `dir`; a leading ↑/↓ in the string is dropped so it never shows twice).',
+    },
     { name: 'dir', type: "'up' | 'down'", default: "'up'", desc: 'Arrow direction.' },
     {
       name: 'trend',

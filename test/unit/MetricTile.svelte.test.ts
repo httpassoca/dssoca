@@ -41,3 +41,28 @@ describe('MetricTile live region (DS-0191)', () => {
     expect(root.querySelector('.val')).toHaveTextContent('64')
   })
 })
+
+describe('MetricTile delta arrow', () => {
+  it('draws one arrow even when the delta string brings its own', () => {
+    const { container } = render(MetricTile, {
+      label: 'req/min',
+      value: 142,
+      delta: '↑12%',
+      dir: 'up',
+    })
+    const delta = container.querySelector('.delta')!
+    expect(delta.textContent?.match(/[↑↓]/g)).toHaveLength(1)
+    expect(delta).toHaveAttribute('aria-label', 'increased 12%')
+  })
+
+  it('leaves a plain delta untouched', () => {
+    const { container } = render(MetricTile, {
+      label: 'mem',
+      value: 3.8,
+      delta: '0.2G',
+      dir: 'down',
+    })
+    expect(container.querySelector('.delta')).toHaveAttribute('aria-label', 'decreased 0.2G')
+    expect(container.querySelector('.delta')).toHaveTextContent('↓ 0.2G')
+  })
+})

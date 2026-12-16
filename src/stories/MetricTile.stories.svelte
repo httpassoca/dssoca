@@ -109,21 +109,21 @@
 {/snippet}
 
 <!-- Delta up — positive change -->
-<Story name="Delta Up" args={{ label: 'req/min', value: '142', delta: '↑12%', dir: 'up' }} />
+<Story name="Delta Up" args={{ label: 'req/min', value: '142', delta: '12%', dir: 'up' }} />
 
 <!-- Delta down — negative change -->
 <Story
   name="Delta Down"
-  args={{ label: 'mem', value: '3.8', suffix: 'G', delta: '↑0.2G', dir: 'down' }}
+  args={{ label: 'mem', value: '3.8', suffix: 'G', delta: '0.2G', dir: 'down' }}
 />
 
 <!-- With suffix, no delta -->
 <Story name="Suffix No Delta" args={{ label: 'uptime', value: '14', suffix: 'd' }} />
 
-<!-- Suffix + up delta -->
+<!-- Suffix + delta: latency fell, which is good -->
 <Story
-  name="Suffix With Delta Up"
-  args={{ label: 'p95', value: '48', suffix: 'ms', delta: '−6ms', dir: 'up' }}
+  name="Suffix With Delta"
+  args={{ label: 'p95', value: '48', suffix: 'ms', delta: '6ms', dir: 'down', trend: 'positive' }}
 />
 
 <!-- Fractional value + suffix + descriptive delta -->
@@ -142,7 +142,7 @@
     label: 'monthly cost',
     value: '12.40',
     prefix: '$',
-    delta: '↓$1.10',
+    delta: '$1.10',
     dir: 'down',
     trend: 'positive',
   }}
@@ -155,7 +155,7 @@
     label: 'error rate',
     value: '2.4',
     suffix: '%',
-    delta: '↑0.8%',
+    delta: '0.8%',
     dir: 'up',
     trend: 'negative',
     deltaLabel: 'vs prev 7d',
@@ -164,10 +164,7 @@
 />
 
 <!-- Opt-in live region: updates are announced as "label value delta" -->
-<Story
-  name="Live"
-  args={{ label: 'req/min', value: '142', delta: '↑12%', dir: 'up', live: true }}
-/>
+<Story name="Live" args={{ label: 'req/min', value: '142', delta: '12%', dir: 'up', live: true }} />
 
 <!-- Skeleton/loading state -->
 <Story name="Loading" args={{ label: 'req/min', value: '142', loading: true }} />
@@ -175,5 +172,5 @@
 <!-- Sparkline dropped into the chart snippet slot -->
 <Story
   name="With Chart"
-  args={{ label: 'req/min', value: '142', delta: '↑12%', dir: 'up', withChart: true }}
+  args={{ label: 'req/min', value: '142', delta: '12%', dir: 'up', withChart: true }}
 />

@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import { CHART_PALETTE } from '../palette.js'
+  import { CHART_DASH_CYCLE, CHART_PALETTE } from '../palette.js'
   import { scalePoint, scaleLinear } from 'd3-scale'
   import { line as shapeLine } from 'd3-shape'
   import { max } from 'd3-array'
@@ -22,7 +22,10 @@
     series: BumpSeries[]
     /** Ordered x-axis category labels (e.g. ['G1','G2','G3','G4']). */
     stages: string[]
-    /** Draw each series label at its last node (direct labelling). Default true. */
+    /**
+     * Draw each series label at its last node (direct labelling). Default true. When false, the
+     * lines take distinct dash patterns instead so series are never told apart by colour alone.
+     */
     showLabels?: boolean
     /** Intrinsic drawing height in px. Default 280. */
     height?: number
@@ -52,9 +55,18 @@
 
   const PALETTE = CHART_PALETTE
 
-  const M = { top: 12, right: 56, bottom: 28, left: 32 }
-
   const cleanSeries = $derived((series ?? []).filter((s) => s && Array.isArray(s.ranks)))
+
+  // The right gutter fits the longest end label (≈7 user units per mono glyph) so it is never
+  // cut off at the edge; 56 stays the floor so short names keep the old geometry.
+  const M = $derived({
+    top: 12,
+    right: showLabels
+      ? Math.max(56, 16 + Math.max(0, ...cleanSeries.map((s) => s.label.length)) * 7)
+      : 24,
+    bottom: 28,
+    left: 32,
+  })
   const cleanStages = $derived(stages ?? [])
   const isEmpty = $derived(cleanSeries.length === 0 || cleanStages.length === 0)
 
@@ -115,21 +127,23 @@
   )
 
   const linePaths = $derived(
-    seriesNodes.map((s) => ({
+    seriesNodes.map((s, si) => ({
       d: lineGen(s.nodes) ?? '',
       color: s.color,
       label: s.label,
+      // Without direct labels, a dash pattern carries identity alongside the colour (WCAG 1.4.1).
+      dash: showLabels ? '' : CHART_DASH_CYCLE[si % CHART_DASH_CYCLE.length],
     })),
   )
 
   // Last node of each series for direct labelling.
   const endLabels = $derived.by(() => {
-    if (!showLabels) return [] as { x: number; y: number; color: string; label: string }[]
+    if (!showLabels) return [] as { x: number; y: number; label: string }[]
     return seriesNodes
       .filter((s) => s.nodes.length > 0)
       .map((s) => {
         const last = s.nodes[s.nodes.length - 1]
-        return { x: last.cx + 8, y: last.cy, color: s.color, label: s.label }
+        return { x: last.cx + 8, y: last.cy, label: s.label }
       })
   })
 
@@ -217,7 +231,13 @@
 
           <!-- connecting lines -->
           {#each linePaths as p}
-            <path class="line" d={p.d} style="stroke:{p.color}" />
+            <path
+              class="line"
+              class:dashed={p.dash !== ''}
+              d={p.d}
+              style="stroke:{p.color}"
+              stroke-dasharray={p.dash || undefined}
+            />
           {/each}
 
           <!-- nodes (series-major roving tabindex) -->
@@ -251,9 +271,7 @@
 
           <!-- direct series labels -->
           {#each endLabels as l}
-            <text class="series-label" x={l.x} y={l.y} dy="0.32em" style="fill:{l.color}"
-              >{l.label}</text
-            >
+            <text class="series-label" x={l.x} y={l.y} dy="0.32em">{l.label}</text>
           {/each}
         </g>
       </svg>
@@ -353,23 +371,33 @@
       stroke-linecap: round;
     }
 
+    .line.dashed {
+      /* round caps would swallow short dash gaps */
+      stroke-linecap: butt;
+    }
+
+    // Hover/focus ring the mark with a stroke instead of growing its radius, so neighbouring
+    // marks and the tooltip anchor never shift.
     .node {
       cursor: default; // data marks are not clickable
-      transition: r var(--ss-dur-fast) var(--ss-ease);
-      &:hover,
-      &:focus-visible {
-        outline: none;
-        r: 7;
+      transition: stroke var(--ss-dur-fast) var(--ss-ease);
+      &:hover {
+        stroke: var(--ss-fg-muted);
+        stroke-width: 2;
       }
       &:focus-visible {
+        outline: none;
         stroke: var(--ss-fg);
         stroke-width: 2;
       }
     }
 
+    // Text wears a text token, not the series hue: the label sits on its line's last node,
+    // which already carries the colour, and a hue as text is not contrast-tuned.
     .series-label {
       font-family: var(--ss-font-mono);
       font-size: var(--ss-ui-xs);
+      fill: var(--ss-fg);
       pointer-events: none;
     }
 

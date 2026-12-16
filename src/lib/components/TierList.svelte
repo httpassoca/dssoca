@@ -465,7 +465,9 @@
       justify-content: center;
       font-family: var(--ss-font-display);
       font-size: var(--ss-tier-label-font);
-      color: var(--ss-tier-color);
+      // The raw slot on its own 12% wash is 3.8–4.5:1 in the light theme; pulling the ink a
+      // quarter toward fg clears 4.5:1 while the border and wash keep the row's hue.
+      color: color-mix(in oklab, var(--ss-tier-color) 75%, var(--ss-fg));
       border: 1px solid color-mix(in srgb, var(--ss-tier-color) 40%, transparent);
       background: color-mix(in srgb, var(--ss-tier-color) 12%, transparent);
       overflow-wrap: anywhere;
