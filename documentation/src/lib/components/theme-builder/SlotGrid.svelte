@@ -80,7 +80,7 @@
     min-height: calc(var(--ss-icon) * 2.5);
     border: 1px solid var(--ss-line);
     font: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     transition: border-color var(--ss-dur-fast) var(--ss-ease);
 
@@ -107,10 +107,15 @@
     align-items: center;
     gap: var(--ss-s-1);
 
+    // Reset theme.css's inline-code chip: the value must read on the cell's
+    // own colour, in the fg/bg ink textOn() picked (no opacity muting).
     code {
       font-family: var(--ss-font-mono);
       font-size: var(--ss-ui-xs);
-      opacity: 0.85;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
     }
   }
   @media (max-width: 720px) {

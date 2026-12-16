@@ -196,6 +196,8 @@
       code {
         font-family: var(--ss-font-mono);
         color: var(--ss-lime);
+        background: var(--ss-bg-elev);
+        border: 1px solid var(--ss-line);
       }
       strong {
         color: var(--ss-fg-shine);
