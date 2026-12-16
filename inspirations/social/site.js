@@ -31,6 +31,10 @@ function setLiked(btn, liked) {
   btn.querySelector('.affix svg')?.setAttribute('fill', liked ? 'currentColor' : 'none')
 }
 
+/** Smooth scrolling only when the reader has not asked for reduced motion. */
+const scrollBehavior = () =>
+  matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
 const fmt = (n) => new Intl.NumberFormat('en', { notation: 'compact' }).format(n)
 
 /** Read the numeric count out of a `.ss-btn .label`. */
@@ -43,8 +47,10 @@ function setCount(btn, n, noun) {
   btn.dataset.count = String(n)
   const label = btn.querySelector('.label')
   if (label) label.textContent = fmt(n)
-  const verb = btn.getAttribute('aria-label')?.split(' (')[0] ?? noun
-  btn.setAttribute('aria-label', `${verb} (${n} ${noun}${n === 1 ? '' : 's'})`)
+  // "Reply, 14 replies": the visible count stays a whole word of the name (WCAG 2.5.3).
+  const verb = btn.getAttribute('aria-label')?.split(',')[0] ?? noun
+  const plural = noun === 'reply' ? 'replies' : `${noun}s`
+  btn.setAttribute('aria-label', `${verb}, ${n} ${n === 1 ? noun : plural}`)
 }
 
 // ---------- post actions (delegated so cloned posts work too) ----------
@@ -80,7 +86,7 @@ document.addEventListener('click', (e) => {
       compose.value = handle ? `${handle} ` : ''
       compose.dispatchEvent(new Event('input', { bubbles: true }))
       compose.focus()
-      compose.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      compose.scrollIntoView({ block: 'center', behavior: scrollBehavior() })
     }
     return
   }
@@ -116,8 +122,8 @@ for (const btn of $$('[data-follow]')) {
     btn.classList.toggle('ghost', !on)
     const label = btn.querySelector('.label')
     if (label) label.textContent = on ? 'follow' : 'following'
-    const name = btn.getAttribute('aria-label')?.replace(/^(Follow|Unfollow) /, '') ?? ''
-    btn.setAttribute('aria-label', `${on ? 'Follow' : 'Unfollow'} ${name}`)
+    // A toggle keeps one name; aria-pressed carries following / not following.
+    const name = btn.getAttribute('aria-label')?.replace(/^Follow /, '') ?? ''
     if (!on) toast.success(`following ${name}`)
   })
 }
@@ -183,7 +189,7 @@ postBtn?.addEventListener('click', () => {
 
 $('#sig-compose-jump')?.addEventListener('click', () => {
   compose?.focus()
-  compose?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  compose?.scrollIntoView({ block: 'center', behavior: scrollBehavior() })
 })
 
 // ---------- load more ----------
@@ -233,3 +239,17 @@ themeBtn?.addEventListener('click', () => {
   syncThemeLabel()
 })
 syncThemeLabel()
+
+// ---------- post-time tooltips ----------
+// The timestamp sits at the inline end of each post head, so its tooltip opens towards the
+// inline start: left in LTR, right in RTL. (Vanilla tooltips take data-placement as-is.)
+function placeTimeTips() {
+  const side = getComputedStyle(document.documentElement).direction === 'rtl' ? 'right' : 'left'
+  for (const tip of $$('.sig-post-head .ss-tooltip:has(.sig-post-time)'))
+    tip.dataset.placement = side
+}
+placeTimeTips()
+new MutationObserver(placeTimeTips).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['dir'],
+})
