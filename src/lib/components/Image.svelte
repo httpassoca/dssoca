@@ -22,6 +22,7 @@
   // ─────────────────────────────────────────────────────────────────────────
   import { tick } from 'svelte'
   import { resolveComponentSize, type Size } from '../config.js'
+  import { lockScroll, unlockScroll } from '../vanilla/modal.js'
   import {
     imageAspect,
     imageCanOpen,
@@ -110,6 +111,14 @@
   let closeBtn = $state<HTMLButtonElement | null>(null)
 
   const canOpen = $derived(imageCanOpen(lightbox, loadState))
+
+  // The lightbox is a modal surface: lock the page behind it while open (reference-counted, so
+  // it composes with Modal/SearchPalette) and release on close or unmount.
+  $effect(() => {
+    if (!open) return
+    lockScroll()
+    return unlockScroll
+  })
 
   async function openLightbox() {
     if (!canOpen) return
@@ -346,7 +355,7 @@
   }
 
   figcaption {
-    margin-top: var(--ss-image-caption-gap);
+    margin-block-start: var(--ss-image-caption-gap);
     color: var(--ss-fg-muted);
     font-size: var(--ss-ui-sm);
     line-height: var(--ss-leading, 1.5);
@@ -399,15 +408,17 @@
 
     .lightbox-caption {
       margin: 0;
-      color: var(--ss-fg-shine);
+      // The scrim is dark in BOTH themes, so the caption is always the lightest slot (light theme's
+      // --ss-fg-shine is near-black: 2.3:1 on the scrim; bright-white is ≥8:1 in both themes).
+      color: var(--ss-bright-white);
       font-size: var(--ss-ui-md);
       text-align: center;
     }
 
     .close {
       position: absolute;
-      top: calc(-1 * var(--ss-s-10));
-      right: 0;
+      inset-block-start: calc(-1 * var(--ss-s-10));
+      inset-inline-end: 0;
       appearance: none;
       background: var(--ss-bg-elev);
       border: 1px solid var(--ss-line-strong);
