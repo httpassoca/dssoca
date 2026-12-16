@@ -190,9 +190,12 @@
   /* badge tones — deeper washes so the fills read on the light page; the
      washed surface sits between bg and bg-elev, both of which every -fg slot
      was AA-solved against. positive/critical use the -hover deepenings the
-     old dedicated light -fg literals approximated. */
+     old dedicated light -fg literals approximated. brand/info deepen their
+     slot the same way: the bare blue/cyan slots are solved to ~4.5:1 on the
+     bare bg, so on their own 10% wash they fell to ~4.0:1 (now ~5.6:1). */
   --ss-badge-brand-bg: color-mix(in srgb, var(--ss-blue) 10%, transparent);
   --ss-badge-brand-border: color-mix(in srgb, var(--ss-blue) 35%, transparent);
+  --ss-badge-brand-fg: color-mix(in oklab, var(--ss-blue) 85%, black);
   --ss-badge-neutral-bg: color-mix(in srgb, var(--ss-black) 5%, transparent);
   --ss-badge-positive-bg: color-mix(in srgb, var(--ss-accent) 10%, transparent);
   --ss-badge-positive-border: color-mix(in srgb, var(--ss-accent) 35%, transparent);
@@ -204,6 +207,7 @@
   --ss-badge-critical-fg: var(--ss-danger-hover);
   --ss-badge-info-bg: color-mix(in srgb, var(--ss-cyan) 10%, transparent);
   --ss-badge-info-border: color-mix(in srgb, var(--ss-cyan) 35%, transparent);
+  --ss-badge-info-fg: color-mix(in oklab, var(--ss-cyan) 85%, black);
 }
 
 // ------------------------------------------------------------
