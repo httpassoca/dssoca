@@ -60,6 +60,7 @@
   const inputId = `${uid}-input`
   const labelId = `${uid}-label`
   const titleId = `${uid}-title`
+  const subId = `${uid}-sub`
   const hintId = `${uid}-hint`
   const errorId = `${uid}-error`
 
@@ -68,10 +69,11 @@
   )
   const resolvedSize = $derived(resolveComponentSize('FileDrop', size))
 
-  // The zone is named by its visible text (label + "Drop files here") so the
-  // accessible name matches what speech-input users see (WCAG 2.5.3). The hint
-  // stays in aria-describedby only, so it isn't read twice.
-  const labelledBy = $derived(label ? `${labelId} ${titleId}` : titleId)
+  // The zone is named by ALL its visible text (label + "Drop files here" + "or
+  // click to browse") so the accessible name contains what speech-input users see
+  // (WCAG 2.5.3; axe label-content-name-mismatch). The hint stays in
+  // aria-describedby only, so it isn't read twice.
+  const labelledBy = $derived(label ? `${labelId} ${titleId} ${subId}` : `${titleId} ${subId}`)
 
   let rootEl = $state<HTMLDivElement>()
   let zoneEl = $state<HTMLDivElement>()
@@ -193,7 +195,7 @@
   >
     <span class="prompt">
       <span class="title" id={titleId}>Drop files here</span>
-      <span class="sub">or click to browse</span>
+      <span class="sub" id={subId}>or click to browse</span>
     </span>
   </div>
 
