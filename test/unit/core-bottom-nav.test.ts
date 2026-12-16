@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  bottomNavBadgeText,
   bottomNavHasBadge,
   bottomNavPress,
   bottomNavTabAttrs,
@@ -58,9 +59,15 @@ describe('core/bottom-nav — badge and attributes', () => {
     expect(bottomNavTabAttrs(tab(), undefined)['aria-current']).toBeUndefined()
   })
 
-  it('folds the badge into the accessible name, and leaves the name alone without one', () => {
-    expect(bottomNavTabAttrs(tab({ badge: 3 }), undefined)['aria-label']).toBe('Home, 3')
-    expect(bottomNavTabAttrs(tab(), undefined)['aria-label']).toBeUndefined()
+  it('never names the tab with aria-label (the name comes from the visible label + count)', () => {
+    expect(bottomNavTabAttrs(tab({ badge: 3 }), undefined)).not.toHaveProperty('aria-label')
+    expect(bottomNavTabAttrs(tab(), undefined)).not.toHaveProperty('aria-label')
+  })
+
+  it('gives the hidden count text that follows the label, or nothing without a badge', () => {
+    expect(bottomNavBadgeText(tab({ badge: 3 }))).toBe(', 3')
+    expect(bottomNavBadgeText(tab({ badge: '' }))).toBe('')
+    expect(bottomNavBadgeText(tab())).toBe('')
   })
 
   it('reflects disabled as a string aria-disabled', () => {

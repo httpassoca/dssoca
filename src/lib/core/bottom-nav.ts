@@ -41,12 +41,20 @@ export function bottomNavHasBadge(tab: BottomNavTab): boolean {
   return tab.badge != null && tab.badge !== ''
 }
 
+/**
+ * The visually hidden text that follows the label so the count reaches AT (", 5"), or ''
+ * without a badge. The name comes from content — label then count — instead of an
+ * `aria-label`, so it always starts with the visible label (WCAG 2.5.3 Label in Name):
+ * the visible badge glyph sits before the label and is `aria-hidden`.
+ */
+export function bottomNavBadgeText(tab: BottomNavTab): string {
+  return bottomNavHasBadge(tab) ? `, ${tab.badge}` : ''
+}
+
 /** State attributes of one tab (either element). */
 export function bottomNavTabAttrs(tab: BottomNavTab, active: string | undefined) {
   return {
     'aria-current': tab.id === active ? 'page' : undefined,
-    // The badge is folded into the accessible name so the count is not lost to AT.
-    'aria-label': bottomNavHasBadge(tab) ? `${tab.label}, ${tab.badge}` : undefined,
     'aria-disabled': tab.disabled ? 'true' : undefined,
   } as const
 }

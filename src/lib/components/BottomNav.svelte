@@ -22,6 +22,7 @@
   import Icon from './Icon.svelte'
   import { resolveComponentSize, type Size } from '../config.js'
   import {
+    bottomNavBadgeText,
     bottomNavHasBadge,
     bottomNavPress,
     bottomNavTabAttrs,
@@ -81,6 +82,9 @@
               {/if}
             </span>
             <span class="label">{item.label}</span>
+            {#if bottomNavHasBadge(item)}
+              <span class="sr-only">{bottomNavBadgeText(item)}</span>
+            {/if}
           </a>
         {:else}
           <!-- Disabled href tabs also land here (DS-0078): a natively disabled
@@ -101,6 +105,9 @@
               {/if}
             </span>
             <span class="label">{item.label}</span>
+            {#if bottomNavHasBadge(item)}
+              <span class="sr-only">{bottomNavBadgeText(item)}</span>
+            {/if}
           </button>
         {/if}
       </li>
@@ -153,7 +160,7 @@
     z-index: 30;
     box-sizing: border-box;
     // Safe-area: reserve the device inset below the bar (notch/home indicator).
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
     background: color-mix(in srgb, var(--ss-bg) 88%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -210,10 +217,15 @@
         outline-offset: -2px;
       }
 
+      // Selected: full-strength label on the faint accent wash (primary text on that wash
+      // falls under 4.5:1 in the light theme); the glyph and the rail carry the accent.
       &.active {
-        color: var(--ss-primary);
+        color: var(--ss-fg);
         background: color-mix(in srgb, var(--ss-accent) 6%, transparent);
         border-top-color: var(--ss-primary);
+      }
+      &.active .glyph {
+        color: var(--ss-primary);
       }
 
       // Inert tab (DS-0078) — washed out, no hover affordance.
@@ -238,7 +250,8 @@
     .badge {
       position: absolute;
       top: var(--_badge-top);
-      left: calc(50% + var(--_badge-dx));
+      // Off the glyph's inline-end shoulder, so the badge mirrors under dir="rtl".
+      inset-inline-start: calc(50% + var(--_badge-dx));
       min-width: var(--_badge-min-w);
       height: var(--_badge-h);
       padding: 0 var(--_badge-px);
@@ -265,6 +278,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    // The badge count for AT, after the label (the visible badge is aria-hidden).
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     @media (prefers-reduced-motion: reduce) {

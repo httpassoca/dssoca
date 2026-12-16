@@ -110,19 +110,25 @@ describe('BottomNav', () => {
 
   // --- badges --------------------------------------------------------------
 
-  it('renders a count badge and folds it into the accessible name', () => {
+  it('renders a count badge and reads it after the visible label (Label in Name)', () => {
     const { container } = render(BottomNav, {
       items: [{ id: 'inbox', label: 'Inbox', icon: 'note', badge: 5 }],
     })
     const badge = container.querySelector('.badge')
     expect(badge).toHaveTextContent('5')
     expect(badge).toHaveAttribute('aria-hidden', 'true')
-    expect(container.querySelector('.tab')).toHaveAttribute('aria-label', 'Inbox, 5')
+    const tab = container.querySelector('.tab')!
+    // No aria-label: the name is the label, then the visually hidden count.
+    expect(tab).not.toHaveAttribute('aria-label')
+    expect(tab.querySelector('.label + .sr-only')).toHaveTextContent(', 5')
+    // (jsdom's accname joins the two spans with a space; browsers read "Inbox, 5".)
+    expect(tab).toHaveAccessibleName(/^Inbox\s*, 5$/)
   })
 
-  it('omits the badge and aria-label when no badge is set', () => {
+  it('omits the badge, the hidden count and aria-label when no badge is set', () => {
     const { container } = render(BottomNav, { items: ITEMS })
     expect(container.querySelector('.badge')).toBeNull()
+    expect(container.querySelector('.sr-only')).toBeNull()
     container.querySelectorAll('.tab').forEach((t) => expect(t).not.toHaveAttribute('aria-label'))
   })
 
@@ -226,8 +232,19 @@ describe('BottomNav', () => {
     })
 
     it('preserves the safe-area inset and backdrop blur', () => {
-      expect(code).toMatch(/padding-bottom:\s*env\(safe-area-inset-bottom/)
+      expect(code).toMatch(/padding-block-end:\s*env\(safe-area-inset-bottom/)
       expect(code).toMatch(/backdrop-filter:\s*blur\(14px\)/)
+    })
+
+    it('keeps the active label at full-strength text (primary on the wash is < 4.5:1 in light)', () => {
+      const active = code.match(/&\.active\s*\{([^}]*)\}/)![1]
+      expect(active).toMatch(/color:\s*var\(--ss-fg\)/)
+      expect(code).toMatch(/&\.active \.glyph\s*\{\s*color:\s*var\(--ss-primary\)/)
+    })
+
+    it('anchors the badge with a logical inset so it mirrors under dir="rtl"', () => {
+      expect(code).toMatch(/inset-inline-start:\s*calc\(50% \+ var\(--_badge-dx\)\)/)
+      expect(code).not.toMatch(/\bleft:\s*calc\(50%/)
     })
   })
 

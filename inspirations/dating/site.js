@@ -43,7 +43,8 @@ function bumpLikesBadge() {
   if (!likesTab) return
   likesCount += 1
   likesTab.querySelector('.badge').textContent = String(likesCount)
-  likesTab.setAttribute('aria-label', `Likes, ${likesCount}`)
+  // The count reaches AT through the hidden text after the label (no aria-label: Label in Name).
+  likesTab.querySelector('.sr-only').textContent = `, ${likesCount}`
 }
 
 function openMatch(card) {
