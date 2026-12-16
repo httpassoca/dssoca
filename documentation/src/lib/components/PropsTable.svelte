@@ -1,9 +1,12 @@
 <script lang="ts">
   import type { PropDoc } from '$lib/docs.config'
+  import { renderInline } from '$lib/changelog'
+  import { scrollFocus } from '$lib/scroll-focus'
   let { props }: { props: PropDoc[] } = $props()
 </script>
 
-<div class="wrap">
+<!-- Scrolls sideways on narrow screens; scrollFocus gives it a tab stop then. -->
+<div class="wrap" {@attach scrollFocus()}>
   <table>
     <thead>
       <tr>
@@ -21,7 +24,9 @@
           <td
             >{#if p.default}<code>{p.default}</code>{:else}<span class="dash">—</span>{/if}</td
           >
-          <td>{p.desc}</td>
+          <!-- Developer-authored inline Markdown, escaped by renderInline (trusted). -->
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+          <td class="desc">{@html renderInline(p.desc)}</td>
         </tr>
       {/each}
     </tbody>
@@ -41,9 +46,9 @@
   }
   th,
   td {
-    text-align: left;
+    text-align: start;
     padding: var(--ss-s-2) var(--ss-s-3);
-    border-bottom: 1px solid var(--ss-line);
+    border-block-end: 1px solid var(--ss-line);
     vertical-align: top;
   }
   th {
@@ -56,12 +61,23 @@
     color: var(--ss-fg);
   }
   tbody tr:last-child td {
-    border-bottom: none;
+    border-block-end: none;
   }
-  code {
+  .desc {
+    min-inline-size: 24ch;
+  }
+  .desc :global(strong) {
+    color: var(--ss-fg-shine);
+    font-weight: 600;
+  }
+  code,
+  .desc :global(code) {
     background: var(--ss-bg);
     border: 1px solid var(--ss-line);
     padding: 0.1em 0.4em;
+  }
+  .desc :global(code) {
+    color: var(--ss-lime);
   }
   .name {
     color: var(--ss-primary);
