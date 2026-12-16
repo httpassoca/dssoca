@@ -73,11 +73,16 @@
 }
 // <<< generated:palette
 
-// Layer B — semantic layer. Aliases identical in both themes live only in the
-// :root/dark block (var() resolves at use-time against the cascade); tokens
-// whose *recipe* differs per theme are overridden in the light block.
+// Layer B — semantic layer. Aliases identical in both themes live only in this
+// first block; tokens whose *recipe* differs per theme are overridden in the
+// light block below. The first block also matches [data-theme='light']: a
+// custom property's var() is resolved where it is declared, so an alias set
+// only on :root would carry the DARK slot value into a nested light subtree.
+// Re-declaring every alias on each themed element makes it resolve against
+// that element's own slots.
 :root,
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-theme='light'] {
   /* surfaces — elevation = mixing the bg toward bright-white */
   --ss-bg-elev: color-mix(in oklab, var(--ss-bg) 88%, var(--ss-bright-white));
   --ss-bg-elev-hover: color-mix(in oklab, var(--ss-bg) 83%, var(--ss-bright-white));
