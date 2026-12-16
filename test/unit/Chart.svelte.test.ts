@@ -297,3 +297,46 @@ describe('Chart — accessibility', () => {
     expect(await axe(container, axeOpts)).toHaveNoViolations()
   })
 })
+
+describe('Chart gutters + tick thinning (unslop pass)', () => {
+  it('widens the left gutter for long y tick labels', () => {
+    const { container } = render(Chart, {
+      series: [
+        {
+          label: 'a',
+          data: [
+            { x: 0, y: 1200 },
+            { x: 1, y: 2400 },
+          ],
+        },
+      ],
+      yFormat: (y: number) => `${y.toLocaleString('en-US')} ms`,
+    })
+    const g = container.querySelector('svg.canvas > g')!
+    const left = Number(/translate\(([\d.]+)/.exec(g.getAttribute('transform')!)![1])
+    // "2,500 ms" = 8 glyphs ≈ 56 units — the old fixed 40 clipped it
+    expect(left).toBeGreaterThanOrEqual(56)
+  })
+
+  it('labels every nth band when categories would collide', () => {
+    const data = Array.from({ length: 30 }, (_, i) => ({ x: `category-${i}`, y: i + 1 }))
+    const { container } = render(Chart, {
+      series: [{ label: 'a', data }],
+      variant: 'bar',
+      width: 480,
+    })
+    const ticks = container.querySelectorAll('text.tick.x')
+    expect(ticks.length).toBeGreaterThan(0)
+    expect(ticks.length).toBeLessThan(30)
+    // every bar is still drawn
+    expect(container.querySelectorAll('rect.bar')).toHaveLength(30)
+  })
+
+  it('keeps every band label when there is room', () => {
+    const { container } = render(Chart, {
+      series: [{ label: 'a', data: ['Mon', 'Tue', 'Wed'].map((x, i) => ({ x, y: i + 1 })) }],
+      variant: 'bar',
+    })
+    expect(container.querySelectorAll('text.tick.x')).toHaveLength(3)
+  })
+})

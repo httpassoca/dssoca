@@ -53,8 +53,12 @@
 
   const fmt = $derived(valueFormat ?? ((v: number) => String(v)))
 
-  // Header gutters + optional axis-label room.
-  const headLeft = $derived(72 + (yLabel ? 20 : 0))
+  // Header gutters + optional axis-label room. The row gutter grows with the longest row label
+  // (≈7 user units per mono glyph at the header size) so a long name is never cut off.
+  const headLeft = $derived(
+    Math.max(72, 16 + Math.max(0, ...cleanRows.map((r) => String(r).length)) * 7) +
+      (yLabel ? 20 : 0),
+  )
   const headTop = 28
   const labelBottom = $derived(xLabel ? 24 : 0)
 
@@ -346,9 +350,11 @@
       stroke-width: 1;
       cursor: default; // data marks are not clickable
       shape-rendering: crispEdges;
-      transition: fill-opacity var(--ss-dur-fast) var(--ss-ease);
+      transition: stroke var(--ss-dur-fast) var(--ss-ease);
+      // Hover outlines the cell; it never touches fill-opacity, which IS the value encoding
+      // (lifting it to 1 made every hovered cell read as the maximum).
       &:hover {
-        fill-opacity: 1;
+        stroke: var(--ss-fg-muted);
       }
       &:focus-visible {
         outline: none;
