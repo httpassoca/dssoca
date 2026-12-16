@@ -125,6 +125,18 @@ describe('SearchPalette — combobox wiring', () => {
     expect(input.getAttribute('aria-activedescendant')).toBe(activeOption(container)!.id)
   })
 
+  it('puts the listbox group role on the inner <ul>, never on an <li>', () => {
+    const { container } = render(SearchPalette, baseProps())
+    const groups = Array.from(container.querySelectorAll('[role="listbox"] [role="group"]'))
+    expect(groups.length).toBeGreaterThan(0)
+    for (const g of groups) {
+      expect(g.tagName).toBe('UL')
+      expect(g).toHaveAttribute('aria-label')
+      expect(g.querySelector('[role="option"]')).not.toBeNull()
+    }
+    expect(container.querySelector('li[role="group"]')).toBeNull()
+  })
+
   it('drops aria-activedescendant when there are no results', async () => {
     const { container } = render(SearchPalette, baseProps())
     const input = getInput(container)
