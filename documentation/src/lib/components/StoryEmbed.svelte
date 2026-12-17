@@ -15,7 +15,8 @@
   <div class="bar">
     <span class="label">live · storybook</span>
     <a class="open" href={storybookLink(storyId)} target="_blank" rel="noopener noreferrer">
-      Open in Storybook <Icon name="external" px={12} />
+      Open in Storybook <Icon name="external" px={12} decorative />
+      <span class="sr">(opens in a new tab)</span>
     </a>
   </div>
   <iframe
@@ -39,7 +40,15 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--ss-s-2) var(--ss-s-3);
-    border-bottom: 1px solid var(--ss-line);
+    border-block-end: 1px solid var(--ss-line);
+  }
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .label {
     font-family: var(--ss-font-mono);
@@ -51,7 +60,8 @@
   .open {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ss-s-1);
+    min-block-size: var(--ss-s-6);
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-xs);
     text-transform: uppercase;
@@ -68,7 +78,7 @@
   .hint {
     margin: 0;
     padding: var(--ss-s-2) var(--ss-s-3);
-    border-top: 1px solid var(--ss-line);
+    border-block-start: 1px solid var(--ss-line);
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-xs);
     color: var(--ss-fg-faint);

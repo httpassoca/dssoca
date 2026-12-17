@@ -14,11 +14,11 @@
   <body class="dating">
     <div class="dating-stage">
       <!-- Off-phone caption: only visible when the frame floats on a wide viewport. -->
-      <aside class="dating-aside" aria-label="About this preview">
-        <p class="dating-aside-kicker">Spark · preview build</p>
+      <aside class="dating-aside" aria-label="How Spark works">
+        <p class="dating-aside-kicker">Spark for web</p>
         <p class="dating-aside-copy">
-          A swipe deck on the plain-HTML path — every element is dssoca markup, the deck is static
-          profiles toggled with <code>hidden</code>.
+          Five people within 8 km who share at least one interest with you. Skip, like or super like
+          with the buttons or the arrow keys; a match opens a chat.
         </p>
       </aside>
 
@@ -56,39 +56,9 @@
               data-initials="MR"
               data-color="var(--ss-magenta)"
             >
-              <div class="media">
-                <svg viewBox="0 0 390 300" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="dating-g1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" style="stop-color: var(--ss-magenta)" />
-                      <stop offset="1" style="stop-color: var(--ss-bg)" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="390" height="300" style="fill: url(#dating-g1)" />
-                  <g style="fill: var(--ss-bg); opacity: 0.35">
-                    <rect x="0" y="0" width="390" height="16" />
-                    <rect x="0" y="48" width="390" height="16" />
-                    <rect x="0" y="96" width="390" height="16" />
-                  </g>
-                  <polygon points="80,300 195,190 310,300" style="fill: var(--ss-bright-black)" />
-                  <rect
-                    x="150"
-                    y="90"
-                    width="90"
-                    height="100"
-                    style="fill: var(--ss-bright-white)"
-                  />
-                  <rect x="150" y="90" width="90" height="34" style="fill: var(--ss-magenta)" />
-                  <rect x="30" y="30" width="60" height="60" style="fill: var(--ss-bg-elev)" />
-                  <text
-                    x="60"
-                    y="68"
-                    text-anchor="middle"
-                    style="fill: var(--ss-fg); font: 600 24px var(--ss-font-mono)"
-                  >
-                    01
-                  </text>
-                </svg>
+              <div class="media dating-prompt" style="--dating-tint: var(--ss-magenta)">
+                <p class="dating-prompt-q">Typical Sunday</p>
+                <p class="dating-prompt-a">Bouldering at nine, the wheel at noon, ramen by six</p>
               </div>
               <div class="head">
                 <div class="heading">
@@ -115,11 +85,11 @@
                 </p>
                 <div class="dating-shared">
                   <span class="dating-shared-label">Shared</span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Climbing
                   </span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Techno
                   </span>
@@ -136,37 +106,9 @@
               data-color="var(--ss-blue)"
               hidden
             >
-              <div class="media">
-                <svg viewBox="0 0 390 300" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="dating-g2" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0" style="stop-color: var(--ss-bg)" />
-                      <stop offset="1" style="stop-color: var(--ss-blue)" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="390" height="300" style="fill: url(#dating-g2)" />
-                  <g style="fill: var(--ss-bright-blue); opacity: 0.5">
-                    <rect x="40" y="200" width="24" height="100" />
-                    <rect x="88" y="150" width="24" height="150" />
-                    <rect x="136" y="220" width="24" height="80" />
-                    <rect x="326" y="180" width="24" height="120" />
-                  </g>
-                  <polygon points="120,300 195,210 270,300" style="fill: var(--ss-bright-black)" />
-                  <polygon
-                    points="150,110 240,110 240,210 150,210"
-                    style="fill: var(--ss-bright-white)"
-                  />
-                  <rect x="150" y="110" width="90" height="26" style="fill: var(--ss-blue)" />
-                  <rect x="300" y="30" width="60" height="60" style="fill: var(--ss-bg-elev)" />
-                  <text
-                    x="330"
-                    y="68"
-                    text-anchor="middle"
-                    style="fill: var(--ss-fg); font: 600 24px var(--ss-font-mono)"
-                  >
-                    02
-                  </text>
-                </svg>
+              <div class="media dating-prompt" style="--dating-tint: var(--ss-blue)">
+                <p class="dating-prompt-q">I'll know it's going well if</p>
+                <p class="dating-prompt-a">You ask for the track ID before dessert</p>
               </div>
               <div class="head">
                 <div class="heading">
@@ -192,11 +134,11 @@
                 </p>
                 <div class="dating-shared">
                   <span class="dating-shared-label">Shared</span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Cycling
                   </span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Sci-fi
                   </span>
@@ -213,41 +155,9 @@
               data-color="var(--ss-cyan)"
               hidden
             >
-              <div class="media">
-                <svg viewBox="0 0 390 300" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="dating-g3" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" style="stop-color: var(--ss-cyan)" />
-                      <stop offset="1" style="stop-color: var(--ss-bg-elev)" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="390" height="300" style="fill: url(#dating-g3)" />
-                  <g style="fill: var(--ss-bg); opacity: 0.3">
-                    <polygon points="0,0 130,0 0,130" />
-                    <polygon points="390,300 260,300 390,170" />
-                  </g>
-                  <polygon points="95,300 195,200 295,300" style="fill: var(--ss-bright-black)" />
-                  <rect
-                    x="152"
-                    y="96"
-                    width="86"
-                    height="104"
-                    style="fill: var(--ss-bright-white)"
-                  />
-                  <polygon
-                    points="152,96 238,96 238,140 195,120 152,140"
-                    style="fill: var(--ss-cyan)"
-                  />
-                  <rect x="30" y="210" width="60" height="60" style="fill: var(--ss-bg-elev)" />
-                  <text
-                    x="60"
-                    y="248"
-                    text-anchor="middle"
-                    style="fill: var(--ss-fg); font: 600 24px var(--ss-font-mono)"
-                  >
-                    03
-                  </text>
-                </svg>
+              <div class="media dating-prompt" style="--dating-tint: var(--ss-cyan)">
+                <p class="dating-prompt-q">Green flag I look for</p>
+                <p class="dating-prompt-a">You read the rules booklet out loud. All of it</p>
               </div>
               <div class="head">
                 <div class="heading">
@@ -274,7 +184,7 @@
                 </p>
                 <div class="dating-shared">
                   <span class="dating-shared-label">Shared</span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Board games
                   </span>
@@ -291,46 +201,11 @@
               data-color="var(--ss-yellow)"
               hidden
             >
-              <div class="media">
-                <svg viewBox="0 0 390 300" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="dating-g4" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0" style="stop-color: var(--ss-yellow)" />
-                      <stop offset="1" style="stop-color: var(--ss-bg)" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="390" height="300" style="fill: url(#dating-g4)" />
-                  <g style="fill: none; stroke: var(--ss-bg); stroke-width: 2; opacity: 0.4">
-                    <rect x="20" y="20" width="350" height="260" />
-                    <rect x="40" y="40" width="310" height="220" />
-                    <rect x="60" y="60" width="270" height="180" />
-                  </g>
-                  <polygon points="105,300 195,215 285,300" style="fill: var(--ss-bright-black)" />
-                  <rect
-                    x="150"
-                    y="104"
-                    width="90"
-                    height="110"
-                    style="fill: var(--ss-bright-white)"
-                  />
-                  <rect x="150" y="104" width="90" height="20" style="fill: var(--ss-yellow)" />
-                  <rect
-                    x="164"
-                    y="150"
-                    width="62"
-                    height="10"
-                    style="fill: var(--ss-bright-black)"
-                  />
-                  <rect x="300" y="210" width="60" height="60" style="fill: var(--ss-bg-elev)" />
-                  <text
-                    x="330"
-                    y="248"
-                    text-anchor="middle"
-                    style="fill: var(--ss-fg); font: 600 24px var(--ss-font-mono)"
-                  >
-                    04
-                  </text>
-                </svg>
+              <div class="media dating-prompt" style="--dating-tint: var(--ss-yellow)">
+                <p class="dating-prompt-q">Together we could</p>
+                <p class="dating-prompt-a">
+                  Find the city&rsquo;s best flat white and argue about the building it&rsquo;s in
+                </p>
               </div>
               <div class="head">
                 <div class="heading">
@@ -357,11 +232,11 @@
                 </p>
                 <div class="dating-shared">
                   <span class="dating-shared-label">Shared</span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Bouldering
                   </span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Espresso
                   </span>
@@ -378,41 +253,11 @@
               data-color="var(--ss-green)"
               hidden
             >
-              <div class="media">
-                <svg viewBox="0 0 390 300" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="dating-g5" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0" style="stop-color: var(--ss-bg-elev)" />
-                      <stop offset="1" style="stop-color: var(--ss-green)" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="390" height="300" style="fill: url(#dating-g5)" />
-                  <g style="fill: var(--ss-bright-green); opacity: 0.35">
-                    <rect x="0" y="240" width="390" height="60" />
-                    <rect x="0" y="0" width="390" height="30" />
-                  </g>
-                  <polygon points="110,300 195,205 280,300" style="fill: var(--ss-bright-black)" />
-                  <rect
-                    x="152"
-                    y="92"
-                    width="86"
-                    height="112"
-                    style="fill: var(--ss-bright-white)"
-                  />
-                  <polygon
-                    points="152,92 238,92 238,150 195,110 152,150"
-                    style="fill: var(--ss-green)"
-                  />
-                  <rect x="30" y="30" width="60" height="60" style="fill: var(--ss-bg-elev)" />
-                  <text
-                    x="60"
-                    y="68"
-                    text-anchor="middle"
-                    style="fill: var(--ss-fg); font: 600 24px var(--ss-font-mono)"
-                  >
-                    05
-                  </text>
-                </svg>
+              <div class="media dating-prompt" style="--dating-tint: var(--ss-green)">
+                <p class="dating-prompt-q">My simple pleasures</p>
+                <p class="dating-prompt-a">
+                  Open-water swims, the first page of a notebook, too much hot sauce
+                </p>
               </div>
               <div class="head">
                 <div class="heading">
@@ -439,7 +284,7 @@
                 </p>
                 <div class="dating-shared">
                   <span class="dating-shared-label">Shared</span>
-                  <span class="ss-badge positive" data-size-variant="sm">
+                  <span class="ss-badge positive">
                     <span class="dot" aria-hidden="true"></span>
                     Swimming
                   </span>
@@ -546,12 +391,13 @@
               </button>
             </li>
             <li class="row">
-              <button type="button" class="tab" aria-label="Likes, 12" data-tab="Likes">
+              <button type="button" class="tab" data-tab="Likes">
                 <span class="glyph">
                   <span data-ss-icon="activity" data-px="20"></span>
                   <span class="badge" aria-hidden="true">12</span>
                 </span>
                 <span class="label">Likes</span>
+                <span class="sr-only">, 12</span>
               </button>
             </li>
             <li class="row">
@@ -561,12 +407,13 @@
               </button>
             </li>
             <li class="row">
-              <button type="button" class="tab" aria-label="Chat, 3" data-tab="Chat">
+              <button type="button" class="tab" data-tab="Chat">
                 <span class="glyph">
                   <span data-ss-icon="note" data-px="20"></span>
                   <span class="badge" aria-hidden="true">3</span>
                 </span>
                 <span class="label">Chat</span>
+                <span class="sr-only">, 3</span>
               </button>
             </li>
             <li class="row">

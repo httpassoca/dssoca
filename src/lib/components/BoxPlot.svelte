@@ -4,7 +4,7 @@
     label: string
     /** Raw values for this group; whiskers + quartiles are computed from these. */
     values: number[]
-    /** Optional per-group colour; falls back to the cycling palette. */
+    /** Optional per-group colour; every group falls back to the accent (one measure, one hue). */
     color?: string
   }
 </script>
@@ -55,9 +55,11 @@
     size,
   }: Props = $props()
 
-  const PALETTE = CHART_PALETTE
-
-  const M = { top: 12, right: 16, bottom: 36, left: 48 }
+  const M_TOP = 12
+  const M_BOTTOM = 36
+  const M_RIGHT = 16
+  // Approximate advance of one mono glyph at the tick font size, in SVG user units.
+  const TICK_CHAR = 7
 
   // Keep only groups carrying at least one finite value.
   const clean = $derived(
@@ -72,12 +74,13 @@
   )
   const isEmpty = $derived(clean.length === 0)
 
-  function colorFor(g: { color?: string }, i: number): string {
-    return g.color ?? PALETTE[i % PALETTE.length]
+  // Groups are categories of ONE measure (already named on the x axis), so they share the
+  // accent instead of cycling hues that would mean nothing; a caller-set `color` still wins.
+  function colorFor(g: { color?: string }): string {
+    return g.color ?? CHART_PALETTE[0]
   }
 
-  const innerW = $derived(Math.max(0, width - M.left - M.right))
-  const innerH = $derived(Math.max(0, height - M.top - M.bottom))
+  const innerH = $derived(Math.max(0, height - M_TOP - M_BOTTOM))
 
   const fmtY = $derived(yFormat ?? ((y: number) => String(y)))
 
@@ -93,15 +96,27 @@
   const allValues = $derived(clean.flatMap((g) => g.values))
   const yDom = $derived(yDomain ?? paddedExtent(allValues))
 
+  const yScaleObj = $derived(scaleLinear().domain(yDom).nice().range([innerH, 0]))
+
+  const yTicks = $derived(yScaleObj.ticks(5))
+
+  // The left gutter fits the widest tick label plus the rotated caption, so they never overlap.
+  const M = $derived({
+    top: M_TOP,
+    right: M_RIGHT,
+    bottom: M_BOTTOM,
+    left: Math.max(
+      48,
+      10 + Math.max(0, ...yTicks.map((t) => fmtY(t).length)) * TICK_CHAR + (yLabel ? 20 : 0),
+    ),
+  })
+  const innerW = $derived(Math.max(0, width - M.left - M.right))
   const xScaleObj = $derived(
     scaleBand<string>()
       .domain(clean.map((g) => g.label))
       .range([0, innerW])
       .padding(0.3),
   )
-  const yScaleObj = $derived(scaleLinear().domain(yDom).nice().range([innerH, 0]))
-
-  const yTicks = $derived(yScaleObj.ticks(5))
 
   /** Deterministic horizontal offset for dot i within a band (no Math.random → SSR-safe). */
   function jitter(i: number, bandW: number): number {
@@ -113,7 +128,7 @@
   // Five-number summary + Tukey whiskers per group.
   const boxes = $derived.by(() => {
     const bw = xScaleObj.bandwidth()
-    return clean.map((g, i) => {
+    return clean.map((g) => {
       const sorted = [...g.values].sort((a, b) => a - b)
       const q1 = quantile(sorted, 0.25) as number
       const median = quantile(sorted, 0.5) as number
@@ -130,7 +145,7 @@
         : []
       return {
         label: g.label,
-        color: colorFor(g, i),
+        color: colorFor(g),
         x,
         cx,
         w: bw,

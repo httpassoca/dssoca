@@ -162,7 +162,16 @@
         <path class="area" d={areaPath} style="fill:{fill}" />
       {/if}
       {#if isSingle}
-        <circle class="marker" cx={points[0].x} cy={points[0].y} r="3" style="fill:{fill}" />
+        <!-- A zero-length stroke with square caps and a non-scaling width: a circle here was
+             stretched into an ellipse by preserveAspectRatio="none". -->
+        <line
+          class="marker"
+          x1={points[0].x}
+          y1={points[0].y}
+          x2={points[0].x}
+          y2={points[0].y}
+          style="stroke:{fill}"
+        />
       {:else}
         <polyline class="line" points={polyline} style="stroke:{fill}" />
       {/if}
@@ -232,7 +241,10 @@
     }
 
     .marker {
-      fill: var(--ss-primary);
+      stroke: var(--ss-primary);
+      stroke-width: 6;
+      stroke-linecap: square;
+      vector-effect: non-scaling-stroke;
     }
   }
 </style>

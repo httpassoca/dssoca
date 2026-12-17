@@ -127,7 +127,10 @@
 
 <Story name="Bare" args={{ placeholder: 'Type something…' }} />
 
-<Story name="With Label" args={{ label: 'Email', type: 'email', placeholder: 'admin@hub.home' }} />
+<Story
+  name="With Label"
+  args={{ label: 'Email', type: 'email', placeholder: 'admin@example.com' }}
+/>
 
 <Story name="Prefilled" args={{ label: 'Username', value: 'admin' }} />
 
@@ -145,7 +148,7 @@
 <!-- Helper text under the field (aria-describedby) -->
 <Story
   name="With Hint"
-  args={{ label: 'Hostname', placeholder: 'hub.home', hint: 'Resolvable on the LAN only.' }}
+  args={{ label: 'Hostname', placeholder: 'example.com', hint: 'Resolvable on the LAN only.' }}
 />
 
 <!-- Error text: implies aria-invalid and is announced to AT -->

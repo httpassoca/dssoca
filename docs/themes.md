@@ -252,7 +252,7 @@ can inspect, hand-tune, and re-export it.
   palette — recolors your component too. The full per-theme value table lives
   in `docs/tokens.md`.
 - **Legacy `.hs-*` typography classes are deprecated.** `theme.css` still ships
-  the pre-rename `hubssoca` helpers (`.hs-display`, `.hs-h1`…`.hs-h3`, `.hs-p`,
+  the legacy helpers (`.hs-display`, `.hs-h1`…`.hs-h3`, `.hs-p`,
   `.hs-sm`, `.hs-caption`, `.hs-link`, `.hs-no-underline`, `.hs-mono`) for
   back-compat only — don't use them in new code (the bare elements are styled
   globally; use the `Heading` component for display titles). See

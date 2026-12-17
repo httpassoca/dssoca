@@ -51,7 +51,7 @@ describe('a11y (axe) — no violations', () => {
   it('ServiceCard', async () => {
     const { container } = render(ServiceCard, {
       name: 'movies',
-      host: 'movies.home',
+      host: 'movies.example.com',
       status: 'deg',
     })
     expect(await axe(container, axeOpts)).toHaveNoViolations()
@@ -60,7 +60,7 @@ describe('a11y (axe) — no violations', () => {
   it('ServiceCard (link mode)', async () => {
     const { container } = render(ServiceCard, {
       name: 'movies',
-      host: 'movies.home',
+      host: 'movies.example.com',
       href: '/svc/movies',
     })
     expect(await axe(container, axeOpts)).toHaveNoViolations()
@@ -69,7 +69,7 @@ describe('a11y (axe) — no violations', () => {
   it('ServiceCard (loading)', async () => {
     const { container } = render(ServiceCard, {
       name: 'movies',
-      host: 'movies.home',
+      host: 'movies.example.com',
       loading: true,
     })
     expect(await axe(container, axeOpts)).toHaveNoViolations()
@@ -78,7 +78,7 @@ describe('a11y (axe) — no violations', () => {
   it('ServiceCard (disabled, maintenance)', async () => {
     const { container } = render(ServiceCard, {
       name: 'movies',
-      host: 'movies.home',
+      host: 'movies.example.com',
       status: 'maint',
       disabled: true,
     })
@@ -99,7 +99,14 @@ describe('a11y (axe) — no violations', () => {
         {
           section: 'platform',
           items: [
-            { id: 'hub', label: 'Hub', icon: 'grid', href: '/hub', status: 'up', badge: 2 },
+            {
+              id: 'dashboard',
+              label: 'Dashboard',
+              icon: 'grid',
+              href: '/dashboard',
+              status: 'up',
+              badge: 2,
+            },
             {
               id: 'media',
               label: 'Media',

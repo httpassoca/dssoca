@@ -279,6 +279,27 @@ describe.each(pages.map((p) => [p.name, p] as const))('inspirations page: %s', (
     expect(results).toHaveNoViolations()
   }, 30_000)
 
+  it('a control named by aria-label still contains its visible words (WCAG 2.5.3)', () => {
+    // jsdom's axe run skips label-content-name-mismatch; this is the static half of it.
+    // "Reply (14 replies)" on a button that shows "14" fails it in the browser.
+    // Brackets stay glued to their word: axe reads "(14" as a different word from "14".
+    const words = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}()[\]]+/gu, ' ')
+        .trim()
+    for (const el of doc.querySelectorAll('button[aria-label], a[aria-label]')) {
+      const shown = el.cloneNode(true) as Element
+      for (const hidden of shown.querySelectorAll('[aria-hidden="true"], [class*="sr-only"]'))
+        hidden.remove()
+      const visible = words(shown.textContent ?? '')
+      if (!visible) continue // icon-only control: the aria-label is the whole name
+      expect(` ${words(el.getAttribute('aria-label')!)} `, el.outerHTML.slice(0, 120)).toContain(
+        ` ${visible} `,
+      )
+    }
+  })
+
   it('keeps its own CSS to layout: tokens only, no colour literals, zero radius', () => {
     const css = existsSync(join(page.dir, 'site.css'))
       ? readFileSync(join(page.dir, 'site.css'), 'utf8')

@@ -177,24 +177,24 @@
     }
   }
 
-  // Quarter-turn rotation (composes with flip via the same transform stack
-  // would conflict — keep rotate on its own selector; flip wins when both set
-  // since flip selectors come later, matching a single-transform contract).
+  // Rotation and flip use the individual `rotate` / `scale` properties, not `transform`, so they
+  // compose (rotate={90} flip="horizontal" does both) and neither cancels the spin animation,
+  // which runs on `transform`.
   .ss-icon[data-rotate='90'] {
-    transform: rotate(90deg);
+    rotate: 90deg;
   }
   .ss-icon[data-rotate='180'] {
-    transform: rotate(180deg);
+    rotate: 180deg;
   }
   .ss-icon[data-rotate='270'] {
-    transform: rotate(270deg);
+    rotate: 270deg;
   }
 
   .ss-icon.flip-h {
-    transform: scaleX(-1);
+    scale: -1 1;
   }
   .ss-icon.flip-v {
-    transform: scaleY(-1);
+    scale: 1 -1;
   }
 
   .ss-icon.spin {

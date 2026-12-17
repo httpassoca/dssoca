@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { HTMLInputAttributes } from 'svelte/elements'
   import { resolveComponentSize, type Size } from '../config.js'
 
   interface Props {
@@ -133,16 +132,34 @@
         box-shadow var(--ss-dur-fast) var(--ss-ease);
 
       &:focus-within {
+        // A solid 2px band (border + 1px spread) is the indicator; the soft wash
+        // outside it is atmosphere only, never the cue (DS-0161).
         border-color: var(--ss-primary);
-        box-shadow: 0 0 0 3px var(--ss-primary-soft);
+        box-shadow:
+          0 0 0 1px var(--ss-primary),
+          0 0 0 4px var(--ss-primary-soft);
+        // Forced-colours mode repaints the border and drops the shadow, which would
+        // leave no focus cue at all (the input itself has `outline: none`). A
+        // transparent outline is invisible here and painted in the system colour there.
+        outline: 2px solid transparent;
+        outline-offset: 2px;
       }
+    }
+
+    // Pointer feedback, matching Button: the hairline firms up under the cursor.
+    &:not(.disabled, .invalid) .control:hover:not(:focus-within) {
+      border-color: var(--ss-line-strong);
     }
 
     &.invalid .control {
       border-color: var(--ss-red);
       &:focus-within {
+        // The resting border is already red, so focus must add a solid band, not
+        // just the 22% wash (which alone left focus invisible on an invalid field).
         border-color: var(--ss-red);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss-danger) 22%, transparent);
+        box-shadow:
+          0 0 0 1px var(--ss-red),
+          0 0 0 4px color-mix(in srgb, var(--ss-danger) 22%, transparent);
       }
     }
 
@@ -187,11 +204,14 @@
       -webkit-text-fill-color: var(--ss-fg-faint);
     }
 
-    // The native calendar picker glyph ships dark; invert + soften it so it
-    // reads on the dark theme without clashing with the field chrome.
+    // The native calendar picker glyph already follows the theme: each theme sets
+    // `color-scheme`, so the engine paints it light on dark and dark on light. It is
+    // the field's only picker affordance, so it must clear 3:1 (WCAG 1.4.11): the
+    // old `invert(0.7)` fought the colour scheme and left it at ~1.6:1 in both
+    // themes. Only soften it a little; the override hooks stay.
     &::-webkit-calendar-picker-indicator {
-      filter: var(--ss-datefield-indicator-filter, invert(0.7));
-      opacity: var(--ss-datefield-indicator-opacity, 0.7);
+      filter: var(--ss-datefield-indicator-filter, none);
+      opacity: var(--ss-datefield-indicator-opacity, 0.75);
       cursor: pointer;
       transition: opacity var(--ss-dur-fast) var(--ss-ease);
     }

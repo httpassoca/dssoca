@@ -5,12 +5,12 @@ export const sidebar: ComponentDoc = {
   slug: 'sidebar',
   htmlExample: {
     props: {
-      active: 'hub',
+      active: 'overview',
       groups: [
         {
           section: 'Main',
           items: [
-            { id: 'hub', label: 'Hub', icon: 'home' },
+            { id: 'overview', label: 'Overview', icon: 'home' },
             { id: 'logs', label: 'Logs', icon: 'logs', status: 'up', badge: 3 },
           ],
         },
@@ -25,7 +25,7 @@ export const sidebar: ComponentDoc = {
   storyId: 'components-sidebar--default',
   usage: `<script>
   import { Sidebar } from 'dssoca';
-  let active = $state('hub');
+  let active = $state('overview');
   let collapsed = $state(false);
 </script>
 
@@ -36,7 +36,7 @@ export const sidebar: ComponentDoc = {
   onToggleCollapsed={(c) => (collapsed = c)}
 />`,
   props: [
-    { name: 'active', type: 'string', default: "'hub'", desc: 'Active item id.' },
+    { name: 'active', type: 'string', default: "'overview'", desc: 'Active item id.' },
     {
       name: 'groups',
       type: 'SideGroup[]',
@@ -57,5 +57,5 @@ export const sidebar: ComponentDoc = {
     SIZE_PROP,
   ],
   notes:
-    'Exports the `SideItem`, `SideGroup`, and `SideStatus` types from `dssoca`. `SideItem` gains `href`, `external` (off-site `href`: new tab, safe `rel`, external glyph, announced — the docs nav uses it for the Inspirations site), `badge`, optional `icon` (omit for a text-only item), and one level of nested `children`. The rail stretches to fill its host container’s height (`min-height: 100%`), so the border/background span the full screen or column; it still grows past the viewport when the nav is long. A degraded/down `status` is never colour-only: next to the dot a visually hidden word (", degraded" / ", down") joins the item name, and in the collapsed rail it is folded into the `aria-label`. A parent with `children` is a disclosure button (`aria-expanded` / `aria-controls`); it opens by itself when a child is the active item, and while it is closed its children are really hidden (`hidden`, `display: none`): out of the tab order and the accessibility tree. Section and sub-panel ids are prefixed with a per-instance `$props.id()`, so several Sidebars can share a page. Borders, indents and the disclosure caret use logical properties, so the rail mirrors under `dir="rtl"`.',
+    'Exports the `SideItem`, `SideGroup`, and `SideStatus` types from `dssoca`. `SideItem` gains `href`, `external` (off-site `href`: new tab, safe `rel`, external glyph, announced — the docs nav uses it for the Inspirations site), `badge`, optional `icon` (omit for a text-only item), and one level of nested `children`. The rail stretches to fill its host container’s height (`min-height: 100%`), so the border/background span the full screen or column; it still grows past the viewport when the nav is long. A degraded/down `status` is never colour-only: next to the dot a visually hidden word (", degraded" / ", down") joins the item name, and in the collapsed rail it is folded into the `aria-label`. A parent with `children` is a disclosure button (`aria-expanded` / `aria-controls`); it opens by itself when a child is the active item, and while it is closed its children are really hidden (`hidden`, `display: none`): out of the tab order and the accessibility tree. Section and sub-panel ids are prefixed with a per-instance `$props.id()`, so several Sidebars can share a page. The disclosure caret is the shared `Icon` `chevron`, pointing inline-end while closed and down when open. Borders, indents and the caret use logical properties, so the rail mirrors under `dir="rtl"`.',
 }

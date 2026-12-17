@@ -165,7 +165,7 @@
 
 <div class="gallery">
   <section>
-    <h3>terminal palette <small>({currentTheme()} theme)</small></h3>
+    <h2>terminal palette <small>({currentTheme()} theme)</small></h2>
     <p class="hint">
       The 16 ANSI slots plus <code>bg</code>/<code>fg</code>/<code>accent</code> — the root layer
       every other color token derives from. Values shown are the <strong>{currentTheme()}</strong>
@@ -198,7 +198,7 @@
 
   {#each colorGroups as group (group.title)}
     <section>
-      <h3>{group.title}</h3>
+      <h2>{group.title}</h2>
       <div class="swatches">
         {#each group.tokens as token (token)}
           <div class="swatch">
@@ -214,7 +214,7 @@
   {/each}
 
   <section>
-    <h3>type scale</h3>
+    <h2>type scale</h2>
     <div class="rows">
       {#each typeScale as token (token)}
         <div class="row">
@@ -227,7 +227,7 @@
   </section>
 
   <section>
-    <h3>spacing scale</h3>
+    <h2>spacing scale</h2>
     <div class="rows">
       {#each spacing as token (token)}
         <div class="row">
@@ -240,7 +240,7 @@
   </section>
 
   <section>
-    <h3>size axis <small>(changes with data-size-variant)</small></h3>
+    <h2>size axis <small>(changes with data-size-variant)</small></h2>
     <div class="rows">
       {#each sizeAxis as token (token)}
         <div class="row">
@@ -259,7 +259,8 @@
     flex-direction: column;
     gap: var(--ss-block-gap);
   }
-  h3 {
+  // h2 in the outline (the page's sections), set at the h3 size.
+  h2 {
     font-family: var(--ss-font-subhead);
     font-size: var(--ss-size-h3);
     color: var(--ss-fg-shine);
@@ -282,12 +283,12 @@
     font-size: var(--ss-size-sm);
     color: var(--ss-fg-muted);
     margin: 0 0 var(--ss-s-3);
-    max-width: 70ch;
 
     code {
       font-family: var(--ss-font-mono);
       color: var(--ss-fg);
-      background: var(--ss-code-overlay);
+      background: var(--ss-bg-elev);
+      border: 1px solid var(--ss-line);
       padding: 0 var(--ss-s-1);
     }
   }
@@ -306,15 +307,14 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+  // The resolved value is the point of the swatch: wrap it, never clip it.
   .term-wide .meta,
   .term-grid .meta {
-    overflow: hidden;
+    min-inline-size: 0;
 
     code {
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
       display: block;
+      overflow-wrap: anywhere;
     }
   }
   .swatch {
@@ -326,7 +326,7 @@
   }
   .chip {
     height: 56px;
-    border-bottom: 1px solid var(--ss-line);
+    border-block-end: 1px solid var(--ss-line);
   }
   .meta {
     display: flex;
@@ -344,10 +344,10 @@
     align-items: center;
     gap: var(--ss-gap);
     padding: var(--ss-s-2) var(--ss-s-3);
-    border-bottom: 1px solid var(--ss-line);
+    border-block-end: 1px solid var(--ss-line);
 
     &:last-child {
-      border-bottom: none;
+      border-block-end: none;
     }
   }
   .sample {
@@ -359,22 +359,37 @@
   }
   .bar {
     display: inline-block;
+    max-inline-size: 40%; // a phone keeps the row on screen; values stay in the text
     height: 12px;
     background: var(--ss-primary);
     flex: none;
   }
+  // Token names and values are labels here, not inline-code chips: reset
+  // theme.css's chip background so the text sits on the swatch surface.
   code {
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-xs);
+    background: none;
+    border: 0;
+    padding: 0;
   }
   .tok {
     color: var(--ss-fg);
   }
   .resolved {
-    color: var(--ss-fg-faint);
-    margin-left: auto;
+    color: var(--ss-fg-muted);
+    margin-inline-start: auto;
+    overflow-wrap: anywhere;
   }
   .row .tok {
-    min-width: 180px;
+    min-inline-size: 180px;
+  }
+  @media (max-width: 560px) {
+    .row {
+      flex-wrap: wrap;
+    }
+    .row .tok {
+      min-inline-size: 0;
+    }
   }
 </style>

@@ -141,19 +141,22 @@
         content: '';
         position: absolute;
         inset-inline: 0;
+        // Drawn 2px tall and scaled to 1px at rest, so the thickening on hover is
+        // a transform (compositor-only) instead of an animated `height`.
         bottom: -1px;
-        height: 1px;
+        height: 2px;
         background: var(--ss-primary);
-        transform: scaleX(1);
+        transform: scaleY(0.5);
+        transform-origin: bottom;
         transition:
-          height var(--ss-dur-fast) var(--ss-ease),
+          transform var(--ss-dur-fast) var(--ss-ease),
           box-shadow var(--ss-dur-slow) var(--ss-ease);
       }
     }
 
     &:hover .label::after,
     &:focus-visible .label::after {
-      height: 2px;
+      transform: scaleY(1);
       box-shadow: var(--ss-shadow-glow);
     }
 

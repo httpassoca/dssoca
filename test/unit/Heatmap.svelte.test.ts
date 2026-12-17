@@ -215,3 +215,20 @@ describe('Heatmap — accessibility', () => {
     expect(await axe(container, axeOpts)).toHaveNoViolations()
   })
 })
+
+describe('Heatmap row gutter (unslop pass)', () => {
+  it('grows the row-header gutter so a long row label is not cut off', () => {
+    const name = 'A rather long row label'
+    const { container } = render(Heatmap, {
+      rows: [name, 'B'],
+      columns: ['x', 'y'],
+      values: [
+        [1, 2],
+        [3, 4],
+      ],
+    })
+    const head = container.querySelector('text.header.row')!
+    // right-aligned at x; ≈7 units per glyph must fit left of it
+    expect(Number(head.getAttribute('x'))).toBeGreaterThanOrEqual(name.length * 7)
+  })
+})

@@ -94,10 +94,10 @@ Derivations shown for dark; light overrides only where the recipe differs
 | `--ss-success(-soft)`  | `var(--ss-accent)` / `var(--ss-primary-soft)`                    | no                       |
 | `--ss-code-bg`         | `color-mix(in oklab, var(--ss-bg) 65%, var(--ss-black))`         | bg 92% + black           |
 | `--ss-code-fg`         | `var(--ss-fg)`                                                   | no                       |
-| `--ss-code-string`     | `var(--ss-green)`                                                | no                       |
-| `--ss-code-number`     | `var(--ss-yellow)`                                               | no                       |
-| `--ss-code-keyword`    | `var(--ss-magenta)`                                              | no                       |
-| `--ss-code-func`       | `var(--ss-blue)`                                                 | no                       |
+| `--ss-code-string`     | `var(--ss-green)`                                                | green 85% + black        |
+| `--ss-code-number`     | `var(--ss-yellow)`                                               | yellow 85% + black       |
+| `--ss-code-keyword`    | `var(--ss-magenta)`                                              | magenta 85% + black      |
+| `--ss-code-func`       | `var(--ss-blue)`                                                 | blue 85% + black         |
 | `--ss-code-comment`    | `var(--ss-bright-black)`                                         | no                       |
 | `--ss-log-*`           | aliases of the code/status tokens (unchanged)                    | no                       |
 | `--ss-selection-bg/fg` | `var(--ss-accent)` / `var(--ss-fg-on-primary)`                   | no                       |
@@ -108,7 +108,9 @@ Badge tone → slot mapping (DS-0119 tones): `brand`→blue, `neutral`→extreme
 neutral washes + `--ss-line`, `positive`→accent (matches `--ss-success`),
 `caution`→yellow, `critical`→red, `info`→cyan. Each `-fg` is a text slot the
 generator AA-solved; on light, `positive-fg`/`critical-fg` use the deeper
-`-hover` mixes.
+`-hover` mixes and `brand-fg`/`info-fg` deepen their slot the same way
+(`color-mix(in oklab, var(--ss-blue|cyan) 85%, black)`): the bare slots sit at
+~4.5:1 on the bare bg and fell to ~4.0:1 on their own wash (now ≥5.5:1).
 
 ### Deprecated aliases (removed next minor)
 
@@ -288,7 +290,7 @@ Image also defines size-invariant tokens under `:root` (theme-aware where noted)
 
 ### Component size tokens (`DS-0079`)
 
-Adoption-gap components from the passoca migration. Same per-component-partial
+Adoption-gap components. Same per-component-partial
 pattern as `DS-0043` (`src/styles/components/`, joined by `_index.scss`).
 
 **Heading** (`--ss-heading-*`)
@@ -442,7 +444,7 @@ disabled in-component under reduced motion.)
 ## Legacy `.hs-*` typography classes — DEPRECATED
 
 `src/styles/_base.scss` still ships the pre-rename typography helper classes
-from the `hubssoca` era: `.hs-display`, `.hs-h1`, `.hs-h2`, `.hs-h3`, `.hs-p`,
+kept for older markup: `.hs-display`, `.hs-h1`, `.hs-h2`, `.hs-h3`, `.hs-p`,
 `.hs-sm`, `.hs-caption`, `.hs-link`, `.hs-no-underline`, `.hs-mono`. They are
 **deprecated** — kept only so existing markup doesn't break (removing or
 renaming them to `.ss-*` is a breaking change; the `hs-` prefix violates the

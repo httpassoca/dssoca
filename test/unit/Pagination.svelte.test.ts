@@ -181,4 +181,9 @@ describe('Pagination', () => {
       expect(style).not.toMatch(/scaleX\(-1\)|rotate\(180deg\)/)
     })
   })
+
+  it('rescales with the size axis: cell text reads --ss-control-font, not a fixed rem', () => {
+    expect(style).toMatch(/var\(--ss-pagination-font, var\(--ss-control-font\)\)/)
+    expect(style).not.toMatch(/0\.875rem|\b1rem\b/)
+  })
 })

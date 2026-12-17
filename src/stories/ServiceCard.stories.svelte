@@ -31,7 +31,7 @@
     },
     args: {
       name: 'movies-api',
-      host: 'movies.home',
+      host: 'movies.example.com',
       status: 'up',
       latency: '4ms',
       spark: [4, 8, 6, 10, 7, 12, 9, 14, 11, 16, 13, 10, 12],
@@ -40,13 +40,16 @@
   })
 </script>
 
-<Story name="Up" args={{ name: 'movies-api', host: 'movies.home', status: 'up', latency: '4ms' }} />
+<Story
+  name="Up"
+  args={{ name: 'movies-api', host: 'movies.example.com', status: 'up', latency: '4ms' }}
+/>
 
 <Story
   name="Degraded"
   args={{
     name: 'notes-api',
-    host: 'notes.home',
+    host: 'notes.example.com',
     status: 'deg',
     latency: '320ms',
     spark: [14, 10, 12, 8, 6, 4, 7, 5, 3, 6, 4, 2, 5],
@@ -57,7 +60,7 @@
   name="Down"
   args={{
     name: 'tasks-api',
-    host: 'tasks.home',
+    host: 'tasks.example.com',
     status: 'down',
     latency: '—',
     spark: [10, 8, 6, 4, 2, 1, 0, 0, 0, 0, 0, 0, 0],
@@ -70,7 +73,7 @@
   name="Maintenance"
   args={{
     name: 'grafana',
-    host: 'grafana.home',
+    host: 'grafana.example.com',
     status: 'maint',
     latency: '—',
     spark: [8, 8, 8, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8],
@@ -79,7 +82,13 @@
 
 <Story
   name="Link"
-  args={{ name: 'movies-api', host: 'movies.home', status: 'up', latency: '4ms', href: '#movies' }}
+  args={{
+    name: 'movies-api',
+    host: 'movies.example.com',
+    status: 'up',
+    latency: '4ms',
+    href: '#movies',
+  }}
 />
 
 <Story
@@ -93,7 +102,7 @@
   }}
 />
 
-<Story name="No Spark Data" args={{ name: 'backup', host: 'nas.home', spark: [] }} />
+<Story name="No Spark Data" args={{ name: 'backup', host: 'nas.example.com', spark: [] }} />
 
 <Story name="Loading" args={{ loading: true }} />
 
@@ -101,7 +110,7 @@
   name="Disabled"
   args={{
     name: 'archive',
-    host: 'archive.home',
+    host: 'archive.example.com',
     status: 'maint',
     latency: '—',
     disabled: true,
@@ -113,7 +122,7 @@
   name="With Timestamp"
   args={{
     name: 'movies-api',
-    host: 'movies.home',
+    host: 'movies.example.com',
     status: 'up',
     latency: '4ms',
     updatedAt: new Date(Date.now() - 42_000),

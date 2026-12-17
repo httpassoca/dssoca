@@ -290,3 +290,23 @@
 .stg-row > .ss-btn {
   flex: none;
 }
+
+/* Phone: card heads and feet wrap as whole groups. The status badge drops under the title, and
+   the actions keep whole button labels, pushed to the end, instead of breaking word by word. */
+@media (max-width: 520px) {
+  .stg-section .ss-card > .head,
+  .stg-section .ss-card > .foot {
+    flex-wrap: wrap;
+  }
+  .stg-section .ss-card > .head > .actions {
+    flex-wrap: wrap;
+  }
+  .stg-actions {
+    margin-inline-start: auto;
+  }
+  .stg-actions .ss-btn,
+  .stg-section .ss-card > .head .ss-btn,
+  .stg-section .ss-card > .head .ss-badge {
+    white-space: nowrap;
+  }
+}

@@ -60,7 +60,7 @@
     {
       section: 'platform',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'up' },
         { id: 'caddy', label: 'Caddy', icon: 'settings', status: 'up' },
       ],
@@ -76,7 +76,7 @@
   ]
 
   let {
-    active = 'hub',
+    active = 'dashboard',
     onSelect,
     groups = DEFAULT_GROUPS,
     size,
@@ -179,7 +179,9 @@
                 <span class="badge">{item.badge}</span>
               {/if}
               {@render statusDot(item.status)}
-              <span class="caret {open ? 'open' : ''}" aria-hidden="true"></span>
+              <span class="caret {open ? 'open' : ''}" aria-hidden="true"
+                ><Icon name="chevron" size="xs" /></span
+              >
             </button>
             <ul class="sublist" id={panelId} aria-label={item.label} hidden={!open}>
               {#each item.children as child}
@@ -341,7 +343,7 @@
       cursor: pointer;
       color: var(--ss-fg-faint);
       padding: var(--ss-row-py) var(--ss-row-px);
-      margin-bottom: var(--ss-s-1);
+      margin-block-end: var(--ss-s-1);
       transition: color var(--ss-dur-fast) var(--ss-ease);
       &:hover {
         color: var(--ss-fg);
@@ -373,7 +375,10 @@
       text-align: start;
       text-decoration: none;
       box-sizing: border-box;
-      transition: all var(--ss-dur-fast) var(--ss-ease);
+      transition:
+        color var(--ss-dur-fast) var(--ss-ease),
+        background var(--ss-dur-fast) var(--ss-ease),
+        border-color var(--ss-dur-fast) var(--ss-ease);
 
       &:hover {
         color: var(--ss-fg);
@@ -438,21 +443,21 @@
         }
       }
 
+      // Disclosure caret: the shared Icon `chevron` (DS-0110 — no CSS-border shapes). The glyph
+      // points down; the wrapper turns it to point inline-end while closed (leftwards in RTL).
       .caret {
         flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         margin-inline-start: var(--ss-s-1);
-        width: 0;
-        height: 0;
-        border-inline-start: 4px solid currentColor;
-        border-top: 3px solid transparent;
-        border-bottom: 3px solid transparent;
+        transform: rotate(-90deg);
         transition: transform var(--ss-dur-fast) var(--ss-ease);
-        &.open {
+        &:dir(rtl) {
           transform: rotate(90deg);
         }
-        // The caret points inline-end (leftwards in RTL), so it turns the other way to point down.
-        &.open:dir(rtl) {
-          transform: rotate(-90deg);
+        &.open {
+          transform: none;
         }
       }
       .badge + .caret,

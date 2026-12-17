@@ -1317,12 +1317,13 @@
     <nav class="ss-bottom-nav" aria-label="Mobile">
       <ul class="list">
         <li class="row">
-          <a class="tab active" href="#inbox" aria-current="page" aria-label="Inbox, 3">
+          <a class="tab active" href="#inbox" aria-current="page">
             <span class="glyph">
               <span data-ss-icon="home" data-size="md"></span>
               <span class="badge" aria-hidden="true">3</span>
             </span>
             <span class="label">Inbox</span>
+            <span class="sr-only">, 3</span>
           </a>
         </li>
         <li class="row">
@@ -1437,9 +1438,9 @@
         <p class="sr-only" role="status"></p>
         <div class="results">
           <ul id="search-listbox" class="listbox" role="listbox" aria-label="Search mail">
-            <li class="group" role="group" aria-label="Messages">
+            <li class="group" role="presentation">
               <span class="group-label" aria-hidden="true">Messages</span>
-              <ul role="presentation">
+              <ul role="group" aria-label="Messages">
                 <li role="presentation">
                   <button
                     id="search-opt-0"
@@ -1468,9 +1469,9 @@
                 </li>
               </ul>
             </li>
-            <li class="group" role="group" aria-label="Actions">
+            <li class="group" role="presentation">
               <span class="group-label" aria-hidden="true">Actions</span>
-              <ul role="presentation">
+              <ul role="group" aria-label="Actions">
                 <li role="presentation">
                   <button
                     id="search-opt-2"

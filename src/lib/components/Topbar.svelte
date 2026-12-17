@@ -57,7 +57,7 @@
     userMenu?: Snippet
     /** Custom brand mark + name; defaults to the built-in logo. */
     brand?: Snippet
-    /** Right-aligned stat segments; defaults to the built-in homelab stats. Pass `[]` to remove. */
+    /** Right-aligned stat segments; defaults to the built-in sample stats. Pass `[]` to remove. */
     stats?: Stat[]
     /** Services status segment: `true` keeps the built-in 6/7 demo summary,
      *  `{ up, total }` renders real numbers, `false` removes the segment. */
@@ -84,7 +84,7 @@
 
   let {
     active = 'overview',
-    user = 'admin@hub.home',
+    user = 'admin@example.com',
     tabs = ['overview', 'services', 'logs', 'shell'],
     onTab,
     onCommand,
@@ -197,7 +197,7 @@
           d="M51.5 0L0 89H103L51.5 0ZM23.8643 80.151H87.6468L71.6884 52.5724L23.8643 80.151ZM65.5911 42.0354L60.7383 33.649L46.1956 42.0354H65.5911ZM56.14 25.7024L51.5 17.6837L42.2125 33.7339L56.14 25.7024ZM32.0977 51.2138L20.2949 71.6111L55.6656 51.2138H32.0977Z"
         />
       </svg>
-      <span class="nm">hubssoca</span>
+      <span class="nm">dssoca</span>
     {/if}
   </div>
 
@@ -353,6 +353,19 @@
     button.seg.right {
       border-inline-start: 1px solid var(--ss-line);
     }
+    // The user control is the one right-hand segment that may shrink, so a long user
+    // label (or a wide `userMenu`) gives way on a narrow screen instead of pushing the
+    // bar past the viewport. The built-in button clips its label; a `userMenu` slot is
+    // not clipped (its panel would be), it only stops reserving its full width.
+    .user-btn,
+    .user-slot {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .user-btn {
+      overflow: hidden;
+      white-space: nowrap;
+    }
 
     .logo {
       color: var(--ss-fg);
@@ -391,7 +404,10 @@
         border-block: 0;
         border-inline-start: 0;
         text-decoration: none;
-        transition: all var(--ss-dur-fast) var(--ss-ease);
+        transition:
+          color var(--ss-dur-fast) var(--ss-ease),
+          background var(--ss-dur-fast) var(--ss-ease),
+          box-shadow var(--ss-dur-fast) var(--ss-ease);
 
         &:hover {
           color: var(--ss-fg);
@@ -399,7 +415,7 @@
         }
         .n {
           color: var(--ss-fg-faint);
-          margin-inline-end: 6px;
+          margin-inline-end: var(--ss-gap-xs);
         }
         &.active {
           color: var(--ss-fg);
@@ -423,9 +439,9 @@
     .stat {
       font-variant-numeric: tabular-nums;
       // DS-0068: 4px = --ss-s-1. The remaining hardcoded px in this block
-      // (6px dot, 6px tab-number margin, 2px clock separators) have no
-      // matching --ss-s-*/--ss-gap-* value at md and stay literal rather
-      // than inventing new tokens.
+      // (6px dot, 2px clock separators) have no matching --ss-s-*/--ss-gap-*
+      // value at md and stay literal rather than inventing new tokens; the tab
+      // number's margin reads --ss-gap-xs (6px at md) so it rescales.
       .k {
         color: var(--ss-fg-faint);
         margin-inline-end: var(--ss-s-1);
@@ -439,7 +455,7 @@
       font-variant-numeric: tabular-nums;
       .sep {
         color: var(--ss-fg-faint);
-        margin: 0 2px;
+        margin-inline: 2px;
       }
     }
     // The ⌘K chip renders through <Kbd> (DS-0139); the wrapper only keeps the
@@ -473,6 +489,14 @@
     @media (max-width: $bp-tabs-collapse) {
       .ws {
         display: none;
+      }
+      // The clock is read-only chrome (phones show their own): it goes with the strip,
+      // so the brand, services, command and user controls fit a phone-width bar.
+      .clock {
+        display: none;
+      }
+      .seg {
+        padding-inline: var(--ss-gap-sm);
       }
     }
   }

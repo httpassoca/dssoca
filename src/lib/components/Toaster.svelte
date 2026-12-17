@@ -396,6 +396,8 @@
       font-size: var(--ss-ui-sm);
       line-height: 1;
       padding: var(--ss-s-1) var(--ss-s-2);
+      // ≥24px hit target (WCAG 2.5.8) — 12px text + 4px padding alone is ~22px.
+      min-block-size: var(--ss-s-6);
 
       &:hover {
         background: var(--ss-hover);

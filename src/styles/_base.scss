@@ -43,8 +43,8 @@ h1.hs-display {
 .hs-display > span::before {
   content: '';
   position: absolute;
-  left: -2%;
-  right: -8%;
+  inset-inline-start: -2%;
+  inset-inline-end: -8%;
   top: 70%;
   height: 20%;
   background: var(--ss-primary);

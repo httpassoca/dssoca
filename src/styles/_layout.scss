@@ -7,7 +7,9 @@
 // ---------- hub shell ----------
 .ss-app {
   display: grid;
-  grid-template-columns: var(--ss-shell-side-w) 1fr;
+  // minmax(0, 1fr): the content column may shrink below its min-content width, so a long
+  // topbar or a wide table scrolls inside .ss-main instead of widening the whole shell.
+  grid-template-columns: var(--ss-shell-side-w) minmax(0, 1fr);
   grid-template-rows: var(--ss-shell-top-h) 1fr;
   min-height: 100vh;
 }
@@ -22,8 +24,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: var(--ss-block-gap);
-  gap: 24px;
+  margin-block-end: var(--ss-block-gap);
+  gap: var(--ss-s-6);
 
   h1 {
     font-family: var(--ss-font-display);
@@ -39,8 +41,8 @@
       &::before {
         content: '';
         position: absolute;
-        left: -2%;
-        right: -6%;
+        inset-inline-start: -2%;
+        inset-inline-end: -6%;
         top: 70%;
         height: 22%;
         background: var(--ss-primary);
@@ -53,28 +55,54 @@
   .sub {
     color: var(--ss-fg-muted);
     font-size: var(--ss-ui-md);
-    margin-top: 6px;
+    margin-block-start: 6px;
     font-family: var(--ss-font-mono);
   }
 }
 
 // ---------- grids ----------
+// minmax(0, …) tracks so long content can't blow a column out. The grids step down at
+// narrow viewports (six KPI tiles don't fit a laptop, two columns don't fit a phone);
+// a consumer's own, more specific grid rules still win.
 .ss-metrics {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--ss-gap);
-  margin-bottom: var(--ss-block-gap);
+  margin-block-end: var(--ss-block-gap);
 }
 .ss-grid-2 {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: var(--ss-gap);
-  margin-bottom: var(--ss-gap);
+  margin-block-end: var(--ss-gap);
 }
 .ss-svc-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ss-gap-sm);
+}
+
+@media (max-width: 1200px) {
+  .ss-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ss-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ss-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ss-svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ss-pageHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ss-gap-sm);
+  }
 }
 
 // ---------- login screen ----------
@@ -86,15 +114,17 @@
   background: var(--ss-bg);
   position: relative;
   overflow: hidden;
+  padding: var(--ss-s-4);
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
+    // Scanlines in the theme's own ink (a fixed white wash vanished on the light theme).
     background-image: repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.015) 0,
-      rgba(255, 255, 255, 0.015) 1px,
+      color-mix(in srgb, var(--ss-fg) 1.5%, transparent) 0,
+      color-mix(in srgb, var(--ss-fg) 1.5%, transparent) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -102,7 +132,8 @@
   }
 }
 .ss-login-card {
-  width: 380px;
+  // Fluid below 380px + padding so a phone (320px) never scrolls sideways.
+  inline-size: min(380px, 100%);
   padding: var(--ss-s-8);
   border: 1px solid var(--ss-line);
   background: var(--ss-bg-elev);
@@ -131,22 +162,23 @@
   .sub {
     color: var(--ss-fg-muted);
     font-size: 13px;
-    margin-top: -10px;
+    margin-block-start: -10px;
   }
   .footer {
     font-family: var(--ss-font-mono);
-    font-size: 10px;
+    // Was a fixed 10px; the secondary-chrome token keeps it ≥10.5px and on the size axis.
+    font-size: var(--ss-ui-sm);
     color: var(--ss-fg-faint);
     text-align: center;
-    margin-top: 6px;
+    margin-block-start: 6px;
   }
 }
 
 // ---------- footer ----------
 .ss-footer {
-  margin-top: var(--ss-s-3);
-  padding-top: var(--ss-s-2);
-  border-top: 1px solid var(--ss-line);
+  margin-block-start: var(--ss-s-3);
+  padding-block-start: var(--ss-s-2);
+  border-block-start: 1px solid var(--ss-line);
   display: flex;
   justify-content: space-between;
   font-family: var(--ss-font-mono);

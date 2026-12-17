@@ -15,6 +15,30 @@ describe('Sidebar — fills its container height', () => {
   })
 })
 
+describe('Sidebar — polish (unslop pass)', () => {
+  const source = readFileSync(resolve(process.cwd(), 'src/lib/components/Sidebar.svelte'), 'utf8')
+  const code = source.replace(/\/\/[^\n]*/g, '')
+
+  it('names the transitioned properties instead of `transition: all`', () => {
+    expect(code).not.toMatch(/transition:\s*all\b/)
+  })
+
+  it('draws the disclosure caret with the shared Icon chevron (no CSS-border triangle)', () => {
+    const { container } = render(Sidebar, {
+      groups: [
+        {
+          section: 's',
+          items: [{ id: 'media', label: 'Media', children: [{ id: 'm', label: 'Movies' }] }],
+        },
+      ],
+    })
+    const caret = container.querySelector('.item.disclosure .caret')!
+    expect(caret).toHaveAttribute('aria-hidden', 'true')
+    expect(caret.querySelector('svg.ss-icon')).not.toBeNull()
+    expect(code).not.toMatch(/border-top:\s*3px solid transparent/)
+  })
+})
+
 describe('Sidebar — a closed disclosure is really hidden', () => {
   // jsdom applies no scoped styles, so lock the rule at source: `.sublist` sets
   // `display: flex`, which outranks the UA's `[hidden] { display: none }`. Without
@@ -54,7 +78,7 @@ describe('Sidebar', () => {
   it('renders all default items as labelled entries', () => {
     const { container } = render(Sidebar, {})
     const labels = Array.from(container.querySelectorAll('.item .label')).map((s) => s.textContent)
-    expect(labels).toEqual(['Hub', 'Auth', 'Caddy', 'Movies', 'Notes', 'Tasks'])
+    expect(labels).toEqual(['Dashboard', 'Auth', 'Caddy', 'Movies', 'Notes', 'Tasks'])
   })
 
   it('renders an Icon svg inside each item', () => {
@@ -72,10 +96,10 @@ describe('Sidebar', () => {
     expect(item?.querySelector('svg')).toBeNull()
   })
 
-  it('marks the active item (default hub) with aria-current=page', () => {
+  it('marks the active item (default dashboard) with aria-current=page', () => {
     const { container } = render(Sidebar, {})
     const active = container.querySelector('.item.active')
-    expect(active).toHaveTextContent('Hub')
+    expect(active).toHaveTextContent('Dashboard')
     expect(active).toHaveAttribute('aria-current', 'page')
   })
 
@@ -112,7 +136,7 @@ describe('Sidebar', () => {
     const { container } = render(Sidebar, { onSelect })
     const first = container.querySelector<HTMLElement>('.item')!
     await fireEvent.keyDown(first, { key: 'Enter' })
-    expect(onSelect).toHaveBeenCalledWith('hub')
+    expect(onSelect).toHaveBeenCalledWith('dashboard')
   })
 
   it('adds a warn/err dot class for degraded/down statuses', () => {
@@ -232,16 +256,21 @@ describe('Sidebar', () => {
   it('sets data-collapsed and exposes the label via aria-label when collapsed', () => {
     const { container } = render(Sidebar, {
       collapsed: true,
-      groups: [{ section: 's', items: [{ id: 'hub', label: 'Hub', icon: 'grid', status: 'up' }] }],
+      groups: [
+        {
+          section: 's',
+          items: [{ id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' }],
+        },
+      ],
     })
     expect(container.querySelector('nav.ss-side')).toHaveAttribute('data-collapsed')
     const item = container.querySelector('.item')!
-    expect(item).toHaveAttribute('aria-label', 'Hub')
+    expect(item).toHaveAttribute('aria-label', 'Dashboard')
   })
 
   it('omits the aria-label when not collapsed', () => {
     const { container } = render(Sidebar, {
-      groups: [{ section: 's', items: [{ id: 'hub', label: 'Hub', icon: 'grid' }] }],
+      groups: [{ section: 's', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'grid' }] }],
     })
     expect(container.querySelector('.item')).not.toHaveAttribute('aria-label')
   })
@@ -488,6 +517,7 @@ describe('Sidebar — Front-End Checklist fixes (DS-0181)', () => {
     expect(style).not.toMatch(/(margin|padding|border)-(left|right)\b/)
     expect(style).not.toMatch(/text-align:\s*(left|right)/)
     expect(style).toMatch(/border-inline-end:\s*1px solid var\(--ss-line\)/)
-    expect(style).toMatch(/\.open:dir\(rtl\)/)
+    // The closed caret points inline-end: it turns the other way under RTL.
+    expect(style).toMatch(/\.caret\s*\{[\s\S]*?&:dir\(rtl\)\s*\{\s*transform:\s*rotate\(90deg\)/)
   })
 })

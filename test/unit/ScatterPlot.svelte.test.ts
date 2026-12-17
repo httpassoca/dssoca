@@ -181,3 +181,47 @@ describe('ScatterPlot — accessibility', () => {
     expect(await axe(container, axeOpts)).toHaveNoViolations()
   })
 })
+
+describe('ScatterPlot colour + label geometry (unslop pass)', () => {
+  const pts: ScatterPoint[] = [
+    { label: 'Ana', x: 1, y: 1 },
+    { label: 'Bruno', x: 2, y: 3 },
+    { label: 'Caio', x: 3, y: 2, color: 'var(--ss-blue)' },
+  ]
+
+  it('gives uncoloured points one shared hue instead of cycling the palette by index', () => {
+    const { container } = render(ScatterPlot, { points: pts })
+    const fills = [...container.querySelectorAll<SVGElement>('circle.point')].map((c) =>
+      c.getAttribute('style'),
+    )
+    expect(fills[0]).toBe(fills[1])
+    expect(fills[0]).toContain('var(--ss-accent)')
+    // an explicit colour still wins
+    expect(fills[2]).toContain('var(--ss-blue)')
+  })
+
+  it('flips a label to the left of its dot when it would run off the right edge', () => {
+    const { container } = render(ScatterPlot, {
+      points: [
+        { label: 'left', x: 0, y: 0 },
+        { label: 'a-long-label-at-the-edge', x: 10, y: 5 },
+      ],
+      xDomain: [0, 10],
+    })
+    const labels = [...container.querySelectorAll('text.point-label')]
+    expect(labels[0]).toHaveAttribute('text-anchor', 'start')
+    expect(labels[1]).toHaveAttribute('text-anchor', 'end')
+  })
+
+  it('widens the left gutter for long tick labels so the y caption never overlaps them', () => {
+    const { container } = render(ScatterPlot, {
+      points: pts,
+      yLabel: 'Score',
+      yFormat: (y: number) => `${y.toFixed(2)} points`,
+    })
+    const g = container.querySelector('svg > g')!
+    const left = Number(/translate\(([\d.]+)/.exec(g.getAttribute('transform')!)![1])
+    // "1.00 points" = 11 glyphs ≈ 77 units, + caption room
+    expect(left).toBeGreaterThan(90)
+  })
+})

@@ -16,10 +16,10 @@ import {
 
 const all = new Set<LogStreamLevel>(LOG_LEVELS)
 const lines: LogStreamLine[] = [
-  { t: '12:00:01', lvl: 'info', svc: '[hub]', msg: 'session refresh' },
+  { t: '12:00:01', lvl: 'info', svc: '[web]', msg: 'session refresh' },
   { t: '12:00:02', lvl: 'warn', svc: '[caddy]', msg: 'tls renewing' },
   { lvl: 'err', msg: 'EADDRINUSE :3004' },
-  { t: '12:00:04', lvl: 'ok', svc: '[hub]', msg: 'GET /api — 8ms' },
+  { t: '12:00:04', lvl: 'ok', svc: '[web]', msg: 'GET /api — 8ms' },
 ]
 
 describe('core/log-stream — levels', () => {
@@ -60,7 +60,7 @@ describe('core/log-stream — filtering', () => {
   it('matches the text case-insensitively against time, level, service and message', () => {
     const find = (query: string) => filterLogLines(lines, { levels: all, query }).map((l) => l.msg)
     expect(find('TLS')).toEqual(['tls renewing'])
-    expect(find('[hub]')).toEqual(['session refresh', 'GET /api — 8ms'])
+    expect(find('[web]')).toEqual(['session refresh', 'GET /api — 8ms'])
     expect(find('12:00:02')).toEqual(['tls renewing'])
     expect(find('warn')).toEqual(['tls renewing'])
     expect(find('eaddrinuse')).toEqual(['EADDRINUSE :3004'])
@@ -75,12 +75,12 @@ describe('core/log-stream — filtering', () => {
     expect(logLineVisible(lines[0], { levels: all, query: 'session refresh' })).toBe(true)
     expect(logLineVisible(lines[0], { levels: all, query: 'session  refresh' })).toBe(false)
     // The fields are joined with single spaces, so a query can span two of them.
-    expect(logLineVisible(lines[0], { levels: all, query: 'info [hub]' })).toBe(true)
+    expect(logLineVisible(lines[0], { levels: all, query: 'info [web]' })).toBe(true)
   })
 
   it('applies the level chips and the text together', () => {
     const levels = new Set<LogStreamLevel>(['info'])
-    expect(filterLogLines(lines, { levels, query: 'hub' }).map((l) => l.msg)).toEqual([
+    expect(filterLogLines(lines, { levels, query: 'web' }).map((l) => l.msg)).toEqual([
       'session refresh',
     ])
   })
@@ -113,7 +113,7 @@ describe('core/log-stream — follow-tail', () => {
 describe('core/log-stream — copy and empty state', () => {
   it('copies one "time LEVEL service message" row per line', () => {
     expect(logCopyText(lines.slice(0, 2))).toBe(
-      '12:00:01 INFO [hub] session refresh\n12:00:02 WARN [caddy] tls renewing',
+      '12:00:01 INFO [web] session refresh\n12:00:02 WARN [caddy] tls renewing',
     )
   })
 

@@ -38,13 +38,13 @@ describe('core/sidebar — names', () => {
   })
 
   it('the collapsed name keeps label, status, badge and the new-tab hint', () => {
-    expect(sidebarItemName({ id: 'a', label: 'Hub' })).toBe('Hub')
-    expect(sidebarItemName({ id: 'a', label: 'Hub', status: 'up' })).toBe('Hub')
+    expect(sidebarItemName({ id: 'a', label: 'Dashboard' })).toBe('Dashboard')
+    expect(sidebarItemName({ id: 'a', label: 'Dashboard', status: 'up' })).toBe('Dashboard')
     expect(
-      sidebarItemName({ id: 'a', label: 'Hub', status: 'deg', badge: 3, external: true }),
-    ).toBe('Hub, degraded, 3, opens in a new tab')
-    expect(sidebarItemName({ id: 'a', label: 'Hub', status: 'down', badge: 0 })).toBe(
-      'Hub, down, 0',
+      sidebarItemName({ id: 'a', label: 'Dashboard', status: 'deg', badge: 3, external: true }),
+    ).toBe('Dashboard, degraded, 3, opens in a new tab')
+    expect(sidebarItemName({ id: 'a', label: 'Dashboard', status: 'down', badge: 0 })).toBe(
+      'Dashboard, down, 0',
     )
   })
 })
@@ -59,21 +59,21 @@ describe('core/sidebar — active item and disclosures', () => {
   it('a parent is active-within when it or a child is active', () => {
     expect(sidebarActiveWithin(parent, 'media')).toBe(true)
     expect(sidebarActiveWithin(parent, 'music')).toBe(true)
-    expect(sidebarActiveWithin(parent, 'hub')).toBe(false)
-    expect(sidebarActiveWithin({ id: 'x', label: 'X' }, 'hub')).toBe(false)
+    expect(sidebarActiveWithin(parent, 'dashboard')).toBe(false)
+    expect(sidebarActiveWithin({ id: 'x', label: 'X' }, 'dashboard')).toBe(false)
   })
 
   it('a disclosure follows the active item until the user toggles it', () => {
     expect(sidebarDisclosureOpen(parent, 'music', undefined)).toBe(true)
-    expect(sidebarDisclosureOpen(parent, 'hub', undefined)).toBe(false)
+    expect(sidebarDisclosureOpen(parent, 'dashboard', undefined)).toBe(false)
     expect(sidebarDisclosureOpen(parent, 'music', false)).toBe(false)
-    expect(sidebarDisclosureOpen(parent, 'hub', true)).toBe(true)
+    expect(sidebarDisclosureOpen(parent, 'dashboard', true)).toBe(true)
   })
 
   it('a press flips what is currently shown', () => {
     expect(sidebarDisclosurePress(parent, 'music', undefined)).toBe(false)
-    expect(sidebarDisclosurePress(parent, 'hub', undefined)).toBe(true)
-    expect(sidebarDisclosurePress(parent, 'hub', true)).toBe(false)
+    expect(sidebarDisclosurePress(parent, 'dashboard', undefined)).toBe(true)
+    expect(sidebarDisclosurePress(parent, 'dashboard', true)).toBe(false)
     expect(sidebarDisclosurePress(parent, 'music', false)).toBe(true)
   })
 
@@ -108,16 +108,16 @@ describe('core/sidebar — attributes', () => {
   })
 
   it('an item marks the current page and is only force-named in the collapsed rail', () => {
-    const item: SidebarItemLike = { id: 'hub', label: 'Hub', status: 'down' }
-    expect(sidebarItemAttrs(item, 'hub', false)).toEqual({
+    const item: SidebarItemLike = { id: 'dashboard', label: 'Dashboard', status: 'down' }
+    expect(sidebarItemAttrs(item, 'dashboard', false)).toEqual({
       'aria-current': 'page',
       'aria-label': undefined,
       title: undefined,
     })
     expect(sidebarItemAttrs(item, 'other', true)).toEqual({
       'aria-current': undefined,
-      'aria-label': 'Hub, down',
-      title: 'Hub, down',
+      'aria-label': 'Dashboard, down',
+      title: 'Dashboard, down',
     })
   })
 })

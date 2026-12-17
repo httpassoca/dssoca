@@ -1,3 +1,8 @@
+---
+title: "Keyboard"
+description: "Make a dssoca site keyboard-friendly: built-in component behaviour, the shortcut registry and discovery."
+---
+
 <script>
   import { Kbd } from 'dssoca'
 </script>
@@ -325,25 +330,25 @@ A shortcut nobody can find might as well not exist.
 
 The condensed list — run it on every release:
 
-- [ ] **Tab through every screen.** Everything interactive is reachable and operable with the
+- **Tab through every screen.** Everything interactive is reachable and operable with the
       keyboard alone; nothing traps focus (SC 2.1.1, 2.1.2).
-- [ ] **Focus is always visible** — no `outline: none` without a visible replacement; check your
+- **Focus is always visible** — no `outline: none` without a visible replacement; check your
       custom chrome, dssoca's base styles cover the rest (SC 2.4.7).
-- [ ] **Skip link + landmarks** exist (Topbar's, or your own) and the skip target is `<main>`
+- **Skip link + landmarks** exist (Topbar's, or your own) and the skip target is `<main>`
       (SC 2.4.1).
-- [ ] **`scroll-padding-top`** is set if any chrome is sticky — focused elements are never hidden
+- **`scroll-padding-top`** is set if any chrome is sticky — focused elements are never hidden
       under it (SC 2.4.11).
-- [ ] **No shortcut is the only way** to perform its action — each has a clickable equivalent
+- **No shortcut is the only way** to perform its action — each has a clickable equivalent
       (SC 2.1.1).
-- [ ] **Every character-key shortcut** can be turned off (`characterKeys` / `setEnabled`), is
+- **Every character-key shortcut** can be turned off (`characterKeys` / `setEnabled`), is
       remappable (`remap`), or is focus-scoped (SC 2.1.4) — and the settings persist
       (`getOverrides` → storage → `applyOverrides`). `<ShortcutsHelp editable />` ships that
       whole UI.
-- [ ] **Important shortcuts use `mod+` combos** — bare keys die in screen-reader browse mode;
+- **Important shortcuts use `mod+` combos** — bare keys die in screen-reader browse mode;
       no reserved browser combos (the dev warnings are clean).
-- [ ] **ShortcutsHelp is mounted** with a visible trigger, and every registered shortcut carries
+- **ShortcutsHelp is mounted** with a visible trigger, and every registered shortcut carries
       an honest `label` and `group`.
-- [ ] **`aria-keyshortcuts`** on owning controls matches what actually fires — platform-resolved,
+- **`aria-keyshortcuts`** on owning controls matches what actually fires — platform-resolved,
       remap-aware.
-- [ ] **Dialogs behave**: Esc closes, focus returns to the opener, and global shortcuts are inert
+- **Dialogs behave**: Esc closes, focus returns to the opener, and global shortcuts are inert
       while one is open (free with Modal / the registry).

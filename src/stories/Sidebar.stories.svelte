@@ -6,7 +6,7 @@
     {
       section: 'platform',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'up' },
         { id: 'caddy', label: 'Caddy', icon: 'settings', status: 'up' },
       ],
@@ -25,7 +25,7 @@
     {
       section: 'platform',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'deg' },
         { id: 'caddy', label: 'Caddy', icon: 'settings', status: 'down' },
       ],
@@ -45,7 +45,7 @@
     {
       section: 'platform',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'up' },
       ],
     },
@@ -103,7 +103,7 @@
       },
     },
     args: {
-      active: 'hub',
+      active: 'dashboard',
       groups: DEFAULT_GROUPS,
       collapsed: false,
       onSelect: () => {},
@@ -123,20 +123,20 @@
   />
 {/snippet}
 
-<Story name="Default" args={{ active: 'hub', groups: DEFAULT_GROUPS }} />
+<Story name="Default" args={{ active: 'dashboard', groups: DEFAULT_GROUPS }} />
 
 <Story name="Services Active" args={{ active: 'movies', groups: DEFAULT_GROUPS }} />
 
-<Story name="With Status Variants" args={{ active: 'hub', groups: DEGRADED_GROUPS }} />
+<Story name="With Status Variants" args={{ active: 'dashboard', groups: DEGRADED_GROUPS }} />
 
 <!-- Icon-only rail: labels/section text hidden; accessible names persist -->
-<Story name="Collapsed" args={{ active: 'hub', groups: DEFAULT_GROUPS, collapsed: true }} />
+<Story name="Collapsed" args={{ active: 'dashboard', groups: DEFAULT_GROUPS, collapsed: true }} />
 
 <!-- Explicit token size override, independent of the global size axis -->
-<Story name="Compact (sm)" args={{ active: 'hub', groups: DEFAULT_GROUPS, size: 'sm' }} />
+<Story name="Compact (sm)" args={{ active: 'dashboard', groups: DEFAULT_GROUPS, size: 'sm' }} />
 
 <!-- Disclosure group, closed: the children are hidden and out of the tab order -->
-<Story name="Nested (closed)" args={{ active: 'hub', groups: NESTED_GROUPS }} />
+<Story name="Nested (closed)" args={{ active: 'dashboard', groups: NESTED_GROUPS }} />
 
 <!-- Disclosure group auto-expanded because a child is the active item -->
 <Story name="Nested (active child)" args={{ active: 'movies', groups: NESTED_GROUPS }} />

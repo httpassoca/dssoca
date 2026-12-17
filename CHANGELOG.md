@@ -6,6 +6,80 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until `1.0.0`, minor versions
 may include breaking changes (flagged **BREAKING**).
 
+## [0.23.0] — Unslop polish — 2026-12-17
+
+An unslop/impeccable polish pass over every part of the system (`DS-0209`): light-theme contrast,
+focus in forced-colours mode, spoken names that match visible text, and layouts that fit phones.
+No API is removed. Two things can change what you see: `Topbar`'s default brand now reads
+`dssoca` and the sample defaults use neutral names. Plain-HTML users have three small markup
+updates: `BottomNav` tabs, `SearchPalette` group roles and the `FileDrop` zone's
+`aria-labelledby` (details below).
+
+### Fixed
+
+- **Tokens**: the shared semantic aliases (`--ss-fg-faint`, …) are re-declared on
+  `[data-theme='light']`, so a light subtree nested in a dark page no longer inherits dark values.
+  Light-theme `--ss-code-string/number/keyword/func` deepen 85% toward black (≥5.3:1 on
+  `--ss-code-bg`, was ~3.8:1). `theme.css` grids (`.ss-metrics`, `.ss-grid-2`, `.ss-svc-grid`,
+  `.ss-pageHead`) step down on narrow screens and `.ss-login-card` no longer forces sideways
+  scroll at 320px.
+- **`Badge`**: `brand` and `info` text meets AA in the light theme (was 3.95–4.44:1, now ≥5.5:1).
+- **`Input`**, **`Select`**, **`DateField`**, **`NumberField`**, **`Textarea`**: focus draws a
+  solid 2px band (red when invalid) that survives forced-colours mode; the hairline firms up on
+  hover; placeholders are no longer italic.
+- **`DateField`**: the calendar picker icon follows the theme and clears 3:1 (was ~1.6:1).
+- **`Switch`**: the track edge reaches 3:1 so the thumb position reads at rest.
+- **`SegmentedControl`**: the focus ring stays visible in forced-colours mode.
+- **`RadioGroup`**: the group label uses the shared mono field micro-label.
+- **`FileDrop`**: the drop zone's accessible name includes all of its visible text; hover cue;
+  file sizes no longer flip under `dir="rtl"`.
+- **`Button`**, **`ServiceCard`**: transitions name their properties instead of `all`.
+- **`Link`**: the inline underline thickens with a transform instead of animating `height`.
+- **`Image`**: the lightbox caption is readable in the light theme (2.3:1 → 7.6:1) and the page no
+  longer scrolls behind an open lightbox.
+- **`Card`**: an external card's link announces "(opens in a new tab)".
+- **`Heading`**: the accent bar follows reading direction under `dir="rtl"`.
+- **`Icon`**: `rotate` and `flip` combine instead of cancelling.
+- **`BottomNav`**: tab names read the label first with a visually hidden ", N" count (plain HTML:
+  drop the tab `aria-label`, add `<span class="sr-only">, N</span>` after `.label`); the active
+  label meets AA in the light theme; the badge mirrors under RTL.
+- **`SearchPalette`**: group roles move from the `<li>` to the inner `<ul>`; 2px input focus
+  line; palette-derived scrim.
+- **`Modal`**: the backdrop scrim derives from `--ss-black` instead of a fixed `rgba()`.
+- **`Sidebar`**: the disclosure caret is the `Icon` chevron and mirrors under RTL.
+- **`Topbar`**: below 520px the clock hides and the user control shrinks, so the bar fits phones.
+- **`Tooltip`**: a closed tip takes no layout (it no longer widens the page); tip text uses
+  `--ss-ui-sm`.
+- **`Pagination`**: `size` and the size axis rescale the control.
+- **`Toaster`**: the action button meets the 24px target.
+- **`Accordion`**: the hint shrinks and wraps on narrow screens.
+- **`LogStream`**: level and source colours meet AA on the light code surface; toolbar chips are
+  ≥24px tall.
+- **`TierList`**: tier letters meet AA on their tinted background in the light theme.
+- **`ScatterPlot`**, **`BoxPlot`**: marks default to the accent instead of a colour per index
+  (pass `color` for real categories); the left margin fits tick labels and the y caption;
+  ScatterPlot labels flip at the right edge and quadrant captions meet AA.
+- **`Chart`**: the left margin fits long y labels; crowded band axes thin their labels; points
+  show a ring on hover instead of growing.
+- **`BumpChart`**: end labels use the text colour and fit long names; lines get dash patterns when
+  `showLabels` is false.
+- **`Heatmap`**: hover outlines the cell instead of showing it at full intensity.
+- **`Sparkline`**: the single-point marker is a square dot instead of a stretched ellipse.
+- **`MetricTile`**: a leading ↑/↓ in `delta` is dropped, so the arrow is never doubled.
+- **`Table`**: the sortable header click area is at least 24px tall.
+- **`Topbar`**: the default brand reads `dssoca` (was `hubssoca`) and the default `user` is
+  `admin@example.com`.
+- **`Sidebar`**: the default groups' first item and default `active` are `dashboard` (was `hub`).
+- **`LogStream`**: the built-in sample lines use neutral service names and hosts.
+- **Docs**: running text fills the content column instead of wrapping at a narrow measure;
+  sample data names no private project or host.
+- **Docs**: phone navigation behind a Menu button; every guide page has a `<title>`; light-theme
+  code is readable and scrollable boxes are keyboard-reachable; component pages render inline
+  Markdown; landing actions are real links.
+- **Inspirations**: no page scrolls sideways at 390px; logical properties throughout; spoken names
+  match visible text; Spark profiles, the landing product shot, the board sprint and the gallery
+  blurbs read as real products.
+
 ## [0.22.0] — Hover cards — 2026-12-02
 
 `Popover` can now be a hover card, keeps itself inside the viewport, and `TierList` tiles that
@@ -898,7 +972,8 @@ Docs-site only (the published library is unchanged from `0.8.0`).
   component set (`DS-0002`), toast notifications (`DS-0003`), and empty/error-state affordances
   (`DS-0004`).
 
-[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/httpassoca/dssoca/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/httpassoca/dssoca/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/httpassoca/dssoca/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/httpassoca/dssoca/compare/v0.19.0...v0.20.0

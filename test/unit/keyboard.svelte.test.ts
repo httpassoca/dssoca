@@ -145,7 +145,7 @@ describe('keyboard — Link button-variant (DS-0071)', () => {
 
 describe('keyboard — LogStream filter buttons (DS-0071)', () => {
   const lines = [
-    { lvl: 'info', svc: '[hub]', msg: 'session refresh' },
+    { lvl: 'info', svc: '[web]', msg: 'session refresh' },
     { lvl: 'err', svc: '[tasks]', msg: 'EADDRINUSE :3004' },
   ] as const
 

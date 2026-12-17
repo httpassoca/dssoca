@@ -62,7 +62,7 @@
     {
       section: 'nav',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid' as const, status: 'up' as const },
+        { id: 'overview', label: 'Overview', icon: 'grid' as const, status: 'up' as const },
         { id: 'logs', label: 'Logs', icon: 'logs' as const },
         { id: 'auth', label: 'Auth', icon: 'user' as const, status: 'deg' as const },
       ],
@@ -89,9 +89,9 @@
     { id: 'usage', label: 'Usage', hint: '1 min' },
   ]
   const logLines = [
-    { t: '12:00:01', lvl: 'info' as const, svc: '[hub]', msg: 'session refresh — user=admin' },
+    { t: '12:00:01', lvl: 'info' as const, svc: '[auth]', msg: 'session refresh — user=admin' },
     { t: '12:00:03', lvl: 'ok' as const, svc: '[movies-api]', msg: 'GET /movies — 3 rows · 4ms' },
-    { t: '12:00:06', lvl: 'warn' as const, svc: '[caddy]', msg: 'tls renewing hub.home' },
+    { t: '12:00:06', lvl: 'warn' as const, svc: '[caddy]', msg: 'tls renewing example.com' },
     { t: '12:00:08', lvl: 'err' as const, svc: '[tasks-api]', msg: 'EADDRINUSE :3004' },
   ]
   // A real photograph (Lorem Picsum, fixed id) instead of a flat gradient —
@@ -206,14 +206,14 @@
     </div>
   {:else if slug === 'input'}
     <div class="w-full">
-      <Input label="email" value="admin@hub.home" hint="we never share it" />
+      <Input label="email" value="admin@example.com" hint="we never share it" />
     </div>
   {:else if slug === 'segmented-control'}
     <SegmentedControl label="View mode" options={segOptions} value="grid" />
   {:else if slug === 'sidebar'}
-    <Sidebar active="hub" groups={sideGroups} />
+    <Sidebar active="overview" groups={sideGroups} />
   {:else if slug === 'topbar'}
-    <Topbar active="overview" tabs={['overview', 'logs']} user="admin@hub.home" />
+    <Topbar active="overview" tabs={['overview', 'logs']} user="admin@example.com" />
   {:else if slug === 'bottom-nav'}
     <BottomNav items={bnItems} active="home" />
   {:else if slug === 'menu'}
@@ -258,7 +258,7 @@
     <div class="w-full">
       <ServiceCard
         name="movies-api"
-        host="movies.home"
+        host="movies.example.com"
         status="up"
         latency="4ms"
         updatedAt={demoDate}
@@ -283,7 +283,7 @@
       <Image src={imgSrc} alt="A mountain landscape at dawn" ratio={16 / 9} />
     </div>
   {:else if slug === 'heading'}
-    <div class="heading-preview"><Heading level={2} size="sm">hub_dashboard</Heading></div>
+    <div class="heading-preview"><Heading level={2} size="sm">team_dashboard</Heading></div>
   {:else if slug === 'container'}
     <Container>
       <p class="card-body container-demo">Centered, max-width page content.</p>
@@ -298,7 +298,7 @@
     <!-- Toaster reads the global toast store and is position:fixed, so a live
          instance would be empty / escape the card; show a faithful static stand-in. -->
     <div class="toasts">
-      <div class="ft"><span class="ft-g ok">✓</span><span>saved!</span></div>
+      <div class="ft"><span class="ft-g ok">✓</span><span>saved</span></div>
       <div class="ft"><span class="ft-g info">i</span><span>3 services syncing…</span></div>
     </div>
   {:else if slug === 'chart'}
@@ -460,7 +460,6 @@
       line-height: var(--ss-leading);
       color: var(--ss-fg-muted);
       margin: 0;
-      max-width: 44rem;
     }
   }
   .cat {
@@ -526,9 +525,7 @@
     align-items: center;
     justify-content: center;
     padding: var(--ss-s-4);
-    background:
-      linear-gradient(0deg, rgba(var(--ss-primary-rgb), 0.015), rgba(var(--ss-primary-rgb), 0.015)),
-      var(--ss-bg);
+    background: var(--ss-bg);
     border-bottom: 1px solid var(--ss-line);
 
     // Full-bleed chrome (sidebar/topbar/bottom-nav/log-stream) fills the stage.

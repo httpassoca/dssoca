@@ -31,7 +31,7 @@ const axeOpts = {
 describe('Topbar', () => {
   it('renders the brand name and logo mark', () => {
     const { container } = render(Topbar, {})
-    expect(container.querySelector('.logo .nm')).toHaveTextContent('hubssoca')
+    expect(container.querySelector('.logo .nm')).toHaveTextContent('dssoca')
     expect(container.querySelector('.logo svg')).not.toBeNull()
   })
 
@@ -58,8 +58,8 @@ describe('Topbar', () => {
   })
 
   it('renders the user label', () => {
-    render(Topbar, { user: 'admin@hub.home' })
-    expect(screen.getByText('admin@hub.home')).toBeInTheDocument()
+    render(Topbar, { user: 'admin@example.com' })
+    expect(screen.getByText('admin@example.com')).toBeInTheDocument()
   })
 
   it('calls onTab with the tab id when a tab is clicked', async () => {
@@ -585,5 +585,23 @@ describe('Topbar — RTL (DS-0182)', () => {
     expect(style).not.toMatch(
       /^\s*(left|right|margin-(left|right)|padding-(left|right)|border-(left|right)):/m,
     )
+  })
+})
+
+describe('Topbar — narrow screens and motion (unslop pass)', () => {
+  const src = readFileSync('src/lib/components/Topbar.svelte', 'utf8')
+  const style = src.slice(src.indexOf('<style')).replace(/\/\/[^\n]*/g, '')
+
+  it('names transitioned properties instead of `transition: all`', () => {
+    expect(style).not.toMatch(/transition:\s*all\b/)
+  })
+
+  it('lets the user control shrink so the right-hand chrome never overflows the bar', () => {
+    expect(style).toMatch(/\.user-btn,\s*\.user-slot\s*\{\s*flex:\s*0 1 auto;\s*min-width:\s*0;/)
+  })
+
+  it('hides the read-only clock with the tab strip below the 520px breakpoint', () => {
+    const narrow = style.slice(style.indexOf('@media (max-width: $bp-tabs-collapse)'))
+    expect(narrow).toMatch(/\.clock\s*\{\s*display:\s*none;/)
   })
 })

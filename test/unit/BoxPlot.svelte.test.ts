@@ -168,3 +168,35 @@ describe('BoxPlot — accessibility', () => {
     expect(await axe(container, axeOpts)).toHaveNoViolations()
   })
 })
+
+describe('BoxPlot colour + gutter (unslop pass)', () => {
+  const groups: BoxGroup[] = [
+    { label: 'A', values: [1, 2, 3, 4] },
+    { label: 'B', values: [2, 3, 4, 5] },
+    { label: 'C', values: [3, 4, 5, 6], color: 'var(--ss-blue)' },
+  ]
+
+  it('draws every uncoloured group in one hue (groups are categories of one measure)', () => {
+    const { container } = render(BoxPlot, { groups })
+    const styles = [...container.querySelectorAll<SVGElement>('rect.box')].map((r) =>
+      r.getAttribute('style'),
+    )
+    expect(styles[0]).toBe(styles[1])
+    expect(styles[0]).toContain('var(--ss-accent)')
+    expect(styles[2]).toContain('var(--ss-blue)')
+  })
+
+  it('reserves room for the y caption beside wide tick labels', () => {
+    const { container } = render(BoxPlot, {
+      groups: [{ label: 'A', values: [10000, 20000, 30000] }],
+      yLabel: 'Score',
+    })
+    const g = container.querySelector('svg > g')!
+    const left = Number(/translate\(([\d.]+)/.exec(g.getAttribute('transform')!)![1])
+    const caption = container.querySelector('text.axis-label.y')!
+    const capX = Number(/translate\((-?[\d.]+)/.exec(caption.getAttribute('transform')!)![1])
+    // the widest tick ("30000", 5 glyphs ≈ 35 units) ends at x = -6; the caption sits left of it
+    expect(capX).toBeLessThan(-6 - 35)
+    expect(left).toBeGreaterThan(48)
+  })
+})

@@ -8,7 +8,7 @@
     /** Timestamp string (e.g. "12:00:01"); rendered verbatim. */
     t?: string
     lvl: LogLevel
-    /** Service / source tag (e.g. "[hub]"). */
+    /** Service / source tag (e.g. "[web]"). */
     svc?: string
     msg: string
   }
@@ -57,9 +57,9 @@
 
   const TEMPLATES: Omit<LogLine, 'id'>[] = [
     { lvl: 'info', svc: '[movies-api]', msg: 'GET /movies?status=to_watch — 3 rows · 4ms' },
-    { lvl: 'ok', svc: '[hub]', msg: 'GET /api/auth/session — 8ms' },
-    { lvl: 'info', svc: '[hub]', msg: 'session refresh — user=admin' },
-    { lvl: 'warn', svc: '[caddy]', msg: 'tls internal renewing hub.home' },
+    { lvl: 'ok', svc: '[web]', msg: 'GET /api/auth/session — 8ms' },
+    { lvl: 'info', svc: '[web]', msg: 'session refresh — user=admin' },
+    { lvl: 'warn', svc: '[caddy]', msg: 'tls internal renewing example.com' },
     { lvl: 'err', svc: '[tasks-api]', msg: 'EADDRINUSE :3004 — retrying in 2s' },
     { lvl: 'info', svc: '[notes-api]', msg: 'slow query · 182ms · SELECT * FROM notes' },
     { lvl: 'ok', svc: '[meals-api]', msg: 'POST /meals — created id=m_a4f1 · 6ms' },
@@ -289,6 +289,15 @@
       --_lvl-w: var(--ss-log-lvl-w, 42px);
     }
 
+    // Level + source inks, pulled 20% toward the code fg: the raw slots sit at ~3.8:1 on the
+    // light theme's code surface (AA needs 4.5), and the pull keeps every one ≥4.7:1 there
+    // while dark (already ≥7:1) only gains.
+    --_info: color-mix(in oklab, var(--ss-log-info) 80%, var(--ss-code-fg));
+    --_warn: color-mix(in oklab, var(--ss-log-warn) 80%, var(--ss-code-fg));
+    --_err: color-mix(in oklab, var(--ss-log-err) 80%, var(--ss-code-fg));
+    --_ok: color-mix(in oklab, var(--ss-log-ok) 80%, var(--ss-code-fg));
+    --_svc: color-mix(in oklab, var(--ss-code-keyword) 80%, var(--ss-code-fg));
+
     font-family: var(--ss-font-mono);
     background: var(--ss-code-bg);
     color: var(--ss-code-fg);
@@ -315,12 +324,15 @@
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
     line-height: 1;
+    min-block-size: var(--ss-s-6); // ≥24px target at every size (sm chips were 19px)
     padding: var(--ss-chip-py) var(--ss-badge-px);
     border: 1px solid var(--ss-line);
     background: transparent;
     color: var(--ss-code-fg);
     cursor: pointer;
-    transition: all var(--ss-dur-fast) var(--ss-ease);
+    transition:
+      color var(--ss-dur-fast) var(--ss-ease),
+      border-color var(--ss-dur-fast) var(--ss-ease);
 
     &:hover {
       border-color: var(--ss-line-strong);
@@ -336,16 +348,16 @@
     }
 
     &.info[aria-pressed='true'] {
-      color: var(--ss-log-info);
+      color: var(--_info);
     }
     &.warn[aria-pressed='true'] {
-      color: var(--ss-log-warn);
+      color: var(--_warn);
     }
     &.err[aria-pressed='true'] {
-      color: var(--ss-log-err);
+      color: var(--_err);
     }
     &.ok[aria-pressed='true'] {
-      color: var(--ss-log-ok);
+      color: var(--_ok);
     }
   }
 
@@ -354,6 +366,7 @@
     min-width: 8ch;
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
+    min-block-size: var(--ss-s-6);
     padding: var(--ss-chip-py) var(--ss-gap-sm);
     border: 1px solid var(--ss-line);
     background: transparent;
@@ -401,20 +414,20 @@
       min-width: var(--_lvl-w);
       flex: none;
       &.info {
-        color: var(--ss-log-info);
+        color: var(--_info);
       }
       &.warn {
-        color: var(--ss-log-warn);
+        color: var(--_warn);
       }
       &.err {
-        color: var(--ss-log-err);
+        color: var(--_err);
       }
       &.ok {
-        color: var(--ss-log-ok);
+        color: var(--_ok);
       }
     }
     .svc {
-      color: var(--ss-code-keyword);
+      color: var(--_svc);
       flex: none;
     }
   }
@@ -469,8 +482,9 @@
 
   .jump {
     position: absolute;
-    right: var(--ss-gap);
-    bottom: var(--ss-gap);
+    inset-inline-end: var(--ss-gap);
+    inset-block-end: var(--ss-gap);
+    min-block-size: var(--ss-s-6);
     font-family: var(--ss-font-mono);
     font-size: var(--ss-ui-sm);
     line-height: 1;

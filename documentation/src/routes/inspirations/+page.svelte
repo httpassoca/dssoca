@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-  <title>Inspirations · dssoca</title>
+  <title>Inspirations — dssoca</title>
 </svelte:head>
 
 <section class="intro">
@@ -104,7 +104,6 @@
     }
     .lede,
     .standalone {
-      max-width: 64ch;
       margin: 0;
       color: var(--ss-fg-muted);
       font-family: var(--ss-font-body);

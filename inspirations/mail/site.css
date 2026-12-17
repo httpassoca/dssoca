@@ -88,7 +88,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-right: 1px solid var(--ss-line);
+  border-inline-end: 1px solid var(--ss-line);
 }
 
 .mail-toolbar {
@@ -107,7 +107,7 @@ body {
 }
 
 .mail-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--ss-font-mono);
   font-size: var(--ss-ui-xs);
   color: var(--ss-fg-faint);
@@ -155,7 +155,7 @@ body {
   gap: var(--ss-gap-sm);
   padding: var(--ss-s-2) var(--ss-s-3);
   border-bottom: 1px solid var(--ss-line);
-  border-left: 2px solid transparent;
+  border-inline-start: 2px solid transparent;
   transition: background var(--ss-dur-fast) var(--ss-ease);
 }
 
@@ -165,7 +165,7 @@ body {
 
 .mail-row.is-selected {
   background: var(--ss-primary-soft);
-  border-left-color: var(--ss-primary);
+  border-inline-start-color: var(--ss-primary);
 }
 
 .mail-row[hidden] {
@@ -364,7 +364,7 @@ body {
 }
 
 .mail-read-actions {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: var(--ss-gap-sm);
@@ -377,7 +377,7 @@ body {
 .mail-quote {
   margin: var(--ss-s-5) 0 0;
   padding: var(--ss-s-1) 0 var(--ss-s-1) var(--ss-s-4);
-  border-left: 2px solid var(--ss-line-strong);
+  border-inline-start: 2px solid var(--ss-line-strong);
   color: var(--ss-fg-muted);
 }
 
@@ -510,7 +510,7 @@ body {
     display: none;
   }
   .mail-list {
-    border-right: 0;
+    border-inline-end: 0;
   }
 }
 
@@ -543,6 +543,10 @@ body {
   .mail-count {
     display: none;
   }
+  /* The account address would push the topbar past the screen edge. */
+  .ss-topbar .seg.user-btn {
+    display: none;
+  }
 }
 
 /* Keyboard hints are noise where there is no keyboard (DS-0157): the key caps hide themselves on
@@ -552,4 +556,12 @@ body {
   .mail-reply-hint {
     display: none;
   }
+}
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }
