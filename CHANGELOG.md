@@ -6,11 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until `1.0.0`, minor versions
 may include breaking changes (flagged **BREAKING**).
 
-## [Unreleased]
+## [0.23.0] — Unslop polish — 2026-12-17
+
+An unslop/impeccable polish pass over every part of the system (`DS-0209`): light-theme contrast,
+focus in forced-colours mode, spoken names that match visible text, and layouts that fit phones.
+No API is removed. Two things can change what you see: `Topbar`'s default brand now reads
+`dssoca` and the sample defaults use neutral names. Plain-HTML users have three small markup
+updates: `BottomNav` tabs, `SearchPalette` group roles and the `FileDrop` zone's
+`aria-labelledby` (details below).
 
 ### Fixed
-
-An unslop/impeccable polish pass over every part of the system (`DS-0209`). No API is removed.
 
 - **Tokens**: the shared semantic aliases (`--ss-fg-faint`, …) are re-declared on
   `[data-theme='light']`, so a light subtree nested in a dark page no longer inherits dark values.
@@ -967,7 +972,8 @@ Docs-site only (the published library is unchanged from `0.8.0`).
   component set (`DS-0002`), toast notifications (`DS-0003`), and empty/error-state affordances
   (`DS-0004`).
 
-[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/httpassoca/dssoca/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/httpassoca/dssoca/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/httpassoca/dssoca/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/httpassoca/dssoca/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/httpassoca/dssoca/compare/v0.19.0...v0.20.0
