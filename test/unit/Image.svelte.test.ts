@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { tick } from 'svelte'
 import { render, fireEvent } from '@testing-library/svelte'
 import { axe } from 'vitest-axe'
 import Image from '$lib/components/Image.svelte'
@@ -168,6 +169,17 @@ describe('Image', () => {
       await fireEvent.keyDown(dialog, { key: 'Escape' })
       expect(document.querySelector('.ss-image-lightbox')).toBeNull()
       expect(document.activeElement).toBe(trigger)
+    })
+
+    it('locks page scroll while open and releases it on close', async () => {
+      const root = document.documentElement
+      const { container } = render(Image, { src: SRC, alt: 'x', lightbox: true })
+      expect(root.style.overflow).toBe('')
+      await fireEvent.click(container.querySelector('button.trigger')!)
+      expect(root.style.overflow).toBe('hidden')
+      await fireEvent.keyDown(document.querySelector('.ss-image-lightbox')!, { key: 'Escape' })
+      await tick()
+      expect(root.style.overflow).toBe('')
     })
 
     it('closes when the backdrop is clicked', async () => {

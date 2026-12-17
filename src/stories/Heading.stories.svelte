@@ -38,7 +38,7 @@
       level: 1,
       accent: true,
       centered: false,
-      text: 'hub_dashboard',
+      text: 'team_dashboard',
     },
   })
 </script>
@@ -54,7 +54,7 @@
   </Heading>
 {/snippet}
 
-<Story name="Default" args={{ text: 'hub_dashboard' }} />
+<Story name="Default" args={{ text: 'team_dashboard' }} />
 
 <Story name="NoAccent" args={{ accent: false, text: 'plain display title' }} />
 

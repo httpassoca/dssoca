@@ -195,11 +195,14 @@
       }
 
       &:focus-visible {
-        outline: none;
         // Inset ring so the highlight reads inside the shared frame. Solid
         // --ss-primary (not the 18%/12%-alpha primary-soft wash) so the
         // indicator clears WCAG 1.4.11's 3:1 against the segment background.
         box-shadow: inset 0 0 0 2px var(--ss-primary);
+        // Forced-colours mode drops box-shadow: keep a transparent outline there,
+        // which the system paints in its own colour (invisible otherwise).
+        outline: 2px solid transparent;
+        outline-offset: -2px;
         z-index: 1;
       }
 

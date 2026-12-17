@@ -10,11 +10,13 @@
     /** Committed #rrggbb value. */
     value: string
     label?: string
+    /** Accessible name when there is no visible `label` (e.g. "Accent hex"). */
+    ariaLabel?: string
     id?: string
     /** Called with a normalized lowercase #rrggbb whenever the draft is valid. */
     onCommit: (hex: string) => void
   }
-  let { value, label, id, onCommit }: Props = $props()
+  let { value, label, ariaLabel, id, onCommit }: Props = $props()
 
   const HEX = /^#?[0-9a-f]{6}$/i
 
@@ -44,6 +46,7 @@
 >
   <Input
     {label}
+    aria-label={label ? undefined : ariaLabel}
     {id}
     value={shown}
     oninput={handleInput}

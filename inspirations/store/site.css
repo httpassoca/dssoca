@@ -95,7 +95,8 @@
   flex-wrap: wrap;
   gap: var(--ss-gap-sm);
   padding: var(--ss-s-2) var(--ss-main-px);
-  background: color-mix(in oklab, var(--ss-primary) 10%, var(--ss-bg));
+  /* Neutral step, not a green wash: the inline link must hold 4.5:1 in both themes. */
+  background: var(--ss-bg-elev);
   border-bottom: 1px solid var(--ss-line);
   font-family: var(--ss-font-mono);
   font-size: var(--ss-ui-sm);
@@ -428,7 +429,8 @@
 }
 
 .store-footer-cols {
-  max-width: 1280px;
+  /* Same content edge as .store-main (1280px box minus its inline padding). */
+  max-width: calc(1280px - var(--ss-main-px) * 2);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr);
@@ -472,7 +474,7 @@
 }
 
 .store-footer .ss-footer {
-  max-width: 1280px;
+  max-width: calc(1280px - var(--ss-main-px) * 2);
   margin: var(--ss-s-10) auto 0;
 }
 
@@ -519,6 +521,15 @@
   .store-newsletter-row {
     flex-direction: column;
     align-items: stretch;
+  }
+  .store-footer .ss-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ss-s-1);
+  }
+  /* The Accordion hint does not shrink; on a phone it crushes the "Specs" title. */
+  .store-product .ss-accordion .hint {
+    display: none;
   }
   .store-section-head {
     flex-direction: column;

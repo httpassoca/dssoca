@@ -21,7 +21,7 @@ export const input: ComponentDoc = {
   label="email"
   type="email"
   bind:value={email}
-  placeholder="admin@hub.home"
+  placeholder="admin@example.com"
   hint="we never share it"
   clearable
 />`,
@@ -94,4 +94,6 @@ export const input: ComponentDoc = {
       desc: 'Any remaining native input attributes / handlers are forwarded.',
     },
   ],
+  notes:
+    'Focus is drawn on the field wrapper so prefix, suffix and the clear button read as inside the focused field: a solid 2px `--ss-primary` band (red when the field is invalid, so focus still changes something visible) with a soft wash outside it. A transparent outline rides along so the ring still shows in forced-colours mode. The hairline firms up to `--ss-line-strong` on hover. Select, DateField, NumberField and Textarea share the same field chrome.',
 }

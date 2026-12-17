@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   gap: var(--ss-gap-sm);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .insp-nav a {
   font-weight: 400;
@@ -126,9 +126,9 @@
   color: var(--ss-fg-faint);
 }
 .insp-axes .hint {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--ss-font-mono);
-  font-size: var(--ss-ui-xs);
+  font-size: var(--ss-ui-sm);
   color: var(--ss-fg-faint);
 }
 
@@ -171,12 +171,8 @@
   font-size: var(--ss-ui-sm);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ss-fg-faint);
-  background: repeating-linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--ss-primary) 8%, transparent) 0 8px,
-    transparent 8px 16px
-  );
+  color: var(--ss-fg-muted);
+  background: var(--ss-bg-elev);
 }
 .insp-thumb.missing img {
   display: none;
@@ -245,6 +241,14 @@
   }
   .insp-axes .hint {
     flex-basis: 100%;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
+}
+
+/* No one-word last lines in prose; balanced multi-line headings. */
+:where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }

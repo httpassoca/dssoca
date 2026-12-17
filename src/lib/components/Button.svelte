@@ -154,7 +154,13 @@
     display: inline-flex;
     align-items: center;
     gap: var(--ss-gap-sm);
-    transition: all var(--ss-dur-fast) var(--ss-ease);
+    // Named properties, never `all`: only the hover/press paint changes animate.
+    transition:
+      background var(--ss-dur-fast) var(--ss-ease),
+      border-color var(--ss-dur-fast) var(--ss-ease),
+      color var(--ss-dur-fast) var(--ss-ease),
+      box-shadow var(--ss-dur-fast) var(--ss-ease),
+      opacity var(--ss-dur-fast) var(--ss-ease);
 
     // Hover affordances are gated on :not(:disabled) so a disabled button never
     // brightens or glows on hover — disabled stays inert (dim, no lift). Browsers

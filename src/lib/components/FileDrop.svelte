@@ -60,6 +60,7 @@
   const inputId = `${uid}-input`
   const labelId = `${uid}-label`
   const titleId = `${uid}-title`
+  const subId = `${uid}-sub`
   const hintId = `${uid}-hint`
   const errorId = `${uid}-error`
 
@@ -68,10 +69,11 @@
   )
   const resolvedSize = $derived(resolveComponentSize('FileDrop', size))
 
-  // The zone is named by its visible text (label + "Drop files here") so the
-  // accessible name matches what speech-input users see (WCAG 2.5.3). The hint
-  // stays in aria-describedby only, so it isn't read twice.
-  const labelledBy = $derived(label ? `${labelId} ${titleId}` : titleId)
+  // The zone is named by ALL its visible text (label + "Drop files here" + "or
+  // click to browse") so the accessible name contains what speech-input users see
+  // (WCAG 2.5.3; axe label-content-name-mismatch). The hint stays in
+  // aria-describedby only, so it isn't read twice.
+  const labelledBy = $derived(label ? `${labelId} ${titleId} ${subId}` : `${titleId} ${subId}`)
 
   let rootEl = $state<HTMLDivElement>()
   let zoneEl = $state<HTMLDivElement>()
@@ -193,7 +195,7 @@
   >
     <span class="prompt">
       <span class="title" id={titleId}>Drop files here</span>
-      <span class="sub">or click to browse</span>
+      <span class="sub" id={subId}>or click to browse</span>
     </span>
   </div>
 
@@ -252,6 +254,10 @@
       transition:
         border-color var(--ss-dur-fast) var(--ss-ease),
         background var(--ss-dur-fast) var(--ss-ease);
+
+      &:hover {
+        border-color: var(--ss-line-strong);
+      }
 
       &:focus-visible {
         outline: 2px solid var(--ss-primary);
@@ -339,6 +345,9 @@
       .bytes {
         flex: none;
         color: var(--ss-fg-faint);
+        // "2 B" is a number and a Latin unit: under dir="rtl" the bidi algorithm
+        // would print it "B 2". Let its own first strong character set the order.
+        unicode-bidi: plaintext;
       }
       .remove {
         flex: none;
@@ -352,8 +361,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-inline-size: 24px;
-      min-block-size: 24px;
+      min-inline-size: var(--ss-s-6);
+      min-block-size: var(--ss-s-6);
       font-family: var(--ss-font-body);
       background: transparent;
       border: none;
@@ -374,7 +383,8 @@
 
     .clear {
       align-self: flex-start;
-      padding-inline: var(--ss-s-1, 4px);
+      // Text starts on the same line as the file names above it.
+      padding-inline: var(--ss-filedrop-file-px, 8px);
       font-family: var(--ss-font-mono);
       font-size: var(--ss-ui-xs);
       text-transform: uppercase;

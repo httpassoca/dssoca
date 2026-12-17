@@ -12,8 +12,8 @@ describe('MetricTile', () => {
   })
 
   it('renders a string value too', () => {
-    const { container } = render(MetricTile, { label: 'Host', value: 'hub.home' })
-    expect(container.querySelector('.val')).toHaveTextContent('hub.home')
+    const { container } = render(MetricTile, { label: 'Host', value: 'example.com' })
+    expect(container.querySelector('.val')).toHaveTextContent('example.com')
   })
 
   it('renders the suffix inside the value when provided', () => {

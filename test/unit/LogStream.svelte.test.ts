@@ -44,7 +44,7 @@ describe('LogStream — legacy (demo / initialLines)', () => {
   it('stamps each seeded line with a time string when none supplied', () => {
     const { container } = render(LogStream, {
       live: false,
-      initialLines: [{ t: '', lvl: 'ok', svc: '[hub]', msg: 'session' }],
+      initialLines: [{ t: '', lvl: 'ok', svc: '[web]', msg: 'session' }],
     })
     // timeAgo() fills .t with hh:mm:ss when the seed line has no time
     expect(container.querySelector('.ln .t')?.textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/)

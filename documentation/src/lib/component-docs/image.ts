@@ -94,5 +94,5 @@ export const image: ComponentDoc = {
     SIZE_PROP,
   ],
   notes:
-    'No layout shift: a ratio box (from `ratio`, or derived from `width`/`height`) reserves space before load. Lazy + async by default; flip `eager` for above-the-fold hero images. The loading skeleton respects `prefers-reduced-motion` (the shimmer freezes) and a load error swaps in a labelled fallback. The optional lightbox is a built-in overlay (no PhotoSwipe dependency): `role="dialog"` + `aria-modal`, a focus trap (which skips disabled / `aria-disabled` / `tabindex="-1"` elements), `Esc`/backdrop-click to close, and focus restored to the trigger.',
+    'No layout shift: a ratio box (from `ratio`, or derived from `width`/`height`) reserves space before load. Lazy + async by default; flip `eager` for above-the-fold hero images. The loading skeleton respects `prefers-reduced-motion` (the shimmer freezes) and a load error swaps in a labelled fallback. The optional lightbox is a built-in overlay (no PhotoSwipe dependency): `role="dialog"` + `aria-modal`, a focus trap (which skips disabled / `aria-disabled` / `tabindex="-1"` elements), `Esc`/backdrop-click to close, page scroll locked while it is open, and focus restored to the trigger. The caption sits on the dark scrim in both themes, so it is always set in the lightest slot (`--ss-bright-white`).',
 }

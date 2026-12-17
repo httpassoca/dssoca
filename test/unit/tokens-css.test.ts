@@ -48,6 +48,13 @@ describe('tokens.css — semantic layer (Layer B)', () => {
     }
   })
 
+  it('light brand/info badge text deepens its slot (bare slot on its wash was ~4.0:1)', () => {
+    // The bare blue/cyan slots are AA-solved on the bare bg only; on their own 10% wash they
+    // dropped below 4.5:1. Deepened like positive/critical (≥5.5:1 measured in Chrome).
+    expect(css).toContain('--ss-badge-brand-fg: color-mix(in oklab, var(--ss-blue) 85%, black)')
+    expect(css).toContain('--ss-badge-info-fg: color-mix(in oklab, var(--ss-cyan) 85%, black)')
+  })
+
   it('maps the code palette onto the terminal slots', () => {
     expect(css).toContain('--ss-code-string: var(--ss-green)')
     expect(css).toContain('--ss-code-keyword: var(--ss-magenta)')

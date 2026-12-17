@@ -1,3 +1,8 @@
+---
+title: "Installation"
+description: "Install dssoca from npm, import theme.css and render your first component."
+---
+
 # Installation
 
 dssoca is published to npm as [`dssoca`](https://www.npmjs.com/package/dssoca). It targets

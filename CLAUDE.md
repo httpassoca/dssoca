@@ -121,6 +121,25 @@ Published surface (`exports`): `dssoca` (components + config), `dssoca/theme.css
   any API change, and `docs/tokens.md` (+ `docs/themes.md` when colors/theming change) for any token
   add/rename/value change. Keep `pnpm docs:test` green. Content = _what exists today_ — no
   speculative APIs.
+- **Unslop is a RULE** (agile `DS-0209`): every implementation that renders something (a component,
+  a token or theme change, a docs page, an inspirations site, the showcase, Storybook stories, the
+  agile board) gets an unslop pass before it is called done. Invoke the `unslop` skill on the
+  surfaces you touched and run all four layers: the slop checklist, the critique, the technical
+  audit, and impeccable's detector (`pnpm dlx impeccable detect --json <target>`, never `npx`; also
+  against the served URL at desktop and `--viewport 390x844` when it can render). In this repo:
+  - **Polish mode, always.** The direction comes from `DESIGN.md` (signal green on near-black,
+    mono, zero radius, the terminal palette). Don't stop to confirm a direction, don't invent a
+    new one, and don't write `PRODUCT.md`/`DESIGN.md` from the skill; propose `DESIGN.md` rule
+    changes in the PR instead.
+  - Fix every P0/P1; fix P2/P3 when safe and in scope; anything skipped goes in the PR with its
+    reason, or becomes an agile item when it needs a decision.
+  - Deliberate exceptions stay: uppercase tracked micro-labels, the 11px `--ss-ui-xs` floor,
+    the primary hover glow, and the brand fonts. Name them as exceptions; don't "fix" them.
+  - Never cap running text with `max-width: …ch` / `max-inline-size: …ch` (pinned by
+    `documentation/test/branding.test.ts`).
+  - Put the scores (heuristics /40, audit /20) and the detector count before → after in the PR
+    description. The repo's own rules (tests, docs, vanilla mirror, a11y rules below) still apply
+    on top of what unslop changes.
 - **Agile is a RULE**: update `agile/` items on any change (move status, add stories/tasks, bump
   `updated`), then `node build.mjs` in `agile/` to rebuild the board.
 
@@ -251,7 +270,8 @@ and CI enforces it as a blocking step.
    (`scripts/lib/vanilla-css.mjs`) — the drift test fails otherwise.
 3. Add a Vitest test under `test/unit/` (mirror an existing one; harness in `test/harness/` if needed).
    Walk the _Accessibility & quality rules_ above and pin each one that applies with a test.
-4. `pnpm test` green; `pnpm pack` clean (publint).
+4. Run the unslop pass on it (see _Unslop is a RULE_): its stories in both themes, at 390px and
+   under `dir="rtl"`, plus the detector. Then `pnpm test` green; `pnpm pack` clean (publint).
 5. Update the docs: the component's entry in `documentation/src/lib/component-docs/` (props/usage/
    description/notes **and an `htmlExample`** — the docs build server-renders it into the page's
    HTML section) and `docs/tokens.md` / `docs/themes.md` for any new/changed tokens; keep

@@ -20,7 +20,7 @@
   const tones = ['brand', 'neutral', 'positive', 'caution', 'critical', 'info'] as const
   const logLines = [
     { color: 'var(--ss-bright-black)', text: '12:04:01 [dbg] palette derived in 0.4ms' },
-    { color: 'var(--ss-blue)', text: '12:04:02 [inf] service homelab-api up' },
+    { color: 'var(--ss-blue)', text: '12:04:02 [inf] service api up' },
     { color: 'var(--ss-yellow)', text: '12:04:07 [wrn] disk pool at 81%' },
     { color: 'var(--ss-red)', text: '12:04:09 [err] backup job failed (exit 2)' },
     { color: 'var(--ss-green)', text: '12:04:11 [ok ] retry succeeded' },

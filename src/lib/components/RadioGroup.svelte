@@ -153,9 +153,15 @@
     gap: var(--ss-gap-xs);
     max-inline-size: 100%;
 
+    // Same micro-label as every field label (Input, Select, DateField…), so a
+    // radio group reads as one more field in a form, not a different system.
     .legend {
-      font: 500 var(--ss-ui-sm) / 1.3 var(--ss-font-body);
+      font-family: var(--ss-font-mono);
+      font-size: var(--ss-ui-xs);
+      line-height: 1.3;
       color: var(--ss-fg-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .options {

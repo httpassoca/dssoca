@@ -149,8 +149,18 @@ describe('Link', () => {
       const rest = rules.find((r) => /\.ss-link\.inline \.label::after\s*\{/.test(r))
       expect(rest).toBeDefined()
       expect(rest).toMatch(/content:\s*""|content:\s*''/)
-      expect(rest).toMatch(/height:\s*1px/)
+      // 2px drawn, scaled to 1px at rest: visible without hover.
+      expect(rest).toMatch(/height:\s*2px/)
+      expect(rest).toMatch(/scaleY\(0\.5\)/)
       expect(rest).not.toMatch(/scaleX\(0\)/)
+    })
+
+    it('thickens on hover with a transform, never an animated height', () => {
+      const rest = rules.find((r) => /\.ss-link\.inline \.label::after\s*\{/.test(r))!
+      expect(rest).not.toMatch(/transition:[^;]*\bheight\b/)
+      expect(rest).toMatch(/transition:[^;]*\btransform\b/)
+      const hover = rules.find((r) => /\.ss-link\.inline:hover \.label::after/.test(r))
+      expect(hover).toMatch(/transform:\s*scaleY\(1\)/)
     })
 
     it('cancels the global theme.css a::before underline so only one line shows', () => {

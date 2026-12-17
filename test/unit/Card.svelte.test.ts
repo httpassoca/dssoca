@@ -136,6 +136,14 @@ describe('Card', () => {
     expect(overlay).toHaveAttribute('target', '_blank')
     expect(overlay).toHaveAttribute('rel', 'noopener noreferrer')
     expect(overlay.querySelector('.sr-only')).toHaveTextContent('Ops console (opens in a new tab)')
+    // aria-labelledby replaces the link's content: the hint must be one of the referenced ids,
+    // or the computed name is just the title.
+    const name = overlay
+      .getAttribute('aria-labelledby')!
+      .split(' ')
+      .map((id) => document.getElementById(id)!.textContent!.trim())
+      .join(' ')
+    expect(name).toBe('Ops console (opens in a new tab)')
   })
 
   it('a plain href stays same-tab with no rel and no announcement', () => {

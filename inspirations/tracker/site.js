@@ -199,8 +199,14 @@ pager.addEventListener('click', (e) => {
   })
   $('[aria-label="Previous page"]', pager).disabled = next === 0
   $('[aria-label="Next page"]', pager).disabled = next === pages.length - 1
+  // A stepper that just went disabled under the focus hands it to the current page, as the
+  // Pagination component does, so focus never falls to <body>.
+  if (btn.disabled) pages[next].focus()
+  const caption = $('#rl-table caption')
+  if (caption) caption.textContent = `My list, page ${pages[next].textContent} of 13`
   toast.info(`page ${pages[next].textContent} of 13`)
-  $('.rl-list').scrollIntoView({ block: 'start', behavior: 'smooth' })
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  $('.rl-list').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' })
 })
 
 // ── theme toggle ──────────────────────────────────────────────────────────

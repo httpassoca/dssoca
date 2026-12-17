@@ -45,7 +45,7 @@ describe('FileDrop — rendering', () => {
     const z = zone(container)
     expect(z).toHaveAttribute('role', 'button')
     expect(z).toHaveAttribute('tabindex', '0')
-    expect(z).toHaveAccessibleName('Upload report Drop files here')
+    expect(z).toHaveAccessibleName('Upload report Drop files here or click to browse')
   })
 })
 
@@ -55,21 +55,37 @@ describe('FileDrop — accessible name (Front-End Checklist, DS-0173)', () => {
     const z = zone(container)
     expect(z).not.toHaveAttribute('aria-label')
     const ids = z.getAttribute('aria-labelledby')!.split(' ')
-    expect(ids).toHaveLength(2)
+    expect(ids).toHaveLength(3)
     expect(container.querySelector(`#${CSS.escape(ids[0])}`)).toHaveTextContent('Attachments')
     expect(container.querySelector(`#${CSS.escape(ids[1])}`)).toHaveTextContent('Drop files here')
-    expect(z).toHaveAccessibleName('Attachments Drop files here')
+    expect(container.querySelector(`#${CSS.escape(ids[2])}`)).toHaveTextContent(
+      'or click to browse',
+    )
+    expect(z).toHaveAccessibleName('Attachments Drop files here or click to browse')
+  })
+
+  it('contains every piece of its visible text in the name (WCAG 2.5.3)', () => {
+    const { container } = render(FileDrop, { label: 'Attachments' })
+    const z = zone(container)
+    const name = 'Attachments Drop files here or click to browse'
+    expect(z).toHaveAccessibleName(name)
+    for (const text of z
+      .textContent!.trim()
+      .split(/\s{2,}|\n/)
+      .map((t) => t.trim())) {
+      if (text) expect(name).toContain(text)
+    }
   })
 
   it('falls back to the visible title when there is no label', () => {
     const { container } = render(FileDrop)
-    expect(zone(container)).toHaveAccessibleName('Drop files here')
+    expect(zone(container)).toHaveAccessibleName('Drop files here or click to browse')
   })
 
   it('keeps the hint out of the name (description only)', () => {
     const { container } = render(FileDrop, { label: 'Avatar', hint: 'PNG only' })
     const z = zone(container)
-    expect(z).toHaveAccessibleName('Avatar Drop files here')
+    expect(z).toHaveAccessibleName('Avatar Drop files here or click to browse')
     expect(z).toHaveAccessibleDescription('PNG only')
   })
 })
@@ -148,8 +164,8 @@ describe('FileDrop — focus after remove / clear (DS-0173)', () => {
 describe('FileDrop — touch targets (DS-0173)', () => {
   const src = readFileSync(resolve(process.cwd(), 'src/lib/components/FileDrop.svelte'), 'utf8')
   it('.remove and .clear have a 24×24 minimum hit area', () => {
-    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-inline-size:\s*24px/)
-    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-block-size:\s*24px/)
+    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-inline-size:\s*(24px|var\(--ss-s-6\))/)
+    expect(src).toMatch(/\.remove,\s*\.clear\s*\{[^}]*min-block-size:\s*(24px|var\(--ss-s-6\))/)
   })
 })
 

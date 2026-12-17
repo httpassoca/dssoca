@@ -10,15 +10,12 @@
     color?: string
   }
   export type ChartVariant = 'line' | 'area' | 'bar'
-  /**
-   * Fixed stroke-dasharray cycle for line/area series (SVG user units). Series 0 is solid; the
-   * rest cycle through distinct dash patterns so series never differ by colour alone (WCAG 1.4.1).
-   */
-  export const CHART_DASH_CYCLE: readonly string[] = ['', '6 4', '2 3', '10 3 2 3', '1 5', '12 6']
+  // The dash cycle lives in palette.ts (shared with BumpChart); re-exported here as before.
+  export { CHART_DASH_CYCLE } from '../palette.js'
 </script>
 
 <script lang="ts">
-  import { CHART_PALETTE } from '../palette.js'
+  import { CHART_DASH_CYCLE as DASH_CYCLE, CHART_PALETTE } from '../palette.js'
   import { scaleLinear, scaleTime, scaleBand } from 'd3-scale'
   import { line as shapeLine, area as shapeArea } from 'd3-shape'
   import { extent, max } from 'd3-array'
@@ -92,7 +89,8 @@
       ? END_LABEL_GAP + Math.max(0, ...cleanSeries.map((s) => s.label.length)) * END_LABEL_CHAR
       : 0,
   )
-  const M = $derived({ top: 8, right: 12 + endLabelRoom, bottom: 24, left: 40 })
+  const M_TOP = 8
+  const M_BOTTOM = 24
   const allPoints = $derived(cleanSeries.flatMap((s) => s.data))
   const isEmpty = $derived(allPoints.length === 0)
 
@@ -101,7 +99,7 @@
   }
   /** Dash pattern for series `i` ('' = solid). Only line/area strokes use it. */
   function dashFor(i: number): string {
-    return dashes ? CHART_DASH_CYCLE[i % CHART_DASH_CYCLE.length] : ''
+    return dashes ? DASH_CYCLE[i % DASH_CYCLE.length] : ''
   }
 
   function toNum(x: ChartXValue): number {
@@ -118,8 +116,7 @@
     xType ?? (variant === 'bar' ? 'band' : xIsDate ? 'time' : 'linear'),
   )
 
-  const innerW = $derived(Math.max(0, width - M.left - M.right))
-  const innerH = $derived(Math.max(0, height - M.top - M.bottom))
+  const innerH = $derived(Math.max(0, height - M_TOP - M_BOTTOM))
 
   const fmtX = $derived(
     xFormat ?? ((x: ChartXValue) => (x instanceof Date ? x.toLocaleDateString() : String(x))),
@@ -148,6 +145,18 @@
   function yScale(y: number): number {
     return yScaleObj(y)
   }
+  const yTicks = $derived(yScaleObj.ticks(5))
+
+  // The left gutter grows with the widest y tick label so a formatted value ("1,200 ms") is
+  // never pushed off the canvas; 40 stays the floor so short labels keep the old geometry.
+  const yGutter = $derived(
+    Math.max(
+      40,
+      END_LABEL_GAP + 4 + Math.max(0, ...yTicks.map((t) => fmtY(t).length)) * END_LABEL_CHAR,
+    ),
+  )
+  const M = $derived({ top: M_TOP, right: 12 + endLabelRoom, bottom: M_BOTTOM, left: yGutter })
+  const innerW = $derived(Math.max(0, width - M.left - M.right))
 
   // Band scale across the distinct categories (drives bars + categorical x).
   const xBand = $derived(scaleBand<string>().domain(categoryKeys).range([0, innerW]).padding(0.2))
@@ -176,10 +185,15 @@
   }
 
   // Axis ticks via the d3 scales.
-  const yTicks = $derived(yScaleObj.ticks(5))
   const xTicks = $derived.by<{ x: number; label: string }[]>(() => {
     if (resolvedXType === 'band') {
-      return categories.map((c) => ({ x: xPos(c), label: fmtX(c) }))
+      // Many categories on a narrow chart: label every nth band so labels never collide.
+      const labels = categories.map((c) => fmtX(c))
+      const widest = Math.max(0, ...labels.map((l) => l.length)) * END_LABEL_CHAR + END_LABEL_GAP
+      const every = Math.max(1, Math.ceil(widest / Math.max(1, xBand.step())))
+      return categories.flatMap((c, k) =>
+        k % every === 0 ? [{ x: xPos(c), label: labels[k] }] : [],
+      )
     }
     if (resolvedXType === 'time') {
       return xTime.ticks(5).map((v) => ({ x: xTime(v), label: fmtX(v) }))
@@ -585,15 +599,17 @@
       stroke: none;
     }
 
+    // Hover/focus ring the mark with a stroke instead of growing its radius, so neighbouring
+    // marks and the tooltip anchor never shift.
     .point {
       cursor: default; // data marks are not clickable
-      transition: r var(--ss-dur-fast) var(--ss-ease);
-      &:hover,
-      &:focus-visible {
-        outline: none;
-        r: 6;
+      transition: stroke var(--ss-dur-fast) var(--ss-ease);
+      &:hover {
+        stroke: var(--ss-fg-muted);
+        stroke-width: 2;
       }
       &:focus-visible {
+        outline: none;
         stroke: var(--ss-fg);
         stroke-width: 2;
       }
@@ -649,15 +665,15 @@
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ss-gap-xs);
       font-size: var(--ss-ui-xs);
       font-family: var(--ss-font-mono);
       color: var(--ss-fg-muted);
     }
 
     .swatch {
-      width: 10px;
-      height: 10px;
+      inline-size: calc(var(--ss-icon) * 0.5);
+      block-size: calc(var(--ss-icon) * 0.5);
       flex: none;
       display: inline-block;
     }

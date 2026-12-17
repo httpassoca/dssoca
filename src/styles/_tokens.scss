@@ -73,11 +73,16 @@
 }
 // <<< generated:palette
 
-// Layer B — semantic layer. Aliases identical in both themes live only in the
-// :root/dark block (var() resolves at use-time against the cascade); tokens
-// whose *recipe* differs per theme are overridden in the light block.
+// Layer B — semantic layer. Aliases identical in both themes live only in this
+// first block; tokens whose *recipe* differs per theme are overridden in the
+// light block below. The first block also matches [data-theme='light']: a
+// custom property's var() is resolved where it is declared, so an alias set
+// only on :root would carry the DARK slot value into a nested light subtree.
+// Re-declaring every alias on each themed element makes it resolve against
+// that element's own slots.
 :root,
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-theme='light'] {
   /* surfaces — elevation = mixing the bg toward bright-white */
   --ss-bg-elev: color-mix(in oklab, var(--ss-bg) 88%, var(--ss-bright-white));
   --ss-bg-elev-hover: color-mix(in oklab, var(--ss-bg) 83%, var(--ss-bright-white));
@@ -186,13 +191,22 @@
   /* code — barely off the page bg (a dark console block is too loud inline
      on a light page; LogStream still reads as a distinct surface) */
   --ss-code-bg: color-mix(in oklab, var(--ss-bg) 92%, var(--ss-black));
+  /* the bare slots are AA-solved on the page bg, not on the darker code
+     surface (~3.8:1 there); deepen them like the badge tones (~5.3:1) */
+  --ss-code-string: color-mix(in oklab, var(--ss-green) 85%, black);
+  --ss-code-number: color-mix(in oklab, var(--ss-yellow) 85%, black);
+  --ss-code-keyword: color-mix(in oklab, var(--ss-magenta) 85%, black);
+  --ss-code-func: color-mix(in oklab, var(--ss-blue) 85%, black);
 
   /* badge tones — deeper washes so the fills read on the light page; the
      washed surface sits between bg and bg-elev, both of which every -fg slot
      was AA-solved against. positive/critical use the -hover deepenings the
-     old dedicated light -fg literals approximated. */
+     old dedicated light -fg literals approximated. brand/info deepen their
+     slot the same way: the bare blue/cyan slots are solved to ~4.5:1 on the
+     bare bg, so on their own 10% wash they fell to ~4.0:1 (now ~5.6:1). */
   --ss-badge-brand-bg: color-mix(in srgb, var(--ss-blue) 10%, transparent);
   --ss-badge-brand-border: color-mix(in srgb, var(--ss-blue) 35%, transparent);
+  --ss-badge-brand-fg: color-mix(in oklab, var(--ss-blue) 85%, black);
   --ss-badge-neutral-bg: color-mix(in srgb, var(--ss-black) 5%, transparent);
   --ss-badge-positive-bg: color-mix(in srgb, var(--ss-accent) 10%, transparent);
   --ss-badge-positive-border: color-mix(in srgb, var(--ss-accent) 35%, transparent);
@@ -204,6 +218,7 @@
   --ss-badge-critical-fg: var(--ss-danger-hover);
   --ss-badge-info-bg: color-mix(in srgb, var(--ss-cyan) 10%, transparent);
   --ss-badge-info-border: color-mix(in srgb, var(--ss-cyan) 35%, transparent);
+  --ss-badge-info-fg: color-mix(in oklab, var(--ss-cyan) 85%, black);
 }
 
 // ------------------------------------------------------------

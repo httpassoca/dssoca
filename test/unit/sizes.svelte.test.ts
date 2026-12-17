@@ -68,7 +68,7 @@ const CASES: SizeCase[] = [
   {
     name: 'ServiceCard',
     component: ServiceCard,
-    props: { name: 'movies', host: 'movies.home' },
+    props: { name: 'movies', host: 'movies.example.com' },
     selector: '.ss-svc',
   },
   { name: 'Sidebar', component: Sidebar, props: {}, selector: '.ss-side' },

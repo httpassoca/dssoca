@@ -25,7 +25,7 @@ import { heading } from './heading'
 import { container } from './container'
 import { textarea } from './textarea'
 import { spinner } from './spinner'
-// geossoca component gaps (DS-0090).
+// Component gaps (DS-0090).
 import { chart } from './chart'
 import { table } from './table'
 import { select } from './select'
@@ -37,7 +37,7 @@ import { tooltip } from './tooltip'
 import { avatar } from './avatar'
 import { pagination } from './pagination'
 import { switchDoc } from './switch'
-// geossoca stats-dashboard charts (DS-0102).
+// Stats-dashboard charts (DS-0102).
 import { scatterPlot } from './scatter-plot'
 import { boxPlot } from './box-plot'
 import { bumpChart } from './bump-chart'
@@ -87,7 +87,7 @@ export const COMPONENTS: ComponentDoc[] = [
   container,
   textarea,
   spinner,
-  // DS-0090 — geossoca component gaps.
+  // DS-0090 — component gaps.
   chart,
   table,
   select,
@@ -99,7 +99,7 @@ export const COMPONENTS: ComponentDoc[] = [
   avatar,
   pagination,
   switchDoc,
-  // DS-0102 — geossoca stats-dashboard charts.
+  // DS-0102 — stats-dashboard charts.
   scatterPlot,
   boxPlot,
   bumpChart,

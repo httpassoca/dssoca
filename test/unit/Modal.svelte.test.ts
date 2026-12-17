@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { render, fireEvent } from '@testing-library/svelte'
 import { createRawSnippet } from 'svelte'
@@ -419,4 +420,16 @@ describe('Modal — scroll lock', () => {
     b.unmount()
     expect(html().style.overflow).toBe('')
   })
+})
+
+describe('Modal / SearchPalette — backdrop scrim', () => {
+  it.each(['Modal', 'SearchPalette'])(
+    '%s derives its scrim from the palette (no rgba literal)',
+    (n) => {
+      const src = readFileSync(`src/lib/components/${n}.svelte`, 'utf8')
+      const style = src.slice(src.indexOf('<style'))
+      expect(style).not.toMatch(/\brgba?\(/)
+      expect(style).toMatch(/color-mix\(in srgb, var\(--ss-black\) 62%, transparent\)/)
+    },
+  )
 })

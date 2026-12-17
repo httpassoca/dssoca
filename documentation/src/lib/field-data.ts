@@ -1,5 +1,5 @@
 /**
- * Data for the landing-page Hub field: the per-component variant pools the tiles
+ * Data for the landing-page component field: the per-component variant pools the tiles
  * cycle through (content/colour changes only — lengths kept similar so cycling
  * never shifts a tile's fixed-size box) plus the randomized tile pool builder.
  */
@@ -7,7 +7,7 @@ import type { IconName } from 'dssoca'
 
 /**
  * A single tile variant. Fields are a loose superset across every component (only
- * the ones a given slug reads are set), typed so the Hub renders without `any`.
+ * the ones a given slug reads are set), typed so the field renders without `any`.
  */
 export interface Variant {
   /** Button variant. */
@@ -73,10 +73,10 @@ export const V: Record<string, Variant[]> = {
     { tone: 'positive', t: 'ready' },
   ],
   input: [
-    { label: 'email', val: 'admin@hub.home' },
+    { label: 'email', val: 'admin@example.com' },
     { label: 'query', val: 'status:up' },
     { label: 'search', val: 'movies' },
-    { label: 'host', val: 'hub.home' },
+    { label: 'host', val: 'example.com' },
     { label: 'token', val: '••••••••' },
     { label: 'tag', val: 'v0.8.1' },
     { label: 'branch', val: 'develop' },
@@ -160,7 +160,7 @@ export const V: Record<string, Variant[]> = {
     { names: ['terminal', 'database', 'check', 'arrow', 'note'] },
     { names: ['film', 'book', 'target', 'user', 'grid'] },
   ],
-  sidebar: [{ active: 'hub' }, { active: 'logs' }, { active: 'auth' }],
+  sidebar: [{ active: 'overview' }, { active: 'logs' }, { active: 'auth' }],
   topbar: [{ active: 'overview' }, { active: 'logs' }, { active: 'services' }],
   'bottom-nav': [
     { active: 'home' },
@@ -180,7 +180,7 @@ export const V: Record<string, Variant[]> = {
   ],
   'log-stream': [], // self-animating via `demo`; no prop cycling needed
   heading: [
-    { t: 'hub_dashboard' },
+    { t: 'team_dashboard' },
     { t: 'all_systems_go' },
     { t: 'design_tokens' },
     { t: 'release_0.9.0' },
@@ -218,7 +218,7 @@ export const V: Record<string, Variant[]> = {
  * overlays, like `modal`).
  */
 export const LANDING_EXCLUDED = new Set<string>([
-  // DS-0159: a tier list is rows of tiles — far larger than a hub cell, and its
+  // DS-0159: a tier list is rows of tiles — far larger than a field cell, and its
   // drag affordance would read as interactive; it lives on its docs page.
   'tier-list',
   // DS-0197: tabs need their panels to read as tabs; they live on the docs page.
@@ -281,7 +281,7 @@ export const ALL_SLUGS: string[] = [
  * Build a randomized pool of `n` tile slugs that fills the field: every component
  * appears at least once (when `n >= ALL_SLUGS.length`), the remainder are random
  * repeats, and the whole thing is shuffled so nothing clusters. Uses `Math.random`,
- * so call it once on the client — the Hub is client-only, so there's no SSR mismatch.
+ * so call it once on the client — the field is client-only, so there's no SSR mismatch.
  */
 export function buildTilePool(n: number): string[] {
   const out = [...ALL_SLUGS]

@@ -204,7 +204,17 @@
       padding: 0;
       margin: 0;
       cursor: pointer;
+      position: relative;
       transition: color var(--ss-dur-fast) var(--ss-ease);
+
+      // The label alone is ~17px tall; grow the hit area over the header cell's padding so the
+      // target clears 24×24 (WCAG 2.5.8) without changing the row height.
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block: calc(-1 * var(--ss-table-py, 8px));
+        inset-inline: calc(-1 * var(--ss-table-px, 12px));
+      }
 
       &:hover {
         color: var(--ss-fg);

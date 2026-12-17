@@ -41,7 +41,7 @@
   </div>
   <div class="body">
     <div class="field">
-      <HexField {value} onCommit={onChange} />
+      <HexField {value} ariaLabel={`${slot} hex (${theme} theme)`} onCommit={onChange} />
     </div>
     <div class="actions">
       <Button variant="ghost" onclick={copy}>{copied ? 'copied' : 'copy'}</Button>

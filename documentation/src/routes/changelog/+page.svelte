@@ -101,10 +101,15 @@
     a {
       color: var(--ss-primary);
     }
+    // The same inline-code chip as the prose pages (bg-elev keeps lime ≥4.5:1
+    // in the light theme, where theme.css's darker chip wash does not).
     :global(code) {
       font-family: var(--ss-font-mono);
       font-size: 0.9em;
       color: var(--ss-lime);
+      background: var(--ss-bg-elev);
+      border: 1px solid var(--ss-line);
+      padding: 0.1em 0.4em;
       overflow-wrap: anywhere;
     }
     :global(strong) {
@@ -130,6 +135,8 @@
     line-height: var(--ss-leading);
     color: var(--ss-fg);
     margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
   .lede {
     color: var(--ss-fg-muted);

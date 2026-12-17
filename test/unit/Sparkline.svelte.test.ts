@@ -148,8 +148,18 @@ describe('Sparkline — line / area variants', () => {
 
   it('renders a marker for a single-point line/area', () => {
     const { container } = render(Sparkline, { data: [5], variant: 'line' })
-    expect(container.querySelector('svg circle.marker')).not.toBeNull()
+    expect(container.querySelector('svg .marker')).not.toBeNull()
     expect(container.querySelector('svg polyline.line')).toBeNull()
+  })
+
+  it('draws the single-point marker as a zero-length line, not a circle', () => {
+    // A <circle> inside the preserveAspectRatio="none" viewBox is stretched into an ellipse.
+    const { container } = render(Sparkline, { data: [5], variant: 'line' })
+    const marker = container.querySelector('svg line.marker')!
+    expect(marker).not.toBeNull()
+    expect(marker.getAttribute('x1')).toBe(marker.getAttribute('x2'))
+    expect(marker.getAttribute('y1')).toBe(marker.getAttribute('y2'))
+    expect(container.querySelector('svg circle')).toBeNull()
   })
 
   it('keeps the svg aria-hidden (the root carries the name)', () => {

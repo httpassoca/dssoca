@@ -220,3 +220,42 @@ describe('BumpChart — accessibility', () => {
     expect(await axe(container, axeOpts)).toHaveNoViolations()
   })
 })
+
+describe('BumpChart labels + dashes (unslop pass)', () => {
+  const series: BumpSeries[] = [
+    { label: 'A', ranks: [1, 2] },
+    { label: 'B', ranks: [2, 1] },
+  ]
+
+  it('sets end labels in the text ink, not the series colour', () => {
+    const { container } = render(BumpChart, { series, stages: ['G1', 'G2'] })
+    for (const t of container.querySelectorAll('text.series-label')) {
+      expect(t.getAttribute('style') ?? '').not.toContain('fill')
+    }
+  })
+
+  it('keeps lines solid while direct labels identify them', () => {
+    const { container } = render(BumpChart, { series, stages: ['G1', 'G2'] })
+    for (const p of container.querySelectorAll('path.line')) {
+      expect(p).not.toHaveAttribute('stroke-dasharray')
+    }
+  })
+
+  it('dashes lines after the first when labels are off, so colour is never the only cue', () => {
+    const { container } = render(BumpChart, { series, stages: ['G1', 'G2'], showLabels: false })
+    const lines = [...container.querySelectorAll('path.line')]
+    expect(lines[0]).not.toHaveAttribute('stroke-dasharray')
+    expect(lines[1]).toHaveAttribute('stroke-dasharray')
+  })
+
+  it('widens the right gutter for long series names', () => {
+    const { container } = render(BumpChart, {
+      series: [{ label: 'A very long competitor name', ranks: [1, 1] }],
+      stages: ['G1', 'G2'],
+      width: 480,
+    })
+    const label = container.querySelector('text.series-label')!
+    // 27 glyphs ≈ 189 units must fit between the label's x (+ the 32 left gutter) and 480
+    expect(32 + Number(label.getAttribute('x')) + 27 * 7).toBeLessThanOrEqual(480)
+  })
+})

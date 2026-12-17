@@ -12,7 +12,7 @@ export const heading: ComponentDoc = {
   import { Heading } from 'dssoca';
 </script>
 
-<Heading>hub_dashboard</Heading>
+<Heading>team_dashboard</Heading>
 <Heading level={2} accent={false}>quiet subtitle</Heading>
 <Heading centered>centered title</Heading>`,
   props: [
