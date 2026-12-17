@@ -147,6 +147,11 @@ build of the library is needed first — the docs track the working tree.
 ## House rules
 
 - **Content = what exists today.** No speculative/future components or APIs.
+- **Unslop every page change** (root `CLAUDE.md` → _Unslop is a RULE_): run the `unslop` skill in
+  polish mode on the pages you touched, rendered in both themes and at 390px, plus
+  `pnpm dlx impeccable detect`. Running text fills its column (no `…ch` caps), and docs content
+  names no private project or host (`hubssoca`, `homelab`, `*.home`…); both are pinned by
+  `test/branding.test.ts`. Sample data uses neutral names and `example.com`.
 - **Add a guide page →** put its `NAV` entry in the right group (DS-0156): `getting-started`
   (the necessary path: what it is, install, plain HTML), `configuration` (theming/config,
   tokens, theme builder, keyboard) or `explore` (browsable surfaces: inspirations, colour

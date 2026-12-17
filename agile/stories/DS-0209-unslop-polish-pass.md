@@ -36,3 +36,6 @@ heuristic critique, technical audit) per part in polish mode, keeping the DESIGN
 - Follow-up (2026-12-17): docs running text fills the column (no 80ch measure); private
   project names and hosts removed from docs, stories and sample defaults (pinned by
   `documentation/test/branding.test.ts`).
+- Process (2026-12-17): the pass is now a standing rule — root `CLAUDE.md` → _Unslop is a RULE_
+  and `documentation/CLAUDE.md` require an unslop/impeccable pass (polish mode, direction from
+  DESIGN.md) on every implementation that renders something.
