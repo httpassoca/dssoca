@@ -129,10 +129,6 @@
     color: var(--ss-fg-shine);
     font-weight: 600;
   }
-  .desc,
-  .notes {
-    max-inline-size: 80ch;
-  }
   .notes {
     font-family: var(--ss-font-body);
     font-size: var(--ss-size-sm);

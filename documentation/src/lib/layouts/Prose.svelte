@@ -53,8 +53,6 @@
       font-size: var(--ss-size-sm);
       line-height: var(--ss-leading);
       color: var(--ss-fg);
-      /* Running text stays at a readable measure; code and tables use the full column. */
-      max-inline-size: 80ch;
     }
     :global(p) {
       margin: 0 0 var(--ss-s-4);

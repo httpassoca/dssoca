@@ -135,7 +135,6 @@
     line-height: var(--ss-leading);
     color: var(--ss-fg);
     margin: 0;
-    max-inline-size: 80ch;
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }

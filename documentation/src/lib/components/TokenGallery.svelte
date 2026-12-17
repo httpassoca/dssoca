@@ -283,7 +283,6 @@
     font-size: var(--ss-size-sm);
     color: var(--ss-fg-muted);
     margin: 0 0 var(--ss-s-3);
-    max-width: 70ch;
 
     code {
       font-family: var(--ss-font-mono);
