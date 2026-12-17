@@ -9,7 +9,7 @@ depends_on: []
 parent: null
 epic: null
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 ## Description
@@ -33,3 +33,6 @@ heuristic critique, technical audit) per part in polish mode, keeping the DESIGN
 ## Notes
 
 - `pnpm lint` / `format:check` / `check` / `test` / `docs:test` / `pack` / `build-storybook` green.
+- Follow-up (2026-12-17): docs running text fills the column (no 80ch measure); private
+  project names and hosts removed from docs, stories and sample defaults (pinned by
+  `documentation/test/branding.test.ts`).
