@@ -9,14 +9,14 @@ import {
   BLEED,
   CYCLE_MIN,
   CYCLE_MAX,
-} from '../src/lib/hub-data'
+} from '../src/lib/field-data'
 import { COMPONENTS } from '../src/lib/docs.config'
 
 const slugs = new Set(COMPONENTS.map((c) => c.slug))
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8')
 
-describe('HubTile.svelte — cycling + entrance + a11y contract', () => {
-  const src = read('src/lib/components/HubTile.svelte')
+describe('FieldTile.svelte — cycling + entrance + a11y contract', () => {
+  const src = read('src/lib/components/FieldTile.svelte')
 
   it('each tile owns an independent random cycler (not the parent measure)', () => {
     expect(src).toMatch(/let vi\s*=\s*\$state\(0\)/)
@@ -56,7 +56,7 @@ describe('HubTile.svelte — cycling + entrance + a11y contract', () => {
   })
 })
 
-describe('hub-data (landing field)', () => {
+describe('field-data (landing field)', () => {
   it('ALL_SLUGS is every real component except the landing exclusions', () => {
     const expected = [...slugs].filter((s) => !LANDING_EXCLUDED.has(s)).sort()
     expect([...ALL_SLUGS].sort()).toEqual(expected)

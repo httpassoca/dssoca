@@ -11,8 +11,7 @@ description: "What dssoca is: a token-driven Svelte 5 design system configured a
 
 **dssoca** is a token-driven [Svelte 5](https://svelte.dev) design system: signal green on
 near-black, monospace-forward, and **zero border-radius** everywhere. It is one global stylesheet
-(`theme.css`) plus a small set of components — the building blocks of the `hubssoca` homelab UI,
-extracted to stand on their own.
+(`theme.css`) plus a small set of components that read from it.
 
 ## The two axes
 

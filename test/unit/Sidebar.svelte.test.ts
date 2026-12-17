@@ -78,7 +78,7 @@ describe('Sidebar', () => {
   it('renders all default items as labelled entries', () => {
     const { container } = render(Sidebar, {})
     const labels = Array.from(container.querySelectorAll('.item .label')).map((s) => s.textContent)
-    expect(labels).toEqual(['Hub', 'Auth', 'Caddy', 'Movies', 'Notes', 'Tasks'])
+    expect(labels).toEqual(['Dashboard', 'Auth', 'Caddy', 'Movies', 'Notes', 'Tasks'])
   })
 
   it('renders an Icon svg inside each item', () => {
@@ -96,10 +96,10 @@ describe('Sidebar', () => {
     expect(item?.querySelector('svg')).toBeNull()
   })
 
-  it('marks the active item (default hub) with aria-current=page', () => {
+  it('marks the active item (default dashboard) with aria-current=page', () => {
     const { container } = render(Sidebar, {})
     const active = container.querySelector('.item.active')
-    expect(active).toHaveTextContent('Hub')
+    expect(active).toHaveTextContent('Dashboard')
     expect(active).toHaveAttribute('aria-current', 'page')
   })
 
@@ -136,7 +136,7 @@ describe('Sidebar', () => {
     const { container } = render(Sidebar, { onSelect })
     const first = container.querySelector<HTMLElement>('.item')!
     await fireEvent.keyDown(first, { key: 'Enter' })
-    expect(onSelect).toHaveBeenCalledWith('hub')
+    expect(onSelect).toHaveBeenCalledWith('dashboard')
   })
 
   it('adds a warn/err dot class for degraded/down statuses', () => {
@@ -256,16 +256,21 @@ describe('Sidebar', () => {
   it('sets data-collapsed and exposes the label via aria-label when collapsed', () => {
     const { container } = render(Sidebar, {
       collapsed: true,
-      groups: [{ section: 's', items: [{ id: 'hub', label: 'Hub', icon: 'grid', status: 'up' }] }],
+      groups: [
+        {
+          section: 's',
+          items: [{ id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' }],
+        },
+      ],
     })
     expect(container.querySelector('nav.ss-side')).toHaveAttribute('data-collapsed')
     const item = container.querySelector('.item')!
-    expect(item).toHaveAttribute('aria-label', 'Hub')
+    expect(item).toHaveAttribute('aria-label', 'Dashboard')
   })
 
   it('omits the aria-label when not collapsed', () => {
     const { container } = render(Sidebar, {
-      groups: [{ section: 's', items: [{ id: 'hub', label: 'Hub', icon: 'grid' }] }],
+      groups: [{ section: 's', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'grid' }] }],
     })
     expect(container.querySelector('.item')).not.toHaveAttribute('aria-label')
   })

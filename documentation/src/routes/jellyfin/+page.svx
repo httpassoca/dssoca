@@ -65,7 +65,7 @@ page picks up the same tokens through the theme alone.
     <figcaption>Phone: bottom navigation.</figcaption>
   </figure>
   <figure class="shot">
-    <img src="/jellyfin/login.webp" alt="Jellyfin sign-in page with the passoca mark, square inputs and a green Sign In button" width="780" height="1688" loading="lazy" />
+    <img src="/jellyfin/login.webp" alt="Jellyfin sign-in page with a custom mark, square inputs and a green Sign In button" width="780" height="1688" loading="lazy" />
     <figcaption>Sign in: theme only, no shell.</figcaption>
   </figure>
 </div>

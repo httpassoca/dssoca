@@ -40,7 +40,7 @@
     type AccordionItem,
     type LogLine,
   } from 'dssoca'
-  import { V, BLEED, CYCLE_MIN, CYCLE_MAX, type Variant } from '$lib/hub-data'
+  import { V, BLEED, CYCLE_MIN, CYCLE_MAX, type Variant } from '$lib/field-data'
 
   let { slug }: { slug: string } = $props()
 
@@ -54,7 +54,7 @@
     {
       section: 'nav',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'overview', label: 'Overview', icon: 'grid', status: 'up' },
         { id: 'logs', label: 'Logs', icon: 'logs' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'deg' },
       ],
@@ -81,9 +81,9 @@
     { id: 'usage', label: 'Usage', hint: '1 min' },
   ]
   const logLines: LogLine[] = [
-    { t: '12:00:01', lvl: 'info', svc: '[hub]', msg: 'session refresh — user=admin' },
+    { t: '12:00:01', lvl: 'info', svc: '[auth]', msg: 'session refresh — user=admin' },
     { t: '12:00:03', lvl: 'ok', svc: '[movies-api]', msg: 'GET /movies — 4ms' },
-    { t: '12:00:06', lvl: 'warn', svc: '[caddy]', msg: 'tls renewing hub.home' },
+    { t: '12:00:06', lvl: 'warn', svc: '[caddy]', msg: 'tls renewing example.com' },
   ]
   const demoDate = new Date()
 
@@ -133,7 +133,7 @@
     {:else if slug === 'sidebar'}
       <Sidebar active={v.active} groups={sideGroups} />
     {:else if slug === 'topbar'}
-      <Topbar active={v.active} tabs={['overview', 'logs', 'services']} user="admin@hub.home" />
+      <Topbar active={v.active} tabs={['overview', 'logs', 'services']} user="admin@example.com" />
     {:else if slug === 'bottom-nav'}
       <BottomNav items={bnItems} active={v.active} />
     {:else if slug === 'menu'}
@@ -160,7 +160,7 @@
       <div class="w-full">
         <ServiceCard
           name="movies-api"
-          host="movies.home"
+          host="movies.example.com"
           status={v.status}
           latency={v.lat}
           updatedAt={demoDate}

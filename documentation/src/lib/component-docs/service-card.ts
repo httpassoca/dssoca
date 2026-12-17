@@ -23,7 +23,7 @@ export const serviceCard: ComponentDoc = {
 
 <ServiceCard
   name="movies-api"
-  host="movies.home"
+  host="movies.example.com"
   status="up"
   latency="4ms"
   href="/services/movies-api"

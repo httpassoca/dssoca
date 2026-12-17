@@ -62,6 +62,12 @@ An unslop/impeccable polish pass over every part of the system (`DS-0209`). No A
 - **`Sparkline`**: the single-point marker is a square dot instead of a stretched ellipse.
 - **`MetricTile`**: a leading ↑/↓ in `delta` is dropped, so the arrow is never doubled.
 - **`Table`**: the sortable header click area is at least 24px tall.
+- **`Topbar`**: the default brand reads `dssoca` (was `hubssoca`) and the default `user` is
+  `admin@example.com`.
+- **`Sidebar`**: the default groups' first item and default `active` are `dashboard` (was `hub`).
+- **`LogStream`**: the built-in sample lines use neutral service names and hosts.
+- **Docs**: running text fills the content column instead of wrapping at a narrow measure;
+  sample data names no private project or host.
 - **Docs**: phone navigation behind a Menu button; every guide page has a `<title>`; light-theme
   code is readable and scrollable boxes are keyboard-reachable; component pages render inline
   Markdown; landing actions are real links.

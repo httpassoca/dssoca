@@ -23,7 +23,7 @@ export const logStream: ComponentDoc = {
   import { LogStream } from 'dssoca';
 
   const lines = [
-    { t: '12:00:01', lvl: 'info', svc: '[hub]', msg: 'session refresh' },
+    { t: '12:00:01', lvl: 'info', svc: '[auth]', msg: 'session refresh' },
     { t: '12:00:02', lvl: 'err',  svc: '[tasks]', msg: 'EADDRINUSE :3004' },
   ];
 </script>

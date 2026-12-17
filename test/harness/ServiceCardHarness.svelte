@@ -10,7 +10,7 @@
   }
   let {
     name = 'movies-api',
-    host = 'movies.home',
+    host = 'movies.example.com',
     metaText = 'v1.2.3',
     withLink = false,
   }: Props = $props()

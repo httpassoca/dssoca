@@ -20,7 +20,7 @@
 <script lang="ts" generics="T extends SearchPaletteItem">
   // ─────────────────────────────────────────────────────────────────────────
   // SearchPalette (DS-0133). A Cmd/Ctrl+K search palette: modal combobox over
-  // a grouped listbox, generalized from passoca's app implementation.
+  // a grouped listbox, generalized from an app implementation.
   //
   // Built on the native <dialog> like Modal (DS-0094): showModal() gives us
   // the focus trap, Esc-to-close (cancel → close), ::backdrop and top layer.

@@ -60,7 +60,7 @@
     {
       section: 'platform',
       items: [
-        { id: 'hub', label: 'Hub', icon: 'grid', status: 'up' },
+        { id: 'dashboard', label: 'Dashboard', icon: 'grid', status: 'up' },
         { id: 'auth', label: 'Auth', icon: 'user', status: 'up' },
         { id: 'caddy', label: 'Caddy', icon: 'settings', status: 'up' },
       ],
@@ -76,7 +76,7 @@
   ]
 
   let {
-    active = 'hub',
+    active = 'dashboard',
     onSelect,
     groups = DEFAULT_GROUPS,
     size,

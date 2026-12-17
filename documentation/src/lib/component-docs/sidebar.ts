@@ -5,12 +5,12 @@ export const sidebar: ComponentDoc = {
   slug: 'sidebar',
   htmlExample: {
     props: {
-      active: 'hub',
+      active: 'overview',
       groups: [
         {
           section: 'Main',
           items: [
-            { id: 'hub', label: 'Hub', icon: 'home' },
+            { id: 'overview', label: 'Overview', icon: 'home' },
             { id: 'logs', label: 'Logs', icon: 'logs', status: 'up', badge: 3 },
           ],
         },
@@ -25,7 +25,7 @@ export const sidebar: ComponentDoc = {
   storyId: 'components-sidebar--default',
   usage: `<script>
   import { Sidebar } from 'dssoca';
-  let active = $state('hub');
+  let active = $state('overview');
   let collapsed = $state(false);
 </script>
 
@@ -36,7 +36,7 @@ export const sidebar: ComponentDoc = {
   onToggleCollapsed={(c) => (collapsed = c)}
 />`,
   props: [
-    { name: 'active', type: 'string', default: "'hub'", desc: 'Active item id.' },
+    { name: 'active', type: 'string', default: "'overview'", desc: 'Active item id.' },
     {
       name: 'groups',
       type: 'SideGroup[]',

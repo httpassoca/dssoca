@@ -79,7 +79,7 @@ export const topbar: ComponentDoc = {
     {
       name: 'stats',
       type: '{ key; value; title? }[]',
-      desc: 'Right-aligned stat segments; defaults to built-in homelab stats. Pass `[]` to remove.',
+      desc: 'Right-aligned stat segments; defaults to built-in sample stats. Pass `[]` to remove.',
     },
     {
       name: 'services',

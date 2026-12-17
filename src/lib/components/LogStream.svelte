@@ -8,7 +8,7 @@
     /** Timestamp string (e.g. "12:00:01"); rendered verbatim. */
     t?: string
     lvl: LogLevel
-    /** Service / source tag (e.g. "[hub]"). */
+    /** Service / source tag (e.g. "[web]"). */
     svc?: string
     msg: string
   }
@@ -57,9 +57,9 @@
 
   const TEMPLATES: Omit<LogLine, 'id'>[] = [
     { lvl: 'info', svc: '[movies-api]', msg: 'GET /movies?status=to_watch — 3 rows · 4ms' },
-    { lvl: 'ok', svc: '[hub]', msg: 'GET /api/auth/session — 8ms' },
-    { lvl: 'info', svc: '[hub]', msg: 'session refresh — user=admin' },
-    { lvl: 'warn', svc: '[caddy]', msg: 'tls internal renewing hub.home' },
+    { lvl: 'ok', svc: '[web]', msg: 'GET /api/auth/session — 8ms' },
+    { lvl: 'info', svc: '[web]', msg: 'session refresh — user=admin' },
+    { lvl: 'warn', svc: '[caddy]', msg: 'tls internal renewing example.com' },
     { lvl: 'err', svc: '[tasks-api]', msg: 'EADDRINUSE :3004 — retrying in 2s' },
     { lvl: 'info', svc: '[notes-api]', msg: 'slow query · 182ms · SELECT * FROM notes' },
     { lvl: 'ok', svc: '[meals-api]', msg: 'POST /meals — created id=m_a4f1 · 6ms' },

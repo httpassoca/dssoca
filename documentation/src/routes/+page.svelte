@@ -3,7 +3,7 @@
   import { Icon, Link } from 'dssoca'
   import { GITHUB_URL } from '$lib/search'
   import { COMPONENTS } from '$lib/docs.config'
-  import Hub from '$lib/components/Hub.svelte'
+  import ComponentField from '$lib/components/ComponentField.svelte'
 </script>
 
 <svelte:head>
@@ -15,7 +15,7 @@
 <section class="landing" data-theme="dark">
   <!-- The live component "workstation" behind the hero (client-only). -->
   {#if browser}
-    <div class="hub-bg"><Hub /></div>
+    <div class="field-bg"><ComponentField /></div>
   {/if}
 
   <!-- Full-screen radial gradient centred on the hero, over the dimmed field (so
@@ -73,7 +73,7 @@
     background: var(--ss-bg);
   }
 
-  .hub-bg {
+  .field-bg {
     position: absolute;
     inset: 0;
     // no stacking context here, so a hovered tile can lift above its neighbours
@@ -132,7 +132,6 @@
       font-size: var(--ss-size-body);
       line-height: var(--ss-leading);
       color: var(--ss-fg-shine);
-      max-width: 42rem;
       // clear separation between the description and the buttons
       margin: 0 0 var(--ss-s-8);
       // a dark halo so the text stays legible over a bright hovered tile
@@ -193,7 +192,7 @@
 
   // Mobile: drop the component field entirely — just the hero on the gradient.
   @media (max-width: 640px) {
-    .hub-bg {
+    .field-bg {
       display: none;
     }
   }

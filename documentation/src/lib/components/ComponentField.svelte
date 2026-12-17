@@ -1,13 +1,13 @@
 <script lang="ts">
   /**
    * The landing "workstation": a grid of independent live component tiles
-   * (`HubTile`) sized to fill the viewport with a randomized, repeating pool
+   * (`FieldTile`) sized to fill the viewport with a randomized, repeating pool
    * (~5 per row at 1920px). Rendered client-only by the page, so the components
    * never hit SSR/prerender. Each tile owns its own cycling — this just decides
    * how many to render and lays them out.
    */
-  import { buildTilePool } from '$lib/hub-data'
-  import HubTile from './HubTile.svelte'
+  import { buildTilePool } from '$lib/field-data'
+  import FieldTile from './FieldTile.svelte'
 
   // Grid metrics (kept in sync with the CSS below): ~5 cols at 1920px.
   const TILE_MIN_W = 360
@@ -33,14 +33,14 @@
   const visible = $derived(POOL.slice(0, count))
 </script>
 
-<div class="hub" aria-hidden="true">
+<div class="field" aria-hidden="true">
   {#each visible as slug, i (i)}
-    <HubTile {slug} />
+    <FieldTile {slug} />
   {/each}
 </div>
 
 <style lang="scss">
-  .hub {
+  .field {
     position: absolute;
     inset: 0;
     overflow: hidden;

@@ -31,7 +31,7 @@ const axeOpts = {
 describe('Topbar', () => {
   it('renders the brand name and logo mark', () => {
     const { container } = render(Topbar, {})
-    expect(container.querySelector('.logo .nm')).toHaveTextContent('hubssoca')
+    expect(container.querySelector('.logo .nm')).toHaveTextContent('dssoca')
     expect(container.querySelector('.logo svg')).not.toBeNull()
   })
 
@@ -58,8 +58,8 @@ describe('Topbar', () => {
   })
 
   it('renders the user label', () => {
-    render(Topbar, { user: 'admin@hub.home' })
-    expect(screen.getByText('admin@hub.home')).toBeInTheDocument()
+    render(Topbar, { user: 'admin@example.com' })
+    expect(screen.getByText('admin@example.com')).toBeInTheDocument()
   })
 
   it('calls onTab with the tab id when a tab is clicked', async () => {

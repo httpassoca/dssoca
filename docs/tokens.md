@@ -290,7 +290,7 @@ Image also defines size-invariant tokens under `:root` (theme-aware where noted)
 
 ### Component size tokens (`DS-0079`)
 
-Adoption-gap components from the passoca migration. Same per-component-partial
+Adoption-gap components. Same per-component-partial
 pattern as `DS-0043` (`src/styles/components/`, joined by `_index.scss`).
 
 **Heading** (`--ss-heading-*`)
@@ -444,7 +444,7 @@ disabled in-component under reduced motion.)
 ## Legacy `.hs-*` typography classes — DEPRECATED
 
 `src/styles/_base.scss` still ships the pre-rename typography helper classes
-from the `hubssoca` era: `.hs-display`, `.hs-h1`, `.hs-h2`, `.hs-h3`, `.hs-p`,
+kept for older markup: `.hs-display`, `.hs-h1`, `.hs-h2`, `.hs-h3`, `.hs-p`,
 `.hs-sm`, `.hs-caption`, `.hs-link`, `.hs-no-underline`, `.hs-mono`. They are
 **deprecated** — kept only so existing markup doesn't break (removing or
 renaming them to `.ss-*` is a breaking change; the `hs-` prefix violates the

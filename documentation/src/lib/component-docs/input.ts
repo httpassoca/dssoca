@@ -21,7 +21,7 @@ export const input: ComponentDoc = {
   label="email"
   type="email"
   bind:value={email}
-  placeholder="admin@hub.home"
+  placeholder="admin@example.com"
   hint="we never share it"
   clearable
 />`,

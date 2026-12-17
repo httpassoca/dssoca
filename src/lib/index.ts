@@ -64,14 +64,14 @@ export type { SegmentedReason, SegmentedChangeDetails } from './core/segmented.j
 export { default as BottomNav, type BottomNavItem } from './components/BottomNav.svelte'
 export { default as Image, type ImageSource } from './components/Image.svelte'
 
-// Adoption-gap components from the passoca migration (DS-0079).
+// Adoption-gap components (DS-0079).
 export { default as Heading } from './components/Heading.svelte'
 export { default as Container } from './components/Container.svelte'
 export { default as Textarea } from './components/Textarea.svelte'
 export { default as Spinner } from './components/Spinner.svelte'
 export { SPINNER_VARIANTS, type SpinnerFrames } from './spinner-frames.js'
 
-// geossoca component gaps (DS-0090).
+// Component gaps (DS-0090).
 export {
   default as Chart,
   type ChartSeries,
@@ -96,7 +96,7 @@ export type { SwitchReason, SwitchChangeDetails } from './core/switch.js'
 export { default as SearchPalette, type SearchPaletteItem } from './components/SearchPalette.svelte'
 export type { SearchPaletteReason, SearchPaletteOpenDetails } from './core/search-palette.js'
 
-// geossoca stats-dashboard charts (DS-0102).
+// Stats-dashboard charts (DS-0102).
 export { default as ScatterPlot, type ScatterPoint } from './components/ScatterPlot.svelte'
 export { default as BoxPlot, type BoxGroup } from './components/BoxPlot.svelte'
 export { default as BumpChart, type BumpSeries } from './components/BumpChart.svelte'

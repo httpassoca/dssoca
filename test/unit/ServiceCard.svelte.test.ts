@@ -5,34 +5,34 @@ import ServiceCardHarness from '../harness/ServiceCardHarness.svelte'
 
 describe('ServiceCard', () => {
   it('renders the name and host', () => {
-    const { container } = render(ServiceCard, { name: 'movies-api', host: 'movies.home' })
+    const { container } = render(ServiceCard, { name: 'movies-api', host: 'movies.example.com' })
     expect(container.querySelector('.name')).toHaveTextContent('movies-api')
-    expect(container.querySelector('.host')).toHaveTextContent('movies.home')
+    expect(container.querySelector('.host')).toHaveTextContent('movies.example.com')
   })
 
   it('renders a status badge (default up → positive tone)', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com' })
     const badge = container.querySelector('.ss-badge')
     expect(badge).toHaveClass('positive')
     expect(badge).toHaveTextContent('up')
   })
 
   it('reflects a down status into the badge (critical tone)', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home', status: 'down' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com', status: 'down' })
     const badge = container.querySelector('.ss-badge')
     expect(badge).toHaveClass('critical')
     expect(badge).toHaveTextContent('down')
   })
 
   it('spells "deg" out as "degraded" in the badge (caution tone)', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home', status: 'deg' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com', status: 'deg' })
     const badge = container.querySelector('.ss-badge')
     expect(badge).toHaveClass('caution')
     expect(badge).toHaveTextContent('degraded')
   })
 
   it('supports a maintenance status (distinct tone + spelled-out label)', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home', status: 'maint' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com', status: 'maint' })
     const badge = container.querySelector('.ss-badge')
     expect(badge).toHaveClass('brand')
     expect(badge).not.toHaveClass('critical')
@@ -40,12 +40,12 @@ describe('ServiceCard', () => {
   })
 
   it('renders the latency text', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home', latency: '4ms' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com', latency: '4ms' })
     expect(container.querySelector('.latency')).toHaveTextContent('4ms')
   })
 
   it('defaults spark to no data instead of a made-up trend (DS-0192)', () => {
-    const { container } = render(ServiceCard, { name: 'x', host: 'x.home' })
+    const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com' })
     expect(container.querySelectorAll('.ss-spark i')).toHaveLength(0)
     expect(container.querySelector('.ss-spark')).toHaveAccessibleName('No data')
   })
@@ -53,7 +53,7 @@ describe('ServiceCard', () => {
   it('renders a sparkline from the spark data', () => {
     const { container } = render(ServiceCard, {
       name: 'x',
-      host: 'x.home',
+      host: 'x.example.com',
       spark: [1, 2, 3],
     })
     expect(container.querySelectorAll('.ss-spark i')).toHaveLength(3)
@@ -61,7 +61,7 @@ describe('ServiceCard', () => {
 
   describe('static card (no onclick/href, DS-0192)', () => {
     it('is not a focusable role=button and shows no "open" cue', () => {
-      const { container } = render(ServiceCard, { name: 'x', host: 'x.home' })
+      const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com' })
       expect(screen.queryByRole('button')).toBeNull()
       expect(screen.queryByRole('link')).toBeNull()
       expect(container.querySelector('[tabindex]')).toBeNull()
@@ -71,7 +71,7 @@ describe('ServiceCard', () => {
     it('is a group named by the visible name + status and described by the rest', () => {
       render(ServiceCard, {
         name: 'movies',
-        host: 'movies.home',
+        host: 'movies.example.com',
         status: 'deg',
         latency: '4ms',
         spark: [1, 2, 3],
@@ -82,7 +82,7 @@ describe('ServiceCard', () => {
       expect(group).toHaveAccessibleName('movies degraded')
       const desc = group.getAttribute('aria-describedby')!.split(' ')
       expect(desc).toHaveLength(4)
-      expect(group).toHaveAccessibleDescription(/movies\.home/)
+      expect(group).toHaveAccessibleDescription(/movies\.example\.com/)
       expect(group).toHaveAccessibleDescription(/4ms/)
       // The sparkline (role=img) is referenced too; jsdom's accname doesn't fold img labels into
       // descriptions, so assert the reference rather than the computed text.
@@ -93,7 +93,12 @@ describe('ServiceCard', () => {
 
   describe('button mode (onclick)', () => {
     it('renders a native <button> overlay named by name + status', () => {
-      render(ServiceCard, { name: 'movies', host: 'movies.home', status: 'deg', onclick: () => {} })
+      render(ServiceCard, {
+        name: 'movies',
+        host: 'movies.example.com',
+        status: 'deg',
+        onclick: () => {},
+      })
       const btn = screen.getByRole('button')
       expect(btn.tagName).toBe('BUTTON')
       expect(btn).toHaveClass('overlay')
@@ -104,24 +109,28 @@ describe('ServiceCard', () => {
     it('describes the button with host and latency (no longer hidden by aria-label)', () => {
       render(ServiceCard, {
         name: 'movies',
-        host: 'movies.home',
+        host: 'movies.example.com',
         latency: '4ms',
         onclick: () => {},
       })
       const btn = screen.getByRole('button')
-      expect(btn).toHaveAccessibleDescription(/movies\.home/)
+      expect(btn).toHaveAccessibleDescription(/movies\.example\.com/)
       expect(btn).toHaveAccessibleDescription(/4ms/)
     })
 
     it('fires onclick when the card is clicked', async () => {
       const onclick = vi.fn()
-      render(ServiceCard, { name: 'x', host: 'x.home', onclick })
+      render(ServiceCard, { name: 'x', host: 'x.example.com', onclick })
       await fireEvent.click(screen.getByRole('button'))
       expect(onclick).toHaveBeenCalledOnce()
     })
 
     it('shows the "open" cue to sighted users only', () => {
-      const { container } = render(ServiceCard, { name: 'x', host: 'x.home', onclick: () => {} })
+      const { container } = render(ServiceCard, {
+        name: 'x',
+        host: 'x.example.com',
+        onclick: () => {},
+      })
       expect(container.querySelector('.open')).toHaveAttribute('aria-hidden', 'true')
     })
 
@@ -139,7 +148,7 @@ describe('ServiceCard', () => {
     it('renders a real <a> overlay with the href, named by name + status', () => {
       const { container } = render(ServiceCard, {
         name: 'movies',
-        host: 'movies.home',
+        host: 'movies.example.com',
         href: '/svc/movies',
       })
       const link = screen.getByRole('link')
@@ -148,18 +157,18 @@ describe('ServiceCard', () => {
       expect(link).toHaveAttribute('href', '/svc/movies')
       expect(link).not.toHaveAttribute('aria-label')
       expect(link).toHaveAccessibleName('movies up')
-      expect(link).toHaveAccessibleDescription(/movies\.home/)
+      expect(link).toHaveAccessibleDescription(/movies\.example\.com/)
     })
 
     it('does not render a role=button div in link mode (Enter is native)', () => {
-      render(ServiceCard, { name: 'x', host: 'x.home', href: '/x' })
+      render(ServiceCard, { name: 'x', host: 'x.example.com', href: '/x' })
       expect(screen.queryByRole('button')).toBeNull()
       expect(screen.getByRole('link')).not.toHaveAttribute('tabindex')
     })
 
     it('still fires onclick on the anchor', async () => {
       const onclick = vi.fn()
-      render(ServiceCard, { name: 'x', host: 'x.home', href: '/x', onclick })
+      render(ServiceCard, { name: 'x', host: 'x.example.com', href: '/x', onclick })
       await fireEvent.click(screen.getByRole('link'))
       expect(onclick).toHaveBeenCalledOnce()
     })
@@ -167,7 +176,7 @@ describe('ServiceCard', () => {
 
   describe('loading state', () => {
     it('marks the root aria-busy and renders skeletons instead of content', () => {
-      const { container } = render(ServiceCard, { name: 'x', host: 'x.home', loading: true })
+      const { container } = render(ServiceCard, { name: 'x', host: 'x.example.com', loading: true })
       const root = container.querySelector('.ss-svc')!
       expect(root).toHaveClass('loading')
       expect(root).toHaveAttribute('aria-busy', 'true')
@@ -175,7 +184,7 @@ describe('ServiceCard', () => {
     })
 
     it('suppresses the click affordance while loading (no role=button/link)', () => {
-      render(ServiceCard, { name: 'x', host: 'x.home', loading: true, onclick: () => {} })
+      render(ServiceCard, { name: 'x', host: 'x.example.com', loading: true, onclick: () => {} })
       expect(screen.queryByRole('button')).toBeNull()
       expect(screen.queryByRole('link')).toBeNull()
     })
@@ -183,7 +192,7 @@ describe('ServiceCard', () => {
     it('hides the real name/host/badge/sparkline while loading', () => {
       const { container } = render(ServiceCard, {
         name: 'movies',
-        host: 'movies.home',
+        host: 'movies.example.com',
         loading: true,
       })
       expect(container.querySelector('.name')).toBeNull()
@@ -198,7 +207,7 @@ describe('ServiceCard', () => {
       const onclick = vi.fn()
       const { container } = render(ServiceCard, {
         name: 'x',
-        host: 'x.home',
+        host: 'x.example.com',
         disabled: true,
         onclick,
       })
@@ -216,7 +225,11 @@ describe('ServiceCard', () => {
   describe('updatedAt timestamp', () => {
     it('renders a <time datetime> with the ISO instant', () => {
       const when = new Date('2026-06-08T12:00:00.000Z')
-      const { container } = render(ServiceCard, { name: 'x', host: 'x.home', updatedAt: when })
+      const { container } = render(ServiceCard, {
+        name: 'x',
+        host: 'x.example.com',
+        updatedAt: when,
+      })
       const time = container.querySelector('time')
       expect(time).not.toBeNull()
       expect(time).toHaveAttribute('datetime', when.toISOString())
@@ -225,14 +238,14 @@ describe('ServiceCard', () => {
     it('accepts an ISO string and ignores invalid input', () => {
       const { container: ok } = render(ServiceCard, {
         name: 'x',
-        host: 'x.home',
+        host: 'x.example.com',
         updatedAt: '2026-06-08T12:00:00.000Z',
       })
       expect(ok.querySelector('time')).not.toBeNull()
 
       const { container: bad } = render(ServiceCard, {
         name: 'x',
-        host: 'x.home',
+        host: 'x.example.com',
         updatedAt: 'not-a-date',
       })
       expect(bad.querySelector('time')).toBeNull()

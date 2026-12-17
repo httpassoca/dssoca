@@ -76,7 +76,7 @@ describe('a11y (axe) — coverage expansion (DS-0071)', () => {
       const { container } = render(EmptyState, {
         variant: 'error',
         title: 'Failed to load services',
-        message: 'The hub did not respond.',
+        message: 'The server did not respond.',
       })
       expect(await axe(container, axeOpts)).toHaveNoViolations()
     })
@@ -115,7 +115,7 @@ describe('a11y (axe) — coverage expansion (DS-0071)', () => {
 
   describe('LogStream', () => {
     const lines = [
-      { lvl: 'info', svc: '[hub]', msg: 'session refresh', t: '12:00:01' },
+      { lvl: 'info', svc: '[web]', msg: 'session refresh', t: '12:00:01' },
       { lvl: 'warn', svc: '[caddy]', msg: 'tls renewing', t: '12:00:02' },
       { lvl: 'err', svc: '[tasks]', msg: 'EADDRINUSE :3004', t: '12:00:03' },
     ] as const

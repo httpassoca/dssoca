@@ -63,7 +63,7 @@
     args: {
       tabs: ['overview', 'services', 'logs', 'shell'],
       active: 'overview',
-      user: 'admin@hub.home',
+      user: 'admin@example.com',
       services: true,
       clock: true,
       sticky: true,
@@ -122,7 +122,7 @@
   name="Minimal (no chrome)"
   args={{
     active: 'work',
-    user: 'gui@passoca.dev',
+    user: 'ana@example.com',
     services: false,
     clock: false,
     stats: [],
